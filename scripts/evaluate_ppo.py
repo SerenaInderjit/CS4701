@@ -19,9 +19,15 @@ import os
 from src.algorithms.cnn import ConvolutionalNeuralNetwork
 from src.environment.mario_environment import make_training_environment
 from src.environment.reward import reward_config_from_dict
-from src.evaluation.evaluation import evaluate, format_evaluation, save_evaluation
+from src.evaluation.evaluation import (
+    env_name_for_level,
+    evaluate,
+    format_evaluation,
+    policy_label,
+    save_evaluation,
+)
 from src.policies.ppo_policy import PPOPolicy
-from src.training.config import load_config, resolve_device
+from src.training.config import git_commit_hash, load_config, resolve_device, seed_everything
 
 
 def wilson_interval(successes, n, z=1.96):
@@ -44,13 +50,27 @@ def main():
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--output", default="data/results/baselines.json")
     parser.add_argument("--name", default="ppo", help="prefix for the policy labels")
+    parser.add_argument("--level", choices=["1-1", "1-2", "1-3", "1-4"], default="1-1")
+    parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
+    seed_everything(args.seed)
 
     checkpoint = args.checkpoint or os.path.join(args.run, "checkpoints", "best.pt")
     config = load_config(os.path.join(args.run, "config.yaml"))
     device = resolve_device(args.device)
+    env_name = env_name_for_level(args.level)
+    metadata = {
+        "level": args.level,
+        "env_name": env_name,
+        "seed": args.seed,
+        "algorithm": "ppo",
+        "git_commit": git_commit_hash(),
+        "checkpoint": checkpoint,
+        "device": str(device),
+    }
 
     env = make_training_environment(
+        env_name=env_name,
         frame_skip=config["frame_skip"],
         num_stack=config["num_stack"],
         frame_size=(config["frame_size"], config["frame_size"]),
@@ -59,15 +79,19 @@ def main():
 
     all_results = {}
     try:
-        for label, deterministic in ((f"{args.name}_sampled", False), (f"{args.name}_greedy", True)):
+        for label, deterministic in (
+            (policy_label(f"{args.name}_sampled", args.level), False),
+            (policy_label(f"{args.name}_greedy", args.level), True),
+        ):
             model = ConvolutionalNeuralNetwork(
                 output_dim=env.num_actions,
                 conv_channels=tuple(config.get("conv_channels", [64, 128, 128])),
                 hidden_dim=config.get("hidden_dim", 1024),
                 frame_size=config["frame_size"],
+                in_channels=int(config.get("num_stack", 4)),
             )
             policy = PPOPolicy(model, checkpoint_path=checkpoint, device=device, deterministic=deterministic)
-            results = evaluate(env, policy, num_episodes=args.episodes, timeout=args.timeout)
+            results = evaluate(env, policy, num_episodes=args.episodes, timeout=args.timeout, metadata=metadata)
             all_results[label] = results
             print(format_evaluation(label, results))
             wins = sum(e["flag_get"] for e in results["episodes"])
