@@ -5,11 +5,11 @@ PIXEL_VALUE_MAX = 255.0
 
 class ConvolutionalNeuralNetwork(nn.Module):
 
-    def __init__(self, output_dim: int, conv_channels=(32, 64, 64), hidden_dim=512, frame_size=84):
+    def __init__(self, output_dim: int, conv_channels=(32, 64, 64), hidden_dim=512, frame_size=84, in_channels: int = 4):
         super().__init__()
 
         self.features = nn.Sequential(
-            nn.Conv2d(4, conv_channels[0], kernel_size=8, stride=4),
+            nn.Conv2d(in_channels, conv_channels[0], kernel_size=8, stride=4),
             nn.ReLU(),
             nn.Conv2d( conv_channels[0], conv_channels[1], kernel_size=4, stride=2),
             nn.ReLU(),
@@ -18,7 +18,7 @@ class ConvolutionalNeuralNetwork(nn.Module):
         )
 
         with torch.no_grad():
-            dummy = torch.zeros(1, 4, frame_size, frame_size)
+            dummy = torch.zeros(1, in_channels, frame_size, frame_size)
             feature_size = self.features(dummy).flatten(1).shape[1]
 
         self.shared = nn.Sequential(nn.Flatten(), nn.Linear(feature_size, hidden_dim), nn.ReLU())
