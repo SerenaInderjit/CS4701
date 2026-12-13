@@ -3,10 +3,10 @@
     "status": "ok",
     "level": "1-1",
     "reference": "random",
-    "stochastic_policies": ["random", "ppo_sampled"],
-    "dqn_eps_policy": null,
-    "n_stochastic": 200,
-    "n_model_rows": 200,
+    "stochastic_policies": ["random", "ppo_sampled", "dqn_eps005"],
+    "dqn_eps_policy": "dqn_eps005",
+    "n_stochastic": 300,
+    "n_model_rows": 300,
     "rates": [
       {
         "policy": "random",
@@ -35,27 +35,50 @@
         "mean_distance": 2932.2,
         "sd_distance": 561.581407070851,
         "median_distance": 3161
+      },
+      {
+        "policy": "dqn_eps005",
+        "level": "1-1",
+        "n": 100,
+        "successes": 0,
+        "failures": 100,
+        "completion_rate": 0,
+        "ci_low": 0,
+        "ci_high": 0.0369948074760019,
+        "ci_method": "Wilson",
+        "mean_distance": 829.03,
+        "sd_distance": 384.288308619211,
+        "median_distance": 808.5
       }
     ],
     "completion_logistic": {
       "tidy": [
         {
           "term": "(Intercept)",
-          "estimate": -20.5660685462405,
-          "std.error": 1773.03698658553,
-          "statistic": -0.0115993454743694,
-          "p.value": 0.990745268860396,
-          "conf.low": -700.098396079434,
-          "conf.high": 37.798825208023
+          "estimate": -20.5660685691511,
+          "std.error": 1773.03698153585,
+          "statistic": -0.0115993455203265,
+          "p.value": 0.99074526882373,
+          "conf.low": -700.098394164221,
+          "conf.high": 37.7988250193957
         },
         {
           "term": "policyppo_sampled",
-          "estimate": 22.1516958099807,
-          "std.error": 1773.03700657149,
-          "statistic": 0.0124936454952034,
-          "p.value": 0.990031772477303,
-          "conf.low": -40.0585664713331,
-          "conf.high": 680.605508811724
+          "estimate": 22.1516958328912,
+          "std.error": 1773.03700152179,
+          "statistic": 0.0124936455437075,
+          "p.value": 0.990031772438606,
+          "conf.low": -40.0585662720407,
+          "conf.high": 680.605506954963
+        },
+        {
+          "term": "policydqn_eps005",
+          "estimate": 4.74599124658899e-08,
+          "std.error": 2507.45295266716,
+          "statistic": 1.89275385667385e-11,
+          "p.value": 0.999999999984898,
+          "conf.low": -72.8931644761425,
+          "conf.high": 72.8931645710623
         }
       ],
       "separation_warning": true
@@ -64,21 +87,30 @@
       "tidy": [
         {
           "term": "(Intercept)",
-          "estimate": 663.16,
-          "std_error": 33.5813792799438,
-          "statistic": 19.7478487846408,
-          "p_value": 1.10730054328477e-48,
-          "conf_low": 596.9369331301,
-          "conf_high": 729.383066869899
+          "estimate": 663.160000000007,
+          "std_error": 33.5813792799435,
+          "statistic": 19.7478487846412,
+          "p_value": 5.07475405271867e-56,
+          "conf_low": 597.072398817668,
+          "conf_high": 729.247601182346
         },
         {
           "term": "policyppo_sampled",
-          "estimate": 2269.04,
-          "std_error": 65.432757866532,
-          "statistic": 34.6774318244132,
-          "p_value": 4.7084829816128e-86,
-          "conf_low": 2140.00545786417,
-          "conf_high": 2398.07454213583
+          "estimate": 2269.03999999998,
+          "std_error": 65.4327578665312,
+          "statistic": 34.6774318244133,
+          "p_value": 1.94091193457949e-106,
+          "conf_low": 2140.26941049871,
+          "conf_high": 2397.81058950124
+        },
+        {
+          "term": "policydqn_eps005",
+          "estimate": 165.87,
+          "std_error": 51.034146174474,
+          "statistic": 3.2501768410689,
+          "p_value": 0.00128585879802062,
+          "conf_low": 65.4356410969937,
+          "conf_high": 266.304358903007
         }
       ]
     },
@@ -90,13 +122,13 @@
         "model": "completion_logistic",
         "outcome": "completion",
         "scale": "log_odds",
-        "estimate": 22.1516958099807,
-        "std_error": 1773.03700657149,
-        "statistic": 0.0124936454952034,
-        "p_value": 0.990031772477303,
-        "conf_low": -3452.93698032684,
-        "conf_high": 3497.2403719468,
-        "p_adj_holm": 0.990031772477303
+        "estimate": 22.1516958328912,
+        "std_error": 1773.03700152179,
+        "statistic": 0.0124936455437075,
+        "p_value": 0.990031772438606,
+        "conf_low": -3452.93697040671,
+        "conf_high": 3497.2403620725,
+        "p_adj_holm": 1
       },
       {
         "contrast": "ppo_sampled_vs_random",
@@ -111,7 +143,7 @@
         "p_value": 3.4497959954437e-108,
         "conf_low": 0.756375971313708,
         "conf_high": 0.903624028686292,
-        "p_adj_holm": 1.03493879863311e-107
+        "p_adj_holm": 3.10481639589933e-107
       },
       {
         "contrast": "ppo_sampled_vs_random",
@@ -120,13 +152,102 @@
         "model": "distance_ols_hc1",
         "outcome": "distance",
         "scale": "distance",
-        "estimate": 2269.04,
-        "std_error": 65.432757866532,
-        "statistic": 34.6774318244132,
-        "p_value": 4.7084829816128e-86,
-        "conf_low": 2140.00545786417,
-        "conf_high": 2398.07454213583,
-        "p_adj_holm": 9.41696596322559e-86
+        "estimate": 2269.03999999998,
+        "std_error": 65.4327578665312,
+        "statistic": 34.6774318244133,
+        "p_value": 1.94091193457949e-106,
+        "conf_low": 2140.26941049871,
+        "conf_high": 2397.81058950124,
+        "p_adj_holm": 1.35863835420565e-105
+      },
+      {
+        "contrast": "dqn_eps005_vs_random",
+        "group_a": "dqn_eps005",
+        "group_b": "random",
+        "model": "completion_logistic",
+        "outcome": "completion",
+        "scale": "log_odds",
+        "estimate": 4.74599124658899e-08,
+        "std_error": 2507.45295266716,
+        "statistic": 1.89275385667385e-11,
+        "p_value": 0.999999999984898,
+        "conf_low": -4914.51748010878,
+        "conf_high": 4914.5174802037,
+        "p_adj_holm": 1
+      },
+      {
+        "contrast": "dqn_eps005_vs_random",
+        "group_a": "dqn_eps005",
+        "group_b": "random",
+        "model": "completion_risk_diff",
+        "outcome": "completion",
+        "scale": "risk_difference",
+        "estimate": 0,
+        "std_error": 0,
+        "p_value": 1,
+        "conf_low": 0,
+        "conf_high": 0,
+        "p_adj_holm": 1
+      },
+      {
+        "contrast": "dqn_eps005_vs_random",
+        "group_a": "dqn_eps005",
+        "group_b": "random",
+        "model": "distance_ols_hc1",
+        "outcome": "distance",
+        "scale": "distance",
+        "estimate": 165.87,
+        "std_error": 51.034146174474,
+        "statistic": 3.2501768410689,
+        "p_value": 0.00128585879802062,
+        "conf_low": 65.4356410969937,
+        "conf_high": 266.304358903007,
+        "p_adj_holm": 0.00642929399010309
+      },
+      {
+        "contrast": "ppo_sampled_vs_dqn_eps005",
+        "group_a": "ppo_sampled",
+        "group_b": "dqn_eps005",
+        "model": "completion_logistic",
+        "outcome": "completion",
+        "scale": "log_odds",
+        "estimate": 22.1516957854313,
+        "std_error": 1773.03701112449,
+        "statistic": 0.0124936454492748,
+        "p_value": 0.990031772513946,
+        "conf_low": -3452.93698927512,
+        "conf_high": 3497.24038084598,
+        "p_adj_holm": 1
+      },
+      {
+        "contrast": "ppo_sampled_vs_dqn_eps005",
+        "group_a": "ppo_sampled",
+        "group_b": "dqn_eps005",
+        "model": "completion_risk_diff",
+        "outcome": "completion",
+        "scale": "risk_difference",
+        "estimate": 0.83,
+        "std_error": 0.0375632799419859,
+        "statistic": 22.0960470246976,
+        "p_value": 3.4497959954437e-108,
+        "conf_low": 0.756375971313708,
+        "conf_high": 0.903624028686292,
+        "p_adj_holm": 3.10481639589933e-107
+      },
+      {
+        "contrast": "ppo_sampled_vs_dqn_eps005",
+        "group_a": "ppo_sampled",
+        "group_b": "dqn_eps005",
+        "model": "distance_ols_hc1",
+        "outcome": "distance",
+        "scale": "distance",
+        "estimate": 2103.16999999998,
+        "std_error": 68.047864103812,
+        "statistic": 30.9072154974833,
+        "p_value": 8.32603600590649e-95,
+        "conf_low": 1969.25292450664,
+        "conf_high": 2237.08707549332,
+        "p_adj_holm": 4.99562160354389e-94
       }
     ],
     "caveat": "If a reference group has 0% or 100% completion, logistic Wald contrasts are unstable; prefer risk_difference and HC1 distance rows."
@@ -313,8 +434,96 @@
     ]
   },
   "q3": {
-    "status": "pending_data",
-    "reason": "No stochastic dqn_eps* policy paired with ppo_sampled on level 1-1."
+    "status": "active",
+    "level": "1-1",
+    "policies": ["ppo_sampled", "dqn_eps005"],
+    "logistic_model": [
+      {
+        "term": "(Intercept)",
+        "estimate": 1.58562726374039,
+        "std.error": 0.266217434032501,
+        "statistic": 5.95613607915253,
+        "p.value": 2.58271304473091e-09,
+        "conf.low": 1.09060630356879,
+        "conf.high": 2.14097273185656
+      },
+      {
+        "term": "policydqn_eps005",
+        "estimate": -22.1516957854314,
+        "std.error": 1773.03701112311,
+        "statistic": -0.0124936454492846,
+        "p.value": 0.990031772513938,
+        "conf.low": -680.605510477516,
+        "conf.high": 40.0585666555844
+      }
+    ],
+    "distance_model_hc1": [
+      {
+        "term": "(Intercept)",
+        "estimate": 2932.2,
+        "std_error": 56.1581407070851,
+        "statistic": 52.2132670897002,
+        "p_value": 1.00671912482865e-117,
+        "conf_low": 2821.45516500284,
+        "conf_high": 3042.94483499716
+      },
+      {
+        "term": "policydqn_eps005",
+        "estimate": -2103.17,
+        "std_error": 68.0478641038124,
+        "statistic": -30.9072154974835,
+        "p_value": 1.07825518614687e-77,
+        "conf_low": -2237.36157734215,
+        "conf_high": -1968.97842265785
+      }
+    ],
+    "contrasts": [
+      {
+        "contrast": "ppo_sampled_vs_dqn_eps005",
+        "group_a": "ppo_sampled",
+        "group_b": "dqn_eps005",
+        "model": "completion_logistic",
+        "outcome": "completion",
+        "scale": "log_odds",
+        "estimate": 22.1516957854314,
+        "std_error": 1773.03701112311,
+        "statistic": 0.0124936454492846,
+        "p_value": 0.990031772513938,
+        "conf_low": -3452.93698927241,
+        "conf_high": 3497.24038084328,
+        "p_adj_holm": 0.990031772513938
+      },
+      {
+        "contrast": "ppo_sampled_vs_dqn_eps005",
+        "group_a": "ppo_sampled",
+        "group_b": "dqn_eps005",
+        "model": "completion_risk_diff",
+        "outcome": "completion",
+        "scale": "risk_difference",
+        "estimate": 0.83,
+        "std_error": 0.0375632799419859,
+        "statistic": 22.0960470246976,
+        "p_value": 3.4497959954437e-108,
+        "conf_low": 0.756375971313708,
+        "conf_high": 0.903624028686292,
+        "p_adj_holm": 1.03493879863311e-107
+      },
+      {
+        "contrast": "ppo_sampled_vs_dqn_eps005",
+        "group_a": "ppo_sampled",
+        "group_b": "dqn_eps005",
+        "model": "distance_ols_hc1",
+        "outcome": "distance",
+        "scale": "distance",
+        "estimate": 2103.17,
+        "std_error": 68.0478641038124,
+        "statistic": 30.9072154974835,
+        "p_value": 1.07825518614687e-77,
+        "conf_low": 1968.97842265785,
+        "conf_high": 2237.36157734215,
+        "p_adj_holm": 2.15651037229374e-77
+      }
+    ]
   },
   "q4": {
     "status": "active",
@@ -348,6 +557,20 @@
         "mean_distance": 2932.2,
         "sd_distance": 561.581407070851,
         "median_distance": 3161
+      },
+      {
+        "policy": "dqn_eps005",
+        "level": "1-1",
+        "n": 100,
+        "successes": 0,
+        "failures": 100,
+        "completion_rate": 0,
+        "ci_low": 0,
+        "ci_high": 0.0369948074760019,
+        "ci_method": "Wilson",
+        "mean_distance": 829.03,
+        "sd_distance": 384.288308619211,
+        "median_distance": 808.5
       },
       {
         "policy": "ppo_sampled_1-2",
@@ -437,75 +660,84 @@
     "logistic_model": [
       {
         "term": "(Intercept)",
-        "estimate": -22.5660685232916,
-        "std.error": 4819.61423142211,
-        "statistic": -0.0046821316893309,
+        "estimate": -22.566068523292,
+        "std.error": 4819.61423142254,
+        "statistic": -0.00468213168933055,
         "p.value": 0.996264213062985,
-        "conf.low": -1869.7264499883,
-        "conf.high": 136.086161904647
+        "conf.low": -1869.72644998744,
+        "conf.high": 136.086161904849
       },
       {
         "term": "policyppo_sampled",
-        "estimate": 24.151695787032,
-        "std.error": 4819.61423877453,
-        "statistic": 0.00501112632474357,
-        "p.value": 0.996001716407002,
-        "conf.low": -144.953328386293,
-        "conf.high": 1814.01471676989
+        "estimate": 24.1516957870323,
+        "std.error": 4819.61423877495,
+        "statistic": 0.00501112632474319,
+        "p.value": 0.996001716407003,
+        "conf.low": -144.953328404787,
+        "conf.high": 1814.01471666875
+      },
+      {
+        "term": "policydqn_eps005",
+        "estimate": 3.13352298449997e-14,
+        "std.error": 6815.96381148408,
+        "statistic": 4.59732925697222e-18,
+        "p.value": 1,
+        "conf.low": -198.144164947114,
+        "conf.high": 198.144164947115
       },
       {
         "term": "policyppo_sampled_1-2",
-        "estimate": -1.35731107727098e-13,
-        "std.error": 6815.96381148359,
-        "statistic": -1.9913707214586e-17,
+        "estimate": -8.58690255730426e-14,
+        "std.error": 6815.96381148422,
+        "statistic": -1.25982220487089e-17,
         "p.value": 1,
-        "conf.low": -569.16026723793,
-        "conf.high": 569.16026723793
+        "conf.low": -198.144164947026,
+        "conf.high": 198.144164946965
       },
       {
         "term": "policyppo_sampled_1-3",
-        "estimate": -1.20932465523777e-13,
-        "std.error": 6815.96381148352,
-        "statistic": -1.77425333919805e-17,
+        "estimate": 5.87021566132457e-15,
+        "std.error": 6815.96381148397,
+        "statistic": 8.61245133290476e-19,
         "p.value": 1,
-        "conf.low": -608.183800533991,
-        "conf.high": 591.949387855354
+        "conf.low": -198.144164946704,
+        "conf.high": 198.144164946431
       },
       {
         "term": "policyppo_sampled_1-4",
-        "estimate": -6.35135071335264e-14,
-        "std.error": 6815.96381148353,
-        "statistic": -9.31834570871971e-18,
+        "estimate": -5.96970435059887e-14,
+        "std.error": 6815.96381148398,
+        "statistic": -8.75841556045342e-18,
         "p.value": 1,
-        "conf.low": -127.423489513541,
-        "conf.high": 184.791725561096
+        "conf.low": -198.144164947099,
+        "conf.high": 198.144164947104
       },
       {
         "term": "policyrandom_1-2",
-        "estimate": -1.04737509528734e-10,
-        "std.error": 6815.96381153179,
-        "statistic": -1.53665002375057e-14,
-        "p.value": 0.999999999999988,
-        "conf.low": -766.861354083633,
-        "conf.high": 673.310102089301
+        "estimate": -2.06588849822961e-10,
+        "std.error": 6815.96381157984,
+        "statistic": -3.03095579046328e-14,
+        "p.value": 0.999999999999976,
+        "conf.low": -198.144164950105,
+        "conf.high": 198.144164949691
       },
       {
         "term": "policyrandom_1-3",
-        "estimate": -2.14880365038496e-20,
-        "std.error": 6815.96381148348,
-        "statistic": -3.15260425350949e-24,
+        "estimate": -8.24271637973586e-20,
+        "std.error": 6815.96381148409,
+        "statistic": -1.20932513841225e-23,
         "p.value": 1,
-        "conf.low": -262.251443153392,
-        "conf.high": 334.373190695427
+        "conf.low": -198.144164847349,
+        "conf.high": 198.144164780838
       },
       {
         "term": "policyrandom_1-4",
-        "estimate": -2.15368328282967e-20,
-        "std.error": 6815.96381148349,
-        "statistic": -3.15976337667926e-24,
+        "estimate": -8.24875089752804e-20,
+        "std.error": 6815.96381148407,
+        "statistic": -1.2102104890331e-23,
         "p.value": 1,
-        "conf.low": -271.937594658063,
-        "conf.high": 361.754776198662
+        "conf.low": -198.144164947114,
+        "conf.high": 198.144164947114
       },
       {
         "term": "level1-2"
@@ -518,6 +750,9 @@
       },
       {
         "term": "policyppo_sampled:level1-2"
+      },
+      {
+        "term": "policydqn_eps005:level1-2"
       },
       {
         "term": "policyppo_sampled_1-2:level1-2"
@@ -541,6 +776,9 @@
         "term": "policyppo_sampled:level1-3"
       },
       {
+        "term": "policydqn_eps005:level1-3"
+      },
+      {
         "term": "policyppo_sampled_1-2:level1-3"
       },
       {
@@ -560,6 +798,9 @@
       },
       {
         "term": "policyppo_sampled:level1-4"
+      },
+      {
+        "term": "policydqn_eps005:level1-4"
       },
       {
         "term": "policyppo_sampled_1-2:level1-4"
@@ -583,75 +824,84 @@
     "distance_model_hc1": [
       {
         "term": "(Intercept)",
-        "estimate": 663.160000000001,
-        "std_error": 33.581379279944,
-        "statistic": 19.7478487846407,
-        "p_value": 6.82404262056635e-71,
-        "conf_low": 597.240968745884,
-        "conf_high": 729.079031254117
+        "estimate": 663.159999999999,
+        "std_error": 33.5813792799435,
+        "statistic": 19.7478487846409,
+        "p_value": 2.78483585343356e-72,
+        "conf_low": 597.252176737122,
+        "conf_high": 729.067823262876
       },
       {
         "term": "policyppo_sampled",
-        "estimate": 2269.04,
-        "std_error": 65.432757866532,
+        "estimate": 2269.04000000001,
+        "std_error": 65.4327578665326,
         "statistic": 34.6774318244131,
-        "p_value": 5.25717000237604e-161,
-        "conf_low": 2140.59786619452,
-        "conf_high": 2397.48213380547
+        "p_value": 1.84620213224898e-167,
+        "conf_low": 2140.61970477868,
+        "conf_high": 2397.46029522135
+      },
+      {
+        "term": "policydqn_eps005",
+        "estimate": 165.87,
+        "std_error": 51.0341461744737,
+        "statistic": 3.25017684106891,
+        "p_value": 0.00119656989097646,
+        "conf_low": 65.7088524068779,
+        "conf_high": 266.031147593122
       },
       {
         "term": "policyppo_sampled_1-2",
-        "estimate": -24.4700000000009,
-        "std_error": 42.7952027307708,
-        "statistic": -0.57179306180518,
-        "p_value": 0.567624419359318,
-        "conf_low": -108.475432975791,
-        "conf_high": 59.5354329757898
+        "estimate": -24.4700000000005,
+        "std_error": 42.7952027307702,
+        "statistic": -0.571793061805181,
+        "p_value": 0.567606395934686,
+        "conf_low": -108.46114981448,
+        "conf_high": 59.5211498144785
       },
       {
         "term": "policyppo_sampled_1-3",
-        "estimate": -264.329999999998,
+        "estimate": -264.330000000001,
         "std_error": 35.1434284128065,
-        "statistic": -7.52146309958976,
-        "p_value": 1.47062121416716e-13,
-        "conf_low": -333.315277126604,
-        "conf_high": -195.344722873392
+        "statistic": -7.52146309958985,
+        "p_value": 1.3219797933898e-13,
+        "conf_low": -333.303547791892,
+        "conf_high": -195.35645220811
       },
       {
         "term": "policyppo_sampled_1-4",
-        "estimate": -174.220000000001,
-        "std_error": 34.9482201104563,
-        "statistic": -4.98508935360273,
-        "p_value": 7.61133887626014e-07,
-        "conf_low": -242.822090299276,
-        "conf_high": -105.617909700726
+        "estimate": -174.22,
+        "std_error": 34.9482201104558,
+        "statistic": -4.98508935360278,
+        "p_value": 7.44200569162872e-07,
+        "conf_low": -242.810426116526,
+        "conf_high": -105.629573883473
       },
       {
         "term": "policyrandom_1-2",
-        "estimate": -126.590000000002,
-        "std_error": 47.3264783235047,
-        "statistic": -2.67482399883389,
-        "p_value": 0.00763108825162636,
-        "conf_low": -219.490162847619,
-        "conf_high": -33.6898371523856
+        "estimate": -126.59,
+        "std_error": 47.3264783235025,
+        "statistic": -2.67482399883396,
+        "p_value": 0.00761388219155616,
+        "conf_low": -219.474367345289,
+        "conf_high": -33.7056326547102
       },
       {
         "term": "policyrandom_1-3",
-        "estimate": -331.780000000001,
-        "std_error": 34.4230645605151,
-        "statistic": -9.63830513743882,
-        "p_value": 7.29473631492864e-21,
-        "conf_low": -399.351228975169,
-        "conf_high": -264.208771024833
+        "estimate": -331.78,
+        "std_error": 34.4230645605146,
+        "statistic": -9.63830513743893,
+        "p_value": 5.57540525004673e-21,
+        "conf_low": -399.339740066305,
+        "conf_high": -264.220259933695
       },
       {
         "term": "policyrandom_1-4",
         "estimate": -299.91,
-        "std_error": 37.1122161134106,
-        "statistic": -8.08116656476427,
-        "p_value": 2.39142041291603e-15,
-        "conf_low": -372.759936076048,
-        "conf_high": -227.060063923952
+        "std_error": 37.1122161134102,
+        "statistic": -8.08116656476437,
+        "p_value": 2.07999270859039e-15,
+        "conf_low": -372.747549646366,
+        "conf_high": -227.072450353634
       }
     ]
   },

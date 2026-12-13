@@ -36,6 +36,24 @@
     "mean_episode_length":37.0
   },
   {
+    "policy":"dqn_eps005",
+    "num_episodes":100,
+    "mean_reward":37.8335,
+    "mean_distance":829.03,
+    "best_distance":2022,
+    "completion_rate":0.0,
+    "mean_episode_length":240.04
+  },
+  {
+    "policy":"dqn_greedy",
+    "num_episodes":100,
+    "mean_reward":39.65,
+    "mean_distance":866.0,
+    "best_distance":866,
+    "completion_rate":0.0,
+    "mean_episode_length":227.0
+  },
+  {
     "policy":"ppo_greedy",
     "num_episodes":100,
     "mean_reward":3123.4,

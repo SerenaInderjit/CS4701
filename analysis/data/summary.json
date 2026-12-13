@@ -48,6 +48,30 @@
     "mean_duration_s": 0.20181794166564943
   },
   {
+    "policy": "dqn_eps005",
+    "level": "1-1",
+    "n": 100,
+    "mean_distance": 829.03,
+    "sd_distance": 384.28830861921125,
+    "mean_length": 240.04,
+    "sd_length": 348.0511665624101,
+    "mean_reward": 37.8335,
+    "completion_rate": 0.0,
+    "mean_duration_s": 1.201553008556366
+  },
+  {
+    "policy": "dqn_greedy",
+    "level": "1-1",
+    "n": 100,
+    "mean_distance": 866.0,
+    "sd_distance": 0.0,
+    "mean_length": 227.0,
+    "sd_length": 0.0,
+    "mean_reward": 39.650000000000006,
+    "completion_rate": 0.0,
+    "mean_duration_s": 1.1399177122116089
+  },
+  {
     "policy": "ppo_greedy",
     "level": "1-1",
     "n": 100,

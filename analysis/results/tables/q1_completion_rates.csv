@@ -1,3 +1,4 @@
 "policy","level","n","successes","failures","completion_rate","ci_low","ci_high","ci_method","mean_distance","sd_distance","median_distance"
 "random","1-1",100,0,100,0,0,0.0369948074760019,"Wilson",663.16,335.813792799437,696
 "ppo_sampled","1-1",100,83,17,0.83,0.74451818766357,0.891065239402268,"Wilson",2932.2,561.581407070851,3161
+"dqn_eps005","1-1",100,0,100,0,0,0.0369948074760019,"Wilson",829.03,384.288308619211,808.5
