@@ -11,7 +11,7 @@ from safetensors.torch import load_file
 from src.algorithms.cnn import ConvolutionalNeuralNetwork
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-_spec = importlib.util.spec_from_file_location("export_model_weights", REPO_ROOT / "scripts/export_model_weights.py")
+_spec = importlib.util.spec_from_file_location("weights", REPO_ROOT / "scripts/weights.py")
 exporter = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(exporter)
 
@@ -39,7 +39,7 @@ def test_export_writes_weights_only_and_sidecar(tmp_path):
     run_dir, checkpoint, model = make_fake_run(tmp_path)
     output = tmp_path / "out" / "fake.safetensors"
     metadata = tmp_path / "out" / "fake.json"
-    assert exporter.main(["--run", str(run_dir), "--output", str(output), "--metadata", str(metadata)]) == 0
+    assert exporter.main(['export', "--run", str(run_dir), "--output", str(output), "--metadata", str(metadata)]) == 0
 
     loaded = load_file(str(output))
     assert set(loaded) == set(model.state_dict())
@@ -61,7 +61,7 @@ def test_export_writes_weights_only_and_sidecar(tmp_path):
 def test_export_defaults_and_inference(tmp_path, monkeypatch):
     run_dir, _, _ = make_fake_run(tmp_path)
     monkeypatch.chdir(tmp_path)
-    assert exporter.main(["--run", str(run_dir)]) == 0
+    assert exporter.main(['export', "--run", str(run_dir)]) == 0
     assert (tmp_path / "models" / "ppo_fake.safetensors").exists()
     assert exporter.infer_algorithm({}, "runs/dqn_x") == "dqn"
     assert exporter.infer_algorithm({"algorithm": "dqn"}, "runs/ppo_x") == "dqn"

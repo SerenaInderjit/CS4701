@@ -13,8 +13,8 @@
   },
   "config_path": "data/runs/ppo_20261012_144448/config.yaml",
   "dtype": "float32",
-  "exported_weights_sha256": "bc211505b57508909e6d6438cbe7f8805a122671676f46d0cd7d403de9ffee5b",
-  "git_commit": "5768cb1b53904b9359740af95199f92e4c2e7f62",
+  "exported_weights_sha256": "914059acee36c568d937530a118680af4ed0c57dedd6d76dcea706b0d4a8b89c",
+  "git_commit": "3473f0cdb2df58f2c65a2807658bf58d3de624fa",
   "num_parameters": 6725959,
   "source_checkpoint": "data/runs/ppo_20261012_144448/checkpoints/best.pt",
   "source_checkpoint_sha256": "c449f4593913c483b4439a1faca0c38218ad3452959c0c15766de62af5f8cd86"

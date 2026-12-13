@@ -437,8 +437,7 @@ scripts/
   plot_results.py        Generate plots from saved results
   full_analysis.py       End-to-end baseline analysis (eval + analyze + plot)
   grid_search.py         Hyper-parameter sweep runner (N processes at a time)
-  push_weights.py        Upload checkpoints to Hugging Face Hub
-  pull_weights.py        Download checkpoints from Hugging Face Hub
+  weights.py             Export/push/pull model weight artifacts
   start_dashboard.sh     Start the dashboard in the background
   train_daemon.sh        Daemonized training that auto-resumes on crash
 configs/
@@ -491,8 +490,8 @@ Checkpoints live in `data/runs/<run_id>/checkpoints/` (gitignored, `*.pt`). To s
 publish to Hugging Face Hub:
 
 ```bash
-python scripts/push_weights.py --repo-id <user>/mario-ppo --run-id <run_id>
-python scripts/pull_weights.py --repo-id <user>/mario-ppo --run-id <run_id>
+python scripts/weights.py push --repo-id <user>/mario-ppo --run-id <run_id>
+python scripts/weights.py pull --repo-id <user>/mario-ppo --run-id <run_id>
 ```
 
 Hub layout: `<run_id>/config.yaml`, `<run_id>/run.json`, `<run_id>/checkpoints/best.pt`.

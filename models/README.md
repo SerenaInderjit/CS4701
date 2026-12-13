@@ -16,7 +16,7 @@ is confined to the offline exporter reading trusted local training artifacts.
 ## Export weights from a run
 
 ```bash
-PYTHONPATH=$PWD .venv/bin/python scripts/export_model_weights.py \
+PYTHONPATH=$PWD .venv/bin/python scripts/weights.py export \
   --run data/runs/ppo_20261012_144448 \
   --output models/ppo_1-1.safetensors
 # sidecar written next to it as models/ppo_1-1.json
