@@ -23,14 +23,12 @@ run_all <- function(project_root = NULL) {
   if (q4$status == 'active') { write_csv_table(q4$rates, file.path(paths$tables_dir, 'q4_rates.csv')); write_csv_table(q4$logistic_model, file.path(paths$tables_dir, 'q4_logistic.csv')); write_csv_table(q4$distance_model_hc1, file.path(paths$tables_dir, 'q4_distance_hc1.csv')) }
   write_csv_table(q5$binned, file.path(paths$tables_dir, 'q5_binned_training.csv'))
 
-  # plots
+  # plots (clean, distance-focused)
   rates_for_plot <- if (q4$status == 'active') q4$rates else q1$rates
-  save_plot(plot_completion_forest(rates_for_plot, facet_by_level = (q4$status=='active')), file.path(paths$plots_dir, 'completion_forest.png'))
-  dist_dat <- if (q4$status=='active') episodes %>% filter(is_stochastic(policy,deterministic)) %>% mutate(level=as.character(level)) else episodes %>% filter(level=='1-1', is_stochastic(policy, deterministic))
+  save_plot(plot_distance_by_level(rates_for_plot), file.path(paths$plots_dir, 'distance_by_level.png'))
+  dist_dat <- episodes %>% filter(is_stochastic(policy, deterministic)) %>% mutate(level = as.character(level))
   save_plot(plot_distance_boxplot(dist_dat, facet_by_level = (q4$status=='active')), file.path(paths$plots_dir, 'distance_boxplot.png'))
-  save_plot(plot_training_binned(q5$binned, q5$distance_model$tidy), file.path(paths$plots_dir, 'training_binned.png'))
-  failures_11 <- episodes %>% filter(level=='1-1', policy=='ppo_sampled', !as.logical(completion))
-  save_plot(plot_sampled_failures_hist(failures_11), file.path(paths$plots_dir, 'sampled_failures_hist.png'))
+  save_plot(plot_training_distance(q5$binned), file.path(paths$plots_dir, 'training_distance.png'))
 
   results <- list(q1=q1, q2=q2, q3=q3, q4=q4, q5=q5)
   jsonlite::write_json(results, file.path(paths$results_dir, 'regression_results.json'), auto_unbox=TRUE, null='null', digits=NA, pretty=TRUE)

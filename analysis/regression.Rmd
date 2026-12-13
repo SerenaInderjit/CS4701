@@ -50,7 +50,7 @@ if (results$q4$status == "active") knitr::kable(results$q4$rates, digits=3) else
 ```
 
 ## Q5 — PPO learning trend (binned OLS)
-Binned 50-update means (descriptive trend; updates are autocorrelated).
+50-update rolling window mean distance (descriptive trend; updates are autocorrelated).
 
 ```{r q5}
 s <- results$q5$distance_model$slope
@@ -59,9 +59,8 @@ cat(sprintf("Distance slope: %.2f per 1000 updates (95%% CI [%.2f, %.2f]), p=%.3
 ```
 
 ## Plots
-```{r plots, echo=FALSE, out.width='90%'}
-knitr::include_graphics("../plots/completion_forest.png")
+```{r plots, echo=FALSE, out.width='95%'}
+knitr::include_graphics("../plots/distance_by_level.png")
 knitr::include_graphics("../plots/distance_boxplot.png")
-knitr::include_graphics("../plots/training_binned.png")
-knitr::include_graphics("../plots/sampled_failures_hist.png")
+knitr::include_graphics("../plots/training_distance.png")
 ```
