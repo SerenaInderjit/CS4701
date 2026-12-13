@@ -46,6 +46,22 @@
             <thead><tr><th>Run</th><th>Combo</th><th>Status</th></tr></thead>
             <tbody id="resultsBody"></tbody>
         </table>
+
+        <h3>Sweep Plot</h3>
+        <div class="button-group">
+            <button id="sweepBtn">Generate Sweep Plot</button>
+            <label style="margin-left:1rem">Metric:
+                <select id="sweepMetric">
+                    <option value="best_distance">best_distance</option>
+                    <option value="mean_distance">mean_distance</option>
+                    <option value="mean_reward">mean_reward</option>
+                    <option value="mean_episode_length">mean_episode_length</option>
+                    <option value="policy_loss">policy_loss</option>
+                    <option value="value_loss">value_loss</option>
+                </select>
+            </label>
+        </div>
+        <div id="sweepResult"></div>
     </main>
     <script>
         const SWEEP_FIELDS = [
@@ -118,6 +134,20 @@
         }
         poll();
         setInterval(poll, 5000);
+
+        async function sweepPlot() {
+            const metric = document.getElementById('sweepMetric').value;
+            const res = await fetch(`/api/gridsearch/sweep_plot?metric=${encodeURIComponent(metric)}`);
+            const div = document.getElementById('sweepResult');
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                div.innerHTML = `<p style="color: #b00020">Error: ${data.detail || 'failed to generate sweep plot'}</p>`;
+                return;
+            }
+            const blob = await res.blob();
+            div.innerHTML = `<img src="${URL.createObjectURL(blob)}" style="max-width:100%">`;
+        }
+        document.getElementById('sweepBtn').addEventListener('click', sweepPlot);
     </script>
 </body>
 </html>
