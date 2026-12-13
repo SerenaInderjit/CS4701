@@ -45,7 +45,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", required=True, help="run directory, e.g. data/runs/ppo_...")
     parser.add_argument("--checkpoint", default=None, help="default: <run>/checkpoints/best.pt")
-    parser.add_argument("--episodes", type=int, default=100)
+    parser.add_argument("--episodes", type=int, default=100, help="episodes for the sampled policy")
+    parser.add_argument("--greedy-episodes", type=int, default=None,
+                        help="episodes for the greedy policy (default: same as --episodes; greedy is deterministic, so fewer suffice)")
     parser.add_argument("--timeout", type=int, default=2000, help="max agent steps per episode")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--output", default="data/results/baselines.json")
@@ -79,9 +81,10 @@ def main():
 
     all_results = {}
     try:
-        for label, deterministic in (
-            (policy_label(f"{args.name}_sampled", args.level), False),
-            (policy_label(f"{args.name}_greedy", args.level), True),
+        greedy_episodes = args.greedy_episodes if args.greedy_episodes is not None else args.episodes
+        for label, deterministic, num_episodes in (
+            (policy_label(f"{args.name}_sampled", args.level), False, args.episodes),
+            (policy_label(f"{args.name}_greedy", args.level), True, greedy_episodes),
         ):
             model = ConvolutionalNeuralNetwork(
                 output_dim=env.num_actions,
@@ -91,7 +94,7 @@ def main():
                 in_channels=int(config.get("num_stack", 4)),
             )
             policy = PPOPolicy(model, checkpoint_path=checkpoint, device=device, deterministic=deterministic)
-            results = evaluate(env, policy, num_episodes=args.episodes, timeout=args.timeout, metadata=metadata)
+            results = evaluate(env, policy, num_episodes=num_episodes, timeout=args.timeout, metadata=metadata)
             all_results[label] = results
             print(format_evaluation(label, results))
             wins = sum(e["flag_get"] for e in results["episodes"])

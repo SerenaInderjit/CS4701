@@ -52,7 +52,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", required=True, help="run directory, e.g. data/runs/dqn_...")
     parser.add_argument("--checkpoint", default=None, help="default: <run>/checkpoints/best.pt")
-    parser.add_argument("--episodes", type=int, default=100)
+    parser.add_argument("--episodes", type=int, default=100, help="episodes for the epsilon-greedy policy")
+    parser.add_argument("--greedy-episodes", type=int, default=None,
+                        help="episodes for the greedy policy (default: same as --episodes; greedy is deterministic, so fewer suffice)")
     parser.add_argument("--timeout", type=int, default=2000, help="max agent steps per episode")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--output", default="data/results/baselines.json")
@@ -84,14 +86,15 @@ def main():
         reward_config=reward_config_from_dict(config),
     )
 
+    greedy_episodes = args.greedy_episodes if args.greedy_episodes is not None else args.episodes
     variants = (
-        (policy_label(f"{args.name}_greedy", args.level), 0.0),
-        (policy_label(f"{args.name}_eps{int(EVAL_EPSILON * 100):03d}", args.level), EVAL_EPSILON),
+        (policy_label(f"{args.name}_greedy", args.level), 0.0, greedy_episodes),
+        (policy_label(f"{args.name}_eps{int(EVAL_EPSILON * 100):03d}", args.level), EVAL_EPSILON, args.episodes),
     )
 
     all_results = {}
     try:
-        for label, epsilon in variants:
+        for label, epsilon, num_episodes in variants:
             model = ConvolutionalNeuralNetwork(
                 output_dim=env.num_actions,
                 conv_channels=tuple(config.get("conv_channels", [32, 64, 64])),
@@ -100,7 +103,7 @@ def main():
                 in_channels=int(config.get("num_stack", 4)),
             )
             policy = DQNPolicy(model, checkpoint_path=checkpoint, device=device, epsilon=epsilon)
-            results = evaluate(env, policy, num_episodes=args.episodes, timeout=args.timeout, metadata=metadata)
+            results = evaluate(env, policy, num_episodes=num_episodes, timeout=args.timeout, metadata=metadata)
             all_results[label] = results
             print(format_evaluation(label, results))
             wins = sum(e["flag_get"] for e in results["episodes"])
