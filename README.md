@@ -352,10 +352,17 @@ single obstacle. The training curve (mean distance rising from ~800 to
 ~3000 over the run) is in each run's `metrics.jsonl` and on the dashboard run
 page.
 
-DQN is implemented and verified end to end but has not been trained to
-completion (a 300k-step run is ~6 hours on CPU), so it has no row in this
-table yet. Evaluate it with `bash run.sh eval_dqn --run <run_dir>` once it has
-trained; the results merge into the same `baselines.json`.
+Zero-shot generalization (PPO trained on 1-1 only, 100 sampled / 20 greedy episodes per level):
+
+| Level | PPO sampled | PPO greedy | Random | Always-right |
+|---|---:|---:|---:|---:|
+| 1-2 | 0% (mean 639) | 0% (677) | 0% (537) | 0% (180) |
+| 1-3 | 0% (mean 399) | 0% (420) | 0% (331) | 0% (292) |
+| 1-4 | 0% (mean 489) | 0% (549) | 0% (363) | 0% (230) |
+
+The 1-1 policy does not clear unseen levels zero-shot, but it still moves farther than trivial baselines on 1-2/1-4.
+
+DQN is implemented end-to-end (replay buffer, target network, epsilon schedule, checkpoint/resume, evaluation, dashboard). A 70k-step 1-1 training run can be launched with `./run.sh train_dqn --total-steps 70000`; evaluate with `bash run.sh eval_dqn --run <run_dir> --episodes 100` and merge into `baselines.json`.
 
 ## Tests
 
@@ -471,30 +478,18 @@ env.close()
 
 ## Status
 
-- Milestone 0 (environment setup, dummy policy, logging): done
-- Milestone 1 (preprocessing, reward, rollouts, checkpointing, evaluation): done
-- Milestone 2 (PPO): done. PPO trains and clears the level (82% sampled /
-  100% greedy completion), via `src/algorithms/ppo.py` + `src/training/trainer.py`,
-  run with `./run.sh train`
-- Milestone 3 (DQN): implemented and verified end to end, via
-  `src/algorithms/dqn.py` + `src/training/dqn_trainer.py`, run with
-  `./run.sh train_dqn`. The implementation is complete (replay buffer, target
-  network, epsilon annealing, checkpoint/resume, evaluation harness, dashboard
-  integration) and the full test suite passes. It has **not** been trained to
-  completion yet, so there are no DQN results to report: a full 300k-step run
-  takes roughly 6 hours on CPU at ~12-20 steps/s.
+- **PPO (1-1):** trained and evaluated (100 eps): sampled 82% completion (mean 2889), greedy 100% (3161).
+- **Generalization:** PPO 1-1 policy evaluated zero-shot on 1-2/1-3/1-4 (0% completion; partial distance transfer, see table above).
+- **DQN:** implemented and verified (replay buffer, target network, epsilon schedule, checkpoint/resume, eval/dashboard). 70k-step training/eval can be run via `./run.sh train_dqn --total-steps 70000` + `./run.sh eval_dqn --run <run_dir>`.
+- **Analysis:** reproducible exports + R regression (`scripts/export_analysis_data.py`, `analysis/regression.R`, Q1-Q5; Q3/Q4 activate when data is present).
+- **Model artifacts/service:** weights-only safetensors export + FastAPI predict service (`scripts/weights.py export`, `scripts/serve_model.py`, `models/ppo_1-1.*`).
 
-## Sharing model weights
+## Model weights
 
-Checkpoints live in `data/runs/<run_id>/checkpoints/` (gitignored, `*.pt`). To share them,
-publish to Hugging Face Hub:
+Training checkpoints (`*.pt`, gitignored) are the resume artifact; exported `.safetensors` are the serving artifact (see `models/README.md`).
 
 ```bash
+python scripts/weights.py export --run data/runs/ppo_20261012_144448 --output models/ppo_1-1.safetensors
 python scripts/weights.py push --repo-id <user>/mario-ppo --run-id <run_id>
 python scripts/weights.py pull --repo-id <user>/mario-ppo --run-id <run_id>
 ```
-
-Hub layout: `<run_id>/config.yaml`, `<run_id>/run.json`, `<run_id>/checkpoints/best.pt`.
-By default only the **top 10 runs by best distance** are pushed, and for each run
-only `best.pt` (+ `latest.pt` while training is unfinished). Pass `--include-top-k`
-to also push the top-3 periodic checkpoints, and `--max-runs` to change the cap.
