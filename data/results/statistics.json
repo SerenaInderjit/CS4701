@@ -74,11 +74,11 @@
   {
     "policy":"ppo_sampled",
     "num_episodes":100,
-    "mean_reward":2847.474,
-    "mean_distance":2889.19,
+    "mean_reward":2890.249,
+    "mean_distance":2932.2,
     "best_distance":3161,
-    "completion_rate":0.82,
-    "mean_episode_length":287.93
+    "completion_rate":0.83,
+    "mean_episode_length":280.37
   },
   {
     "policy":"ppo_sampled_1-2",
