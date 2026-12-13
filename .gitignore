@@ -29,7 +29,10 @@ logs/
 /checkpoints/
 /runs/
 /results/
-/models/
+/models/*
+!models/README.md
+!models/*.safetensors
+!models/*.json
 
 # Dashboard generated plots
 dashboard/frames/
