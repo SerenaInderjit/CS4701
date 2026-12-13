@@ -1,0 +1,67 @@
+---
+title: "CS4701 Mario RL Regression Analysis"
+author: "CS4701 Team (replace with names/NetIDs in report)"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+---
+
+<!-- Knit requires rmarkdown + pandoc. Canonical reproducible run (no pandoc): -->
+<!--   Rscript analysis/regression.R -->
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+# Source modular analysis pieces and run (sourcing alone does not auto-run).
+source("regression.R")
+results <- run_all(project_root = normalizePath("..", winslash = "/", mustWork = FALSE))
+```
+
+## Q1 — PPO vs baselines (level 1-1)
+Stochastic policies only; logistic completion model + robust (HC1) distance OLS; Holm-adjusted planned contrasts.
+
+```{r q1-rates}
+knitr::kable(results$q1$rates[, c("policy","level","n","successes","completion_rate","ci_low","ci_high","mean_distance")], digits = 3)
+```
+
+```{r q1-contrasts}
+knitr::kable(results$q1$contrasts[, c("contrast","model","scale","estimate","conf_low","conf_high","p_value","p_adj_holm")], digits = 4)
+```
+
+## Q2 — Sampled vs greedy PPO (descriptive)
+Greedy is a deterministic trajectory (episodes identical), so this is reported descriptively.
+
+```{r q2}
+q2 <- results$q2
+data.frame(mode=c("ppo_sampled","ppo_greedy"), n=c(q2$sampled$n,q2$greedy$n),
+  completion_rate=c(q2$sampled$completion_rate,q2$greedy$completion_rate),
+  mean_distance=c(q2$sampled$mean_distance,q2$greedy$mean_distance),
+  sd_distance=c(q2$sampled$sd_distance,q2$greedy$sd_distance))
+```
+
+## Q3 — PPO vs DQN
+```{r q3}
+if (results$q3$status == "active") knitr::kable(results$q3$contrasts, digits=4) else results$q3$reason
+```
+
+## Q4 — Generalization across levels
+```{r q4}
+if (results$q4$status == "active") knitr::kable(results$q4$rates, digits=3) else results$q4$reason
+```
+
+## Q5 — PPO learning trend (binned OLS)
+Binned 50-update means (descriptive trend; updates are autocorrelated).
+
+```{r q5}
+s <- results$q5$distance_model$slope
+cat(sprintf("Distance slope: %.2f per 1000 updates (95%% CI [%.2f, %.2f]), p=%.3g, R2=%.3f\n",
+  s$slope_per_1000_updates, s$conf_low_per_1000, s$conf_high_per_1000, s$p_value, s$r_squared))
+```
+
+## Plots
+```{r plots, echo=FALSE, out.width='90%'}
+knitr::include_graphics("../plots/completion_forest.png")
+knitr::include_graphics("../plots/distance_boxplot.png")
+knitr::include_graphics("../plots/training_binned.png")
+knitr::include_graphics("../plots/sampled_failures_hist.png")
+```

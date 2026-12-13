@@ -12,6 +12,42 @@
     "mean_duration_s": 0.24804894924163817
   },
   {
+    "policy": "always_right_1-2",
+    "level": "1-2",
+    "n": 20,
+    "mean_distance": 180.0,
+    "sd_distance": 0.0,
+    "mean_length": 24.0,
+    "sd_length": 0.0,
+    "mean_reward": 124.6,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.11128880977630615
+  },
+  {
+    "policy": "always_right_1-3",
+    "level": "1-3",
+    "n": 20,
+    "mean_distance": 292.0,
+    "sd_distance": 0.0,
+    "mean_length": 40.0,
+    "sd_length": 0.0,
+    "mean_reward": 236.3,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.1667015552520752
+  },
+  {
+    "policy": "always_right_1-4",
+    "level": "1-4",
+    "n": 20,
+    "mean_distance": 230.0,
+    "sd_distance": 0.0,
+    "mean_length": 37.0,
+    "sd_length": 0.0,
+    "mean_reward": 174.3,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.20181794166564943
+  },
+  {
     "policy": "ppo_greedy",
     "level": "1-1",
     "n": 100,
@@ -22,6 +58,42 @@
     "mean_reward": 3123.4,
     "completion_rate": 1.0,
     "mean_duration_s": 2.2294039702415467
+  },
+  {
+    "policy": "ppo_greedy_1-2",
+    "level": "1-2",
+    "n": 20,
+    "mean_distance": 677.0,
+    "sd_distance": 0.0,
+    "mean_length": 90.0,
+    "sd_length": 0.0,
+    "mean_reward": 620.3,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.49738708734512327
+  },
+  {
+    "policy": "ppo_greedy_1-3",
+    "level": "1-3",
+    "n": 20,
+    "mean_distance": 420.0,
+    "sd_distance": 0.0,
+    "mean_length": 36.0,
+    "sd_length": 0.0,
+    "mean_reward": 364.3,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.24716891050338746
+  },
+  {
+    "policy": "ppo_greedy_1-4",
+    "level": "1-4",
+    "n": 20,
+    "mean_distance": 549.0,
+    "sd_distance": 0.0,
+    "mean_length": 60.0,
+    "sd_length": 0.0,
+    "mean_reward": 492.9,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.440146803855896
   },
   {
     "policy": "ppo_sampled",
@@ -36,6 +108,42 @@
     "mean_duration_s": 2.3162722110748293
   },
   {
+    "policy": "ppo_sampled_1-2",
+    "level": "1-2",
+    "n": 100,
+    "mean_distance": 638.69,
+    "sd_distance": 265.2772780364429,
+    "mean_length": 121.62,
+    "sd_length": 72.42059810787971,
+    "mean_reward": 581.308,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.695142788887024
+  },
+  {
+    "policy": "ppo_sampled_1-3",
+    "level": "1-3",
+    "n": 100,
+    "mean_distance": 398.83,
+    "sd_distance": 103.61058163268183,
+    "mean_length": 43.92,
+    "sd_length": 10.966137041646052,
+    "mean_reward": 343.12699999999995,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.27978211879730225
+  },
+  {
+    "policy": "ppo_sampled_1-4",
+    "level": "1-4",
+    "n": 100,
+    "mean_distance": 488.94,
+    "sd_distance": 96.78277457556925,
+    "mean_length": 60.45,
+    "sd_length": 12.740910802639192,
+    "mean_reward": 432.01,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.4425274109840393
+  },
+  {
     "policy": "random",
     "level": "1-1",
     "n": 100,
@@ -48,6 +156,42 @@
     "mean_duration_s": 1.8568489980697631
   },
   {
+    "policy": "random_1-2",
+    "level": "1-2",
+    "n": 100,
+    "mean_distance": 536.57,
+    "sd_distance": 333.4796119947389,
+    "mean_length": 291.97,
+    "sd_length": 359.9155191278794,
+    "mean_reward": 475.691,
+    "completion_rate": 0.0,
+    "mean_duration_s": 1.5207151007652282
+  },
+  {
+    "policy": "random_1-3",
+    "level": "1-3",
+    "n": 100,
+    "mean_distance": 331.38,
+    "sd_distance": 75.6560238143265,
+    "mean_length": 50.68,
+    "sd_length": 12.965283871114657,
+    "mean_reward": 275.54400000000004,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.2080022192001343
+  },
+  {
+    "policy": "random_1-4",
+    "level": "1-4",
+    "n": 100,
+    "mean_distance": 363.25,
+    "sd_distance": 157.98973083876385,
+    "mean_length": 61.03,
+    "sd_length": 25.501220014387982,
+    "mean_reward": 306.647,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.34771920919418337
+  },
+  {
     "policy": "zero",
     "level": "1-1",
     "n": 100,
@@ -58,5 +202,41 @@
     "mean_reward": -40.0,
     "completion_rate": 0.0,
     "mean_duration_s": 11.69899220943451
+  },
+  {
+    "policy": "zero_1-2",
+    "level": "1-2",
+    "n": 20,
+    "mean_distance": 40.0,
+    "sd_distance": 0.0,
+    "mean_length": 80.0,
+    "sd_length": 0.0,
+    "mean_reward": -16.5,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.39569433927536013
+  },
+  {
+    "policy": "zero_1-3",
+    "level": "1-3",
+    "n": 20,
+    "mean_distance": 40.0,
+    "sd_distance": 0.0,
+    "mean_length": 1505.0,
+    "sd_length": 0.0,
+    "mean_reward": -45.0,
+    "completion_rate": 0.0,
+    "mean_duration_s": 7.925422859191895
+  },
+  {
+    "policy": "zero_1-4",
+    "level": "1-4",
+    "n": 20,
+    "mean_distance": 40.0,
+    "sd_distance": 0.0,
+    "mean_length": 1505.0,
+    "sd_length": 0.0,
+    "mean_reward": -45.0,
+    "completion_rate": 0.0,
+    "mean_duration_s": 8.613010048866272
   }
 ]

@@ -200,3 +200,25 @@ Notes for the R side:
   `as.integer()`/`factor()` as the model requires.
 - Regenerate the exports with the command above whenever
   `baselines.json` or a training run changes; do not edit the JSONs by hand.
+
+## R regression
+
+R 4.6.2 + `jsonlite, ggplot2, dplyr, broom, sandwich, lmtest`. No pandoc required.
+
+```bash
+Rscript analysis/regression.R
+```
+
+Modular code (each <200 lines): `analysis/regression.R` (entrypoint) sources
+`analysis/R/{utils,models,plots_tables,io,q1..q5,run_all}.R`. The notebook
+`analysis/regression.Rmd` sources the same entrypoint and calls `run_all()`.
+
+**Models (Q1-Q5):** Q1 logistic `completion ~ policy` + HC1-robust OLS
+`distance ~ policy` (reference=random), Holm-adjusted planned contrasts + Wilson
+CIs. Q2 sampled-vs-greedy PPO reported descriptively (greedy is deterministic).
+Q3 PPO-vs-DQN contrast (activates when DQN rows exist). Q4 `policy * level`
+logistic/HC1-OLS (activates when >1 level). Q5 binned (50-update) OLS trend on
+PPO training (`bin_mean_distance ~ bin`), reported as descriptive (autocorrelated).
+
+Outputs: `analysis/results/regression_results.json`, `analysis/results/provenance.json`,
+`analysis/results/tables/*.csv`, `analysis/plots/*.png`.

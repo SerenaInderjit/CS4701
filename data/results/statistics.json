@@ -9,6 +9,33 @@
     "mean_episode_length":40.0
   },
   {
+    "policy":"always_right_1-2",
+    "num_episodes":20,
+    "mean_reward":124.6,
+    "mean_distance":180.0,
+    "best_distance":180,
+    "completion_rate":0.0,
+    "mean_episode_length":24.0
+  },
+  {
+    "policy":"always_right_1-3",
+    "num_episodes":20,
+    "mean_reward":236.3,
+    "mean_distance":292.0,
+    "best_distance":292,
+    "completion_rate":0.0,
+    "mean_episode_length":40.0
+  },
+  {
+    "policy":"always_right_1-4",
+    "num_episodes":20,
+    "mean_reward":174.3,
+    "mean_distance":230.0,
+    "best_distance":230,
+    "completion_rate":0.0,
+    "mean_episode_length":37.0
+  },
+  {
     "policy":"ppo_greedy",
     "num_episodes":100,
     "mean_reward":3123.4,
@@ -16,6 +43,33 @@
     "best_distance":3161,
     "completion_rate":1.0,
     "mean_episode_length":283.0
+  },
+  {
+    "policy":"ppo_greedy_1-2",
+    "num_episodes":20,
+    "mean_reward":620.3,
+    "mean_distance":677.0,
+    "best_distance":677,
+    "completion_rate":0.0,
+    "mean_episode_length":90.0
+  },
+  {
+    "policy":"ppo_greedy_1-3",
+    "num_episodes":20,
+    "mean_reward":364.3,
+    "mean_distance":420.0,
+    "best_distance":420,
+    "completion_rate":0.0,
+    "mean_episode_length":36.0
+  },
+  {
+    "policy":"ppo_greedy_1-4",
+    "num_episodes":20,
+    "mean_reward":492.9,
+    "mean_distance":549.0,
+    "best_distance":549,
+    "completion_rate":0.0,
+    "mean_episode_length":60.0
   },
   {
     "policy":"ppo_sampled",
@@ -27,6 +81,33 @@
     "mean_episode_length":287.93
   },
   {
+    "policy":"ppo_sampled_1-2",
+    "num_episodes":100,
+    "mean_reward":581.308,
+    "mean_distance":638.69,
+    "best_distance":1337,
+    "completion_rate":0.0,
+    "mean_episode_length":121.62
+  },
+  {
+    "policy":"ppo_sampled_1-3",
+    "num_episodes":100,
+    "mean_reward":343.127,
+    "mean_distance":398.83,
+    "best_distance":745,
+    "completion_rate":0.0,
+    "mean_episode_length":43.92
+  },
+  {
+    "policy":"ppo_sampled_1-4",
+    "num_episodes":100,
+    "mean_reward":432.01,
+    "mean_distance":488.94,
+    "best_distance":741,
+    "completion_rate":0.0,
+    "mean_episode_length":60.45
+  },
+  {
     "policy":"random",
     "num_episodes":100,
     "mean_reward":601.425,
@@ -36,6 +117,33 @@
     "mean_episode_length":313.49
   },
   {
+    "policy":"random_1-2",
+    "num_episodes":100,
+    "mean_reward":475.691,
+    "mean_distance":536.57,
+    "best_distance":1317,
+    "completion_rate":0.0,
+    "mean_episode_length":291.97
+  },
+  {
+    "policy":"random_1-3",
+    "num_episodes":100,
+    "mean_reward":275.544,
+    "mean_distance":331.38,
+    "best_distance":653,
+    "completion_rate":0.0,
+    "mean_episode_length":50.68
+  },
+  {
+    "policy":"random_1-4",
+    "num_episodes":100,
+    "mean_reward":306.647,
+    "mean_distance":363.25,
+    "best_distance":958,
+    "completion_rate":0.0,
+    "mean_episode_length":61.03
+  },
+  {
     "policy":"zero",
     "num_episodes":100,
     "mean_reward":-40.0,
@@ -43,5 +151,32 @@
     "best_distance":40,
     "completion_rate":0.0,
     "mean_episode_length":2000.0
+  },
+  {
+    "policy":"zero_1-2",
+    "num_episodes":20,
+    "mean_reward":-16.5,
+    "mean_distance":40.0,
+    "best_distance":40,
+    "completion_rate":0.0,
+    "mean_episode_length":80.0
+  },
+  {
+    "policy":"zero_1-3",
+    "num_episodes":20,
+    "mean_reward":-45.0,
+    "mean_distance":40.0,
+    "best_distance":40,
+    "completion_rate":0.0,
+    "mean_episode_length":1505.0
+  },
+  {
+    "policy":"zero_1-4",
+    "num_episodes":20,
+    "mean_reward":-45.0,
+    "mean_distance":40.0,
+    "best_distance":40,
+    "completion_rate":0.0,
+    "mean_episode_length":1505.0
   }
 ]

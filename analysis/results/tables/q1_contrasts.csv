@@ -1,0 +1,4 @@
+"contrast","group_a","group_b","model","outcome","scale","estimate","std_error","statistic","p_value","conf_low","conf_high","p_adj_holm"
+"ppo_sampled_vs_random","ppo_sampled","random","completion_logistic","completion","log_odds",22.0824160110538,1773.03701024095,0.0124545713843012,0.990062946681617,-3453.00626731777,3497.17109933988,0.990062946681617
+"ppo_sampled_vs_random","ppo_sampled","random","completion_risk_diff","completion","risk_difference",0.82,0.0384187454245971,21.3437474581095,4.45747837916012e-101,0.74469925896779,0.89530074103221,1.33724351374804e-100
+"ppo_sampled_vs_random","ppo_sampled","random","distance_ols_hc1","distance","distance",2226.03,73.5411619984401,30.2691708902725,3.27116129751135e-76,2081.00554319868,2371.05445680131,6.54232259502271e-76
