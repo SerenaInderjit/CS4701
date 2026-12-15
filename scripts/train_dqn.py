@@ -65,7 +65,12 @@ def main():
                  if v is not None and k not in ("config", "resume", "run_dir", "level")}
     config.update(overrides)
     if args.level and not args.env_name:
-        config["env_name"] = env_name_for_level(args.level)
+        level = str(args.level).strip()
+        if level.lower() in ("world1", "all-world1", "world-1") or "," in level:
+            # multi-level training: pass through to make_training_environment parser
+            config["env_name"] = level
+        else:
+            config["env_name"] = env_name_for_level(level)
     config.setdefault("env_name", "SuperMarioBros-1-1-v0")
     config["device"] = resolve_device(config.get("device", "auto"))
     config["algorithm"] = "dqn"
@@ -98,6 +103,7 @@ def main():
         num_stack=config["num_stack"],
         frame_size=(config["frame_size"], config["frame_size"]),
         reward_config=reward_config,
+        seed=config.get("seed"),
     )
 
     # A second environment for the periodic greedy evaluation, so evaluating
@@ -110,6 +116,7 @@ def main():
             num_stack=config["num_stack"],
             frame_size=(config["frame_size"], config["frame_size"]),
             reward_config=reward_config,
+            seed=(config.get("seed", 0) + 10_000),
         )
 
     agent = DQN(

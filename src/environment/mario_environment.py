@@ -1,5 +1,5 @@
 from collections import deque
-from typing import Any, Dict, Optional, Tuple, cast
+from typing import Any, Dict, List, Optional, Sequence, Tuple, cast
 
 import numpy as np
 import gym_super_mario_bros
@@ -107,17 +107,153 @@ class MarioEnvironment:
         self.env.close()
 
 
+class MultiLevelMarioEnvironment:
+    """Mario env that randomly selects among levels on each reset.
+
+    This enables training a single policy across multiple levels (e.g. all of
+    World 1). The action space and preprocessing must be compatible across
+    levels (true for standard SMB levels with SIMPLE_MOVEMENT).
+    """
+
+    def __init__(
+        self,
+        env_names: Sequence[str],
+        frame_skip: int = 1,
+        preprocessor: Optional[ObservationPreprocessor] = None,
+        reward_shaper: Optional[RewardShaper] = None,
+        seed: Optional[int] = None,
+    ):
+        if not env_names:
+            raise ValueError("env_names must not be empty")
+        self.env_names = list(env_names)
+        self.frame_skip = frame_skip
+        self.reward_shaper = reward_shaper
+        self._frame_size = preprocessor.frame_size if preprocessor is not None else None
+        self._num_stack = preprocessor.num_stack if preprocessor is not None else None
+        self._rng = np.random.default_rng(seed)
+        self._current: Optional[MarioEnvironment] = None
+        self._current_env_name: Optional[str] = None
+        # Build one env to expose shape/action metadata.
+        self._current_env_name = self.env_names[0]
+        self._current = self._make(self._current_env_name)
+
+    def _make(self, env_name: str) -> MarioEnvironment:
+        pre = None
+        if self._frame_size is not None and self._num_stack is not None:
+            pre = ObservationPreprocessor(frame_size=self._frame_size, num_stack=self._num_stack)
+        return MarioEnvironment(
+            env_name=env_name,
+            frame_skip=self.frame_skip,
+            preprocessor=pre,
+            reward_shaper=self.reward_shaper,
+        )
+
+    @property
+    def num_actions(self) -> int:
+        assert self._current is not None
+        return self._current.num_actions
+
+    @property
+    def observation_shape(self) -> Tuple[int, ...]:
+        assert self._current is not None
+        return self._current.observation_shape
+
+    @property
+    def current_env_name(self) -> Optional[str]:
+        return self._current_env_name
+
+    def reset(self) -> Dict[str, Any]:
+        env_name = str(self._rng.choice(self.env_names))
+        if self._current is None or env_name != self._current_env_name:
+            if self._current is not None:
+                self._current.close()
+            self._current_env_name = env_name
+            self._current = self._make(env_name)
+        result = self._current.reset()
+        info = dict(result.get("info") or {})
+        info["env_name"] = env_name
+        result["info"] = info
+        return result
+
+    def step(self, action: int) -> Dict[str, Any]:
+        assert self._current is not None
+        result = self._current.step(action)
+        info = dict(result.get("info") or {})
+        info["env_name"] = self._current_env_name
+        result["info"] = info
+        return result
+
+    def render(self) -> None:
+        if self._current is not None:
+            self._current.render()
+
+    def close(self) -> None:
+        if self._current is not None:
+            self._current.close()
+            self._current = None
+
+
+def _parse_env_names(env_name: str) -> List[str]:
+    """Support single env id, comma-separated ids/levels, or 'world1'."""
+    raw = str(env_name).strip()
+    lower = raw.lower()
+    world1 = [f"SuperMarioBros-1-{i}-v0" for i in range(1, 5)]
+    if lower in ("world1", "all-world1", "world-1"):
+        return world1
+    if "," in raw:
+        parts = [p.strip() for p in raw.split(",") if p.strip()]
+    else:
+        parts = [raw]
+    names: List[str] = []
+    for p in parts:
+        if p.lower() in ("world1", "all-world1", "world-1"):
+            names.extend(world1)
+            continue
+        if "-" in p and not p.startswith("SuperMarioBros"):
+            try:
+                from src.evaluation.evaluation import env_name_for_level
+                names.append(env_name_for_level(p))
+                continue
+            except Exception:
+                pass
+        names.append(p)
+    seen = set()
+    out = []
+    for n in names:
+        if n not in seen:
+            seen.add(n)
+            out.append(n)
+    return out
+
+
 def make_training_environment(
     env_name: str = "SuperMarioBros-1-1-v0",
     frame_skip: int = 4,
     num_stack: int = 4,
     frame_size: Tuple[int, int] = (84, 84),
     reward_config: Optional[RewardConfig] = None,
-) -> MarioEnvironment:
-    """The standard RL setup: frame skip + grayscale/resize/stack + shaped reward."""
-    return MarioEnvironment(
-        env_name=env_name,
+    seed: Optional[int] = None,
+):
+    """The standard RL setup: frame skip + grayscale/resize/stack + shaped reward.
+
+    `env_name` may be a single env id, a comma-separated list of levels/env ids,
+    or 'world1' to train across all World 1 levels (1-1..1-4) with random
+    per-episode level selection.
+    """
+    env_names = _parse_env_names(env_name)
+    reward_shaper = RewardShaper(reward_config)
+    pre = ObservationPreprocessor(frame_size=frame_size, num_stack=num_stack)
+    if len(env_names) == 1:
+        return MarioEnvironment(
+            env_name=env_names[0],
+            frame_skip=frame_skip,
+            preprocessor=pre,
+            reward_shaper=reward_shaper,
+        )
+    return MultiLevelMarioEnvironment(
+        env_names=env_names,
         frame_skip=frame_skip,
-        preprocessor=ObservationPreprocessor(frame_size=frame_size, num_stack=num_stack),
-        reward_shaper=RewardShaper(reward_config),
+        preprocessor=pre,
+        reward_shaper=reward_shaper,
+        seed=seed,
     )
