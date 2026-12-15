@@ -78,7 +78,8 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     seed_everything(config["seed"])
 
-    run_dir = args.run_dir or os.path.join(RUNS_DIR, f"dqn_{datetime.now():%Y%m%d_%H%M%S}")
+    level_tag = str(config.get("env_name", "env")).replace("SuperMarioBros-", "").replace("-v0", "").replace(",", "+")
+    run_dir = args.run_dir or os.path.join(RUNS_DIR, f"dqn_{level_tag}_{datetime.now():%Y%m%d_%H%M%S}")
     checkpoint_dir = (
         args.checkpoint_dir
         or os.path.join(run_dir, config.get("checkpoint_dir", "checkpoints"))
