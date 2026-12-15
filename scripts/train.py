@@ -1,4 +1,4 @@
-"""Train PPO on Super Mario Bros 1-1.
+"""Train PPO on Super Mario Bros (default 1-1).
 
 Usage: ./run.sh train  (or: python scripts/train.py --config configs/ppo.yaml)
 
@@ -15,6 +15,7 @@ from datetime import datetime
 
 from src.algorithms.ppo import PPO
 from src.environment.mario_environment import make_training_environment
+from src.evaluation.evaluation import env_name_for_level
 from src.paths import RUNS_DIR
 from src.training.config import load_config, save_config
 from src.training.config import git_commit_hash, resolve_device, seed_everything
@@ -24,7 +25,7 @@ from src.environment.reward import RewardConfig
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train a PPO agent on Super Mario Bros 1-1")
+    parser = argparse.ArgumentParser(description="Train a PPO agent on Super Mario Bros")
     parser.add_argument("--config", type=str, default="configs/ppo.yaml")
 
     # Defaults are None so an explicit CLI arg always wins over the config file.
@@ -43,6 +44,10 @@ def main():
     parser.add_argument("--checkpoint-every", type=int, default=None)
     parser.add_argument("--device", type=str, default=None)
     parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--level", type=str, default=None,
+                        help="Mario level like 1-1..8-4 (sets env_name to SuperMarioBros-<level>-v0)")
+    parser.add_argument("--env", dest="env_name", type=str, default=None,
+                        help="explicit gym-super-mario-bros env id (overrides --level)")
     parser.add_argument("--resume", action="store_true",
                         help="continue from the latest checkpoint in --checkpoint-dir")
     parser.add_argument("--run-dir", type=str, default=None,
@@ -51,8 +56,11 @@ def main():
 
     config = load_config(args.config)
     overrides = {k: v for k, v in vars(args).items()
-                 if v is not None and k not in ("config", "resume", "run_dir")}
+                 if v is not None and k not in ("config", "resume", "run_dir", "level")}
     config.update(overrides)
+    if args.level and not args.env_name:
+        config["env_name"] = env_name_for_level(args.level)
+    config.setdefault("env_name", "SuperMarioBros-1-1-v0")
     config["device"] = resolve_device(config.get("device", "auto"))
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
@@ -71,9 +79,10 @@ def main():
         json.dump({
             "git_commit": git_commit_hash(),
             "seed": config["seed"],
+            "env_name": config["env_name"],
             "started_at": datetime.now().isoformat(),
         }, f, indent=2)
-    logging.info(f"Run directory: {run_dir}")
+    logging.info(f"Run directory: {run_dir} (env={config['env_name']})")
 
     base = RewardConfig()
     s = config.get("reward_scale", 1.0)
@@ -86,6 +95,7 @@ def main():
     )
 
     env = make_training_environment(
+        env_name=config["env_name"],
         frame_skip=config["frame_skip"],
         num_stack=config["num_stack"],
         frame_size=(config["frame_size"], config["frame_size"]),

@@ -11,8 +11,14 @@ VALID_LEVELS = {"1-1", "1-2", "1-3", "1-4"}
 
 
 def env_name_for_level(level: str) -> str:
-    if level not in VALID_LEVELS:
-        raise ValueError(f"Invalid level {level!r}; expected one of {sorted(VALID_LEVELS)}")
+    """Map a level like '1-2' to a gym-super-mario-bros env id.
+
+    Accepts any 'world-level' string (e.g. 1-1..8-4); keeps a soft check
+    for the common format to catch typos.
+    """
+    parts = str(level).split("-")
+    if len(parts) != 2 or not all(p.isdigit() for p in parts):
+        raise ValueError(f"Invalid level {level!r}; expected format like '1-1' (got {level!r})")
     return f"SuperMarioBros-{level}-v0"
 
 

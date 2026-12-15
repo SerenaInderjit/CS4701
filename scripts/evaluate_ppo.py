@@ -9,7 +9,7 @@ from pathlib import Path
 _SCRIPTS = Path(__file__).resolve().parent
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
-from helpers import add_repo_to_path, add_level_seed_args, run_metadata, save_merged_eval, wilson_interval
+from helpers import add_repo_to_path, add_level_seed_args, resolve_env_name, run_metadata, save_merged_eval, wilson_interval
 
 add_repo_to_path()
 
@@ -38,7 +38,7 @@ def main():
     checkpoint = args.checkpoint or os.path.join(args.run, "checkpoints", "best.pt")
     config = load_config(os.path.join(args.run, "config.yaml"))
     device = resolve_device(args.device)
-    env_name = env_name_for_level(args.level)
+    env_name = resolve_env_name(args)
     metadata = run_metadata(args, algorithm="ppo", env_name=env_name, checkpoint=checkpoint, device=device)
     env = make_training_environment(
         env_name=env_name, frame_skip=config["frame_skip"], num_stack=config["num_stack"],

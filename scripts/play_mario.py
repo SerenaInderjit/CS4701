@@ -26,6 +26,7 @@ import time
 
 from src.algorithms.cnn import ConvolutionalNeuralNetwork
 from src.environment.mario_environment import MarioEnvironment, make_training_environment
+from src.evaluation.evaluation import env_name_for_level
 from src.policies.baselines import ConstantPolicy, RandomPolicy
 from src.policies.dqn_policy import DQNPolicy
 from src.policies.ppo_policy import PPOPolicy
@@ -76,6 +77,8 @@ def main():
     parser.add_argument("--timeout", type=int, default=2000, help="max steps per episode")
     parser.add_argument("--device", type=str, default="cpu")
     parser.add_argument("--greedy", action="store_true", help="play argmax actions instead of sampling")
+    parser.add_argument("--level", type=str, default="1-1",
+                        help="Mario level to play, e.g. 1-1..8-4 (default 1-1)")
     parser.add_argument("--fps", type=int, default=15,
                         help="agent steps per second (15 ≈ real-time for frame_skip=4)")
     parser.add_argument("--save-frames", type=str, default=None,
@@ -85,18 +88,20 @@ def main():
     if args.policy in ("ppo", "dqn") and args.checkpoint is None:
         parser.error(f"--policy {args.policy} requires --checkpoint")
 
+    env_name = env_name_for_level(args.level)
     # PPO and DQN act on preprocessed stacks, so they need the training env,
     # built with the same frame settings the checkpoint was trained with.
     config = {}
     if args.policy in ("ppo", "dqn"):
         config = run_config_for(args.checkpoint)
         environment = make_training_environment(
+            env_name=env_name,
             frame_skip=config.get("frame_skip", 4),
             num_stack=config.get("num_stack", 4),
             frame_size=(config.get("frame_size", 84), config.get("frame_size", 84)),
         )
     else:
-        environment = MarioEnvironment()
+        environment = MarioEnvironment(env_name=env_name)
 
     policy = make_policy(args.policy, environment.num_actions, args.checkpoint, args.device,
                          config=config, deterministic=args.greedy)

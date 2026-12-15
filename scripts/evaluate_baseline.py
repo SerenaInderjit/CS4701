@@ -12,7 +12,7 @@ import yaml
 _SCRIPTS = Path(__file__).resolve().parent
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
-from helpers import add_repo_to_path, add_level_seed_args, run_metadata, save_merged_eval
+from helpers import add_repo_to_path, add_level_seed_args, resolve_env_name, run_metadata, save_merged_eval
 
 add_repo_to_path()
 
@@ -45,7 +45,7 @@ def main():
     add_level_seed_args(parser)
     args = parser.parse_args()
 
-    env_name = env_name_for_level(args.level)
+    env_name = resolve_env_name(args)
     metadata = run_metadata(args, algorithm="baseline", env_name=env_name)
     env = make_training_environment(env_name=env_name)
     policies = build_policies(args.config, env.num_actions, seed=args.seed)

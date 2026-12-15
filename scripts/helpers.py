@@ -52,8 +52,24 @@ def save_merged_eval(output_path: str | Path, all_results: dict) -> None:
 
 
 def add_level_seed_args(parser, *, default_level: str = "1-1", default_seed: int = 0) -> None:
-    parser.add_argument("--level", choices=["1-1", "1-2", "1-3", "1-4"], default=default_level)
+    parser.add_argument("--level", default=default_level,
+                        help="Mario level like 1-1, 1-2, ..., 8-4 (default: %(default)s)")
+    parser.add_argument("--env", dest="env_name", default=None,
+                        help="explicit gym-super-mario-bros env id (overrides --level)")
     parser.add_argument("--seed", type=int, default=default_seed)
+
+
+def resolve_env_name(args) -> str:
+    """Return env name from --env or --level."""
+    if getattr(args, "env_name", None):
+        return str(args.env_name)
+    level = getattr(args, "level", "1-1")
+    # allow standard levels; fall back to formatted name for any W-L pattern
+    try:
+        from src.evaluation.evaluation import env_name_for_level
+        return env_name_for_level(level)
+    except Exception:
+        return f"SuperMarioBros-{level}-v0"
 
 
 def run_metadata(args, *, algorithm: str, env_name: str, checkpoint: str | None = None,
@@ -61,9 +77,9 @@ def run_metadata(args, *, algorithm: str, env_name: str, checkpoint: str | None 
     from src.training.config import git_commit_hash
 
     meta = {
-        "level": args.level,
+        "level": getattr(args, "level", None),
         "env_name": env_name,
-        "seed": args.seed,
+        "seed": getattr(args, "seed", None),
         "algorithm": algorithm,
         "git_commit": git_commit_hash(),
     }
