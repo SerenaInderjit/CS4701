@@ -1,0 +1,21 @@
+{
+  "algorithm": "ppo",
+  "architecture": {
+    "conv_channels": [
+      64,
+      128,
+      128
+    ],
+    "frame_size": 84,
+    "hidden_dim": 1024,
+    "in_channels": 4,
+    "output_dim": 7
+  },
+  "config_path": "data/runs/ppo_1-2_20261215_125915/config.yaml",
+  "dtype": "float32",
+  "exported_weights_sha256": "69dd1424682edbeeb45a27d8f9f14bcbde9d377d42793a7dcae35ec471ea0a7c",
+  "git_commit": "0c5f5dfff4c1e25d89aecc187149c667df15452a",
+  "num_parameters": 6725959,
+  "source_checkpoint": "data/runs/ppo_1-2_20261215_125915/checkpoints/best.pt",
+  "source_checkpoint_sha256": "a92d7a2bb93f53016d5b8d110544b8238794c7a15cd90fb919315077a892b76f"
+}
