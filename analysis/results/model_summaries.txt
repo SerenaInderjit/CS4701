@@ -1,0 +1,597 @@
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+
+=== PPO vs DQN distance OLS (level 1-1) ===
+
+Call:
+stats::lm(formula = distance ~ policy, data = dat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2576.2  -126.3   271.8   568.0   568.0 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)        2593.01      74.33  34.887  < 2e-16 ***
+policyppo_sampled   296.18     105.11   2.818  0.00533 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 743.3 on 198 degrees of freedom
+Multiple R-squared:  0.03855,	Adjusted R-squared:  0.0337 
+F-statistic:  7.94 on 1 and 198 DF,  p-value: 0.005327
+
+
+--- HC1 robust coefficients (used for inference) ---
+
+t test of coefficients:
+
+                  Estimate Std. Error t value  Pr(>|t|)    
+(Intercept)       2593.010     82.269 31.5186 < 2.2e-16 ***
+policyppo_sampled  296.180    105.113  2.8177  0.005327 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+=== PPO vs DQN distance Welch t-test ===
+
+	Welch Two Sample t-test
+
+data:  ppo_dist and dqn_dist
+t = 2.8177, df = 188.45, p-value = 0.005352
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+  88.83016 503.52984
+sample estimates:
+mean of x mean of y 
+  2889.19   2593.01 
+
+
+=== PPO vs DQN distance Wilcoxon rank-sum ===
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  ppo_dist and dqn_dist
+W = 6190.5, p-value = 0.0003604
+alternative hypothesis: true location shift is not equal to 0
+95 percent confidence interval:
+ 4.789631e-05 3.158648e-05
+sample estimates:
+difference in location 
+          1.231555e-05 
+
+
+=== Level 1-1 distance OLS: distance ~ policy ===
+
+Call:
+stats::lm(formula = distance ~ policy, data = dat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2576.2  -361.2   271.8   318.6   746.8 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)         663.16      63.71   10.41   <2e-16 ***
+policyppo_sampled  2226.03      90.10   24.71   <2e-16 ***
+policydqn_eps005   1929.85      90.10   21.42   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 637.1 on 297 degrees of freedom
+Multiple R-squared:  0.708,	Adjusted R-squared:  0.706 
+F-statistic:   360 on 2 and 297 DF,  p-value: < 2.2e-16
+
+
+=== Level 1-2 distance OLS: distance ~ policy ===
+
+Call:
+stats::lm(formula = distance ~ policy, data = dat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1443.25  -345.57   -54.57   348.18  1074.85 
+
+Coefficients:
+                              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                     536.57      46.19  11.616  < 2e-16 ***
+policydqn_eps005_1-2            533.58      65.32   8.168 9.08e-15 ***
+policyppo12_wave1_sampled_1-2  2094.68      65.32  32.066  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 461.9 on 297 degrees of freedom
+Multiple R-squared:  0.789,	Adjusted R-squared:  0.7876 
+F-statistic: 555.3 on 2 and 297 DF,  p-value: < 2.2e-16
+
+
+=== Level 1-3 distance OLS: distance ~ policy ===
+
+Call:
+stats::lm(formula = distance ~ policy, data = dat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-428.75  -22.38    0.34   41.25  321.62 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(>|t|)    
+(Intercept)             331.38       7.61   43.54   <2e-16 ***
+policydqn_eps005_1-3    375.37      10.76   34.88   <2e-16 ***
+policyppo_sampled_1-3   451.28      10.76   41.93   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 76.1 on 297 degrees of freedom
+Multiple R-squared:  0.8716,	Adjusted R-squared:  0.8707 
+F-statistic:  1008 on 2 and 297 DF,  p-value: < 2.2e-16
+
+
+=== Level 1-4 distance OLS: distance ~ policy ===
+
+Call:
+stats::lm(formula = distance ~ policy, data = dat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1490.24  -132.25    27.83   155.25   594.75 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(>|t|)    
+(Intercept)             363.25      39.34   9.234   <2e-16 ***
+policydqn_eps005_1-4   1357.99      55.63  24.409   <2e-16 ***
+policyppo_sampled_1-4  1875.92      55.63  33.718   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 393.4 on 297 degrees of freedom
+Multiple R-squared:  0.8033,	Adjusted R-squared:  0.802 
+F-statistic: 606.5 on 2 and 297 DF,  p-value: < 2.2e-16
+
+
+=== PPO training distance trend (binned OLS): bin_mean_distance ~ bin ===
+
+Call:
+stats::lm(formula = bin_mean_distance ~ bin, data = binned)
+
+Residuals:
+     1      2      3      4      5      6 
+-340.8  175.8  254.7  124.0  -11.4 -202.3 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)   
+(Intercept)  1312.52     187.45   7.002  0.00219 **
+bin           217.81      61.91   3.518  0.02450 * 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 259 on 4 degrees of freedom
+Multiple R-squared:  0.7557,	Adjusted R-squared:  0.6947 
+F-statistic: 12.38 on 1 and 4 DF,  p-value: 0.0245
+
+
+=== Reward-distance relationship (episode level): distance ~ reward | level 1-1 | ppo_sampled ===
+
+Call:
+stats::lm(formula = distance ~ reward, data = d)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-12.068  -3.342  -1.461   2.920  16.415 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 7.014e+01  2.166e+00   32.38   <2e-16 ***
+reward      9.900e-01  7.411e-04 1335.90   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 4.873 on 98 degrees of freedom
+Multiple R-squared:  0.9999,	Adjusted R-squared:  0.9999 
+F-statistic: 1.785e+06 on 1 and 98 DF,  p-value: < 2.2e-16
+
+
+=== Reward-distance relationship (episode level): distance ~ reward | level 1-1 | dqn_eps005 ===
+
+Call:
+stats::lm(formula = distance ~ reward, data = d)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-23.549  -6.952  -6.067   8.684  65.607 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 88.61061    4.37480   20.25   <2e-16 ***
+reward      19.67505    0.03267  602.25   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 13.59 on 98 degrees of freedom
+Multiple R-squared:  0.9997,	Adjusted R-squared:  0.9997 
+F-statistic: 3.627e+05 on 1 and 98 DF,  p-value: < 2.2e-16
+
+
+=== Reward-distance relationship (episode level): distance ~ reward | level 1-2 | ppo12_wave1_sampled_1-2 ===
+
+Call:
+stats::lm(formula = distance ~ reward, data = d)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-111.62  -16.86   23.95   28.49   97.95 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -2.145e+02  2.417e+01  -8.876 3.32e-14 ***
+reward       1.154e+00  9.565e-03 120.620  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 52.37 on 98 degrees of freedom
+Multiple R-squared:  0.9933,	Adjusted R-squared:  0.9932 
+F-statistic: 1.455e+04 on 1 and 98 DF,  p-value: < 2.2e-16
+
+
+=== Reward-distance relationship (episode level): distance ~ reward | level 1-2 | dqn_eps005_1-2 ===
+
+Call:
+stats::lm(formula = distance ~ reward, data = d)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-8.634 -5.740 -3.968 -2.330 78.426 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 58.05954    4.31077   13.47   <2e-16 ***
+reward      20.21561    0.08141  248.33   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 14.05 on 98 degrees of freedom
+Multiple R-squared:  0.9984,	Adjusted R-squared:  0.9984 
+F-statistic: 6.167e+04 on 1 and 98 DF,  p-value: < 2.2e-16
+
+
+=== Reward-distance relationship (episode level): distance ~ reward | level 1-3 | ppo_sampled_1-3 ===
+
+Call:
+stats::lm(formula = distance ~ reward, data = d)
+
+Residuals:
+       Min         1Q     Median         3Q        Max 
+-1.317e-12  1.458e-14  1.458e-14  1.458e-14  1.458e-14 
+
+Coefficients:
+             Estimate Std. Error   t value Pr(>|t|)    
+(Intercept) 5.630e+01  8.321e-12 6.766e+12   <2e-16 ***
+reward      1.000e+00  1.146e-14 8.730e+13   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.338e-13 on 98 degrees of freedom
+Multiple R-squared:      1,	Adjusted R-squared:      1 
+F-statistic: 7.621e+27 on 1 and 98 DF,  p-value: < 2.2e-16
+
+
+=== Reward-distance relationship (episode level): distance ~ reward | level 1-3 | dqn_eps005_1-3 ===
+
+Call:
+stats::lm(formula = distance ~ reward, data = d)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-0.2179 -0.1501 -0.1345  0.0255  5.0635 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 60.58820    0.35498   170.7   <2e-16 ***
+reward      20.05698    0.01087  1845.3   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.582 on 98 degrees of freedom
+Multiple R-squared:      1,	Adjusted R-squared:      1 
+F-statistic: 3.405e+06 on 1 and 98 DF,  p-value: < 2.2e-16
+
+
+=== Reward-distance relationship (episode level): distance ~ reward | level 1-4 | ppo_sampled_1-4 ===
+
+Call:
+stats::lm(formula = distance ~ reward, data = d)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-20.9163  -4.1515  -0.2209   2.4732  18.0324 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 1.285e+02  1.263e+01   10.18   <2e-16 ***
+reward      9.595e-01  5.736e-03  167.29   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 6.336 on 98 degrees of freedom
+Multiple R-squared:  0.9965,	Adjusted R-squared:  0.9965 
+F-statistic: 2.799e+04 on 1 and 98 DF,  p-value: < 2.2e-16
+
+
+=== Reward-distance relationship (episode level): distance ~ reward | level 1-4 | dqn_eps005_1-4 ===
+
+Call:
+stats::lm(formula = distance ~ reward, data = d)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-23.304 -20.826   2.432  14.518  69.391 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 72.47171    4.60609   15.73   <2e-16 ***
+reward      19.79663    0.05144  384.82   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 16.91 on 98 degrees of freedom
+Multiple R-squared:  0.9993,	Adjusted R-squared:  0.9993 
+F-statistic: 1.481e+05 on 1 and 98 DF,  p-value: < 2.2e-16
+
+
+=== Loss-distance relationship (training level): mean_distance ~ loss | dqn_1-1_final (dqn) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-231.30  -88.01  -11.97   94.80  304.29 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   700.93      30.66   22.86   <2e-16 ***
+loss          174.80     105.92    1.65    0.104    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 130.9 on 67 degrees of freedom
+Multiple R-squared:  0.03906,	Adjusted R-squared:  0.02472 
+F-statistic: 2.723 on 1 and 67 DF,  p-value: 0.1036
+
+
+=== Loss-distance relationship (training level): mean_distance ~ loss | dqn_1-2_20261216_100738 (dqn) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-473.10 -130.08   -5.26  158.96  351.79 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   743.67      26.34  28.232   <2e-16 ***
+loss          188.47      81.36   2.317   0.0215 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 190.3 on 211 degrees of freedom
+Multiple R-squared:  0.0248,	Adjusted R-squared:  0.02018 
+F-statistic: 5.366 on 1 and 211 DF,  p-value: 0.02149
+
+
+=== Loss-distance relationship (training level): mean_distance ~ loss | dqn_1-3_20261216_105120 (dqn) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-287.55 -174.91   75.08  133.35  208.14 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   601.89      20.62  29.188   <2e-16 ***
+loss          -72.06      51.69  -1.394    0.165    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 155.6 on 194 degrees of freedom
+Multiple R-squared:  0.009918,	Adjusted R-squared:  0.004814 
+F-statistic: 1.943 on 1 and 194 DF,  p-value: 0.1649
+
+
+=== Loss-distance relationship (training level): mean_distance ~ loss | dqn_1-4_20261216_105120 (dqn) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1124.65  -583.00    79.51   525.32   959.84 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   947.54      83.11  11.401   <2e-16 ***
+loss          451.85     174.83   2.584   0.0105 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 566.4 on 194 degrees of freedom
+Multiple R-squared:  0.03328,	Adjusted R-squared:  0.0283 
+F-statistic: 6.679 on 1 and 194 DF,  p-value: 0.01049
+
+
+=== Loss-distance relationship (training level): mean_distance ~ policy_loss | ppo_1-1_20261215_125915 (ppo) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-708.25 -277.97  -52.17  213.68 1350.13 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)     1004         58  17.302   <2e-16 ***
+policy_loss   -24013       2464  -9.746   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 372.2 on 298 degrees of freedom
+Multiple R-squared:  0.2417,	Adjusted R-squared:  0.2392 
+F-statistic: 94.99 on 1 and 298 DF,  p-value: < 2.2e-16
+
+
+=== Loss-distance relationship (training level): mean_distance ~ value_loss | ppo_1-1_20261215_125915 (ppo) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-963.7 -197.3   23.4  194.2 2661.9 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  1993.19      34.69   57.45   <2e-16 ***
+value_loss  -2600.43     165.19  -15.74   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 315.8 on 298 degrees of freedom
+Multiple R-squared:  0.454,	Adjusted R-squared:  0.4522 
+F-statistic: 247.8 on 1 and 298 DF,  p-value: < 2.2e-16
+
+
+=== Loss-distance relationship (training level): mean_distance ~ policy_loss | ppo_1-2_20261215_125915 (ppo) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-1155.3  -442.0  -130.6   410.0  1408.4 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  2085.75      96.51  21.612  < 2e-16 ***
+policy_loss 24836.29    2874.10   8.641 3.45e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 544.7 on 298 degrees of freedom
+Multiple R-squared:  0.2004,	Adjusted R-squared:  0.1977 
+F-statistic: 74.67 on 1 and 298 DF,  p-value: 3.452e-16
+
+
+=== Loss-distance relationship (training level): mean_distance ~ value_loss | ppo_1-2_20261215_125915 (ppo) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-697.6 -443.1 -277.4  390.6 1516.2 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  1431.50      45.07  31.759  < 2e-16 ***
+value_loss  -2133.56     470.16  -4.538 8.25e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 589.1 on 298 degrees of freedom
+Multiple R-squared:  0.06464,	Adjusted R-squared:  0.0615 
+F-statistic: 20.59 on 1 and 298 DF,  p-value: 8.247e-06
+
+
+=== Loss-distance relationship (training level): mean_distance ~ policy_loss | ppo_1-3_20261215_185435 (ppo) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-416.04    0.22   52.08   67.88   98.08 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   683.69      20.23  33.803   <2e-16 ***
+policy_loss -2406.67    1470.88  -1.636    0.103    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 119.3 on 298 degrees of freedom
+Multiple R-squared:  0.008904,	Adjusted R-squared:  0.005578 
+F-statistic: 2.677 on 1 and 298 DF,  p-value: 0.1029
+
+
+=== Loss-distance relationship (training level): mean_distance ~ value_loss | ppo_1-3_20261215_185435 (ppo) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-295.93   -5.46   11.35   15.08  625.18 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  767.930      3.867  198.56   <2e-16 ***
+value_loss  -692.108     22.988  -30.11   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 59.61 on 298 degrees of freedom
+Multiple R-squared:  0.7526,	Adjusted R-squared:  0.7518 
+F-statistic: 906.5 on 1 and 298 DF,  p-value: < 2.2e-16
+
+
+=== Loss-distance relationship (training level): mean_distance ~ policy_loss | ppo_1-4_20261215_185435 (ppo) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-1680.9  -128.3   156.3   309.5   503.7 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  2113.55      90.97  23.233  < 2e-16 ***
+policy_loss  7492.87    2535.12   2.956  0.00337 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 472.3 on 298 degrees of freedom
+Multiple R-squared:  0.02848,	Adjusted R-squared:  0.02522 
+F-statistic: 8.736 on 1 and 298 DF,  p-value: 0.003369
+
+
+=== Loss-distance relationship (training level): mean_distance ~ value_loss | ppo_1-4_20261215_185435 (ppo) ===
+
+Call:
+stats::lm(formula = f, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-609.67  -94.23   62.18  115.81 2527.31 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  2118.85      15.14  139.92   <2e-16 ***
+value_loss  -3824.44     116.48  -32.83   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 223 on 298 degrees of freedom
+Multiple R-squared:  0.7834,	Adjusted R-squared:  0.7827 
+F-statistic:  1078 on 1 and 298 DF,  p-value: < 2.2e-16
+
+Warning messages:
+1: In summary.lm(fit) : essentially perfect fit: summary may be unreliable
+2: In summary.lm(x$fit) :
+  essentially perfect fit: summary may be unreliable

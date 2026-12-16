@@ -17,7 +17,7 @@ if (length(trailing) >= 2) {
   }
 }
 
-for (f in c("R/utils.R","R/models.R","R/plots_tables.R","R/io.R","R/baseline_policy_comparison.R","R/greedy_vs_sampled.R","R/ppo_vs_dqn.R","R/policy_by_level.R","R/training_trend.R","R/run_all.R")) {
+for (f in c("R/utils.R","R/models.R","R/plots_tables.R","R/io.R","R/baseline_policy_comparison.R","R/greedy_vs_sampled.R","R/ppo_vs_dqn.R","R/training_trend.R","R/reward_loss_relationships.R","R/run_all.R")) {
   source(file.path(script_dir, f), local = FALSE)
 }
 

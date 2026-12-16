@@ -47,8 +47,8 @@ run_training_trend <- function(training) {
 
   list(status='ok', n_rows_raw=nrow(training %>% filter(algorithm=='ppo')), n_rows_deduped=nrow(ppo),
        coverage=coverage, n_bins=nrow(binned), binned=binned,
-       distance_model=list(tidy=dist_tidy, glance=dist_glance, slope=dist_slope),
-       entropy_model=list(tidy=ent_tidy, glance=ent_glance, slope=ent_slope),
+       distance_model=list(tidy=dist_tidy, glance=dist_glance, slope=dist_slope, fit=dist_fit),
+       entropy_model=list(tidy=ent_tidy, glance=ent_glance, slope=ent_slope, fit=ent_fit),
        loss_summary=loss_summary,
        caveat='Training updates are autocorrelated; binned OLS is a descriptive trend summary, not independent-sample inference.')
 }

@@ -144,13 +144,9 @@ choose_dqn_eps_policy <- function(policies) {
   if (length(candidates) > 0) candidates[1] else NULL
 }
 
-# Planned contrasts: every non-reference policy vs the reference (random),
-# plus ppo_sampled vs dqn_eps005 when both are present. One row per pair per
-# model/scale (logistic log-odds, completion risk difference, HC1 distance).
-# The log-odds rows are the raw glm contrasts; see the separation caveat in
-# run_all() (a 0/100 reference group makes Wald log-odds intervals unstable,
-# which is why the risk-difference rows are reported alongside).
-build_planned_contrasts <- function(logistic_fit, distance_fit, dat, reference) {
+# Planned distance contrasts (HC1 OLS): non-reference policies vs reference,
+# plus ppo_sampled vs dqn_eps when both present.
+build_distance_contrasts <- function(distance_fit, dat, reference) {
   policies <- levels(dat$policy)
   dqn_policy <- choose_dqn_eps_policy(policies)
   pairs <- list()
@@ -185,18 +181,12 @@ build_planned_contrasts <- function(logistic_fit, distance_fit, dat, reference) 
   }
 
   for (pair in pairs) {
-    add_row(pair, "completion_logistic", "completion", "log_odds",
-            model_contrast(logistic_fit$model, stats::vcov(logistic_fit$model),
-                           pair$group_a, pair$group_b, reference, dist = "normal"))
-    add_row(pair, "completion_risk_diff", "completion", "risk_difference",
-            risk_difference_contrast(dat, pair$group_a, pair$group_b))
     add_row(pair, "distance_ols_hc1", "distance", "distance",
             model_contrast(distance_fit$model, distance_fit$vcov,
                            pair$group_a, pair$group_b, reference, dist = "t"))
   }
 
   contrasts <- do.call(rbind, rows)
-  # Holm adjustment across the planned contrast family (all rows above).
   contrasts$p_adj_holm <- stats::p.adjust(contrasts$p_value, method = "holm")
   contrasts
 }

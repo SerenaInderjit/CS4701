@@ -8,9 +8,8 @@ run_ppo_vs_dqn <- function(episodes, comparison_level='1-1') {
   }
   dat <- episodes %>% filter(level==comparison_level, policy %in% c('ppo_sampled', dqn_policy)) %>% mutate(completion=as.logical(completion))
   dat$policy <- ordered_policy_factor(dat$policy, reference=dqn_policy)
-  log_fit <- fit_logistic(dat)
   dist_fit <- fit_distance_robust(dat)
-  contrasts <- build_planned_contrasts(log_fit, dist_fit, dat, reference=dqn_policy)
+  contrasts <- build_distance_contrasts(dist_fit, dat, reference=dqn_policy)
   contrasts <- contrasts %>% filter(contrast == paste0('ppo_sampled_vs_', dqn_policy))
 
   # Distance-focused hypothesis test (PPO sampled vs DQN epsilon-greedy, level 1-1)
@@ -29,5 +28,6 @@ run_ppo_vs_dqn <- function(episodes, comparison_level='1-1') {
     wilcox_w=unname(wilcox$statistic), wilcox_p=wilcox$p.value,
     stringsAsFactors=FALSE
   )
-  list(status='active', level=comparison_level, policies=c('ppo_sampled', dqn_policy), logistic_model=log_fit$tidy, distance_model_hc1=dist_fit$tidy, contrasts=contrasts, distance_test=distance_test)
+  list(status='active', level=comparison_level, policies=c('ppo_sampled', dqn_policy), distance_model_hc1=dist_fit$tidy, contrasts=contrasts, distance_test=distance_test,
+       distance_fit=dist_fit$model, distance_vcov_hc1=dist_fit$vcov)
 }
