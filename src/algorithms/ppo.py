@@ -78,8 +78,13 @@ class PPO:
         hidden_dim: int = 1024,
         ent_coef: float = 0.01,
         max_grad_norm: float = 0.5,
+        normalize_returns: bool = True,
     ):
         self.learning_rate = learning_rate
+        # Ablation switch: False trains the critic on raw returns (the
+        # statistics stay at mean 0 / std 1, so normalize/denormalize are the
+        # identity). That is how the first, non-learning version worked.
+        self.normalize_returns = normalize_returns
         self.gamma = gamma
         self.gae_lambda = gae_lambda
         self.epsilon = epsilon
@@ -199,7 +204,8 @@ class PPO:
         )
 
         # Normalize value targets with running return statistics.
-        self.return_stats.update(returns_raw)
+        if self.normalize_returns:
+            self.return_stats.update(returns_raw)
         returns = torch.as_tensor(
             (returns_raw - self.return_stats.mean) / self.return_stats.std,
             dtype=torch.float32, device=self.device,

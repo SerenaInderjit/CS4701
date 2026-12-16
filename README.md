@@ -1,12 +1,18 @@
 # CS 4701 Project: Reinforcement Learning for Super Mario Bros 1
 
-Training RL agents (PPO, then DQN) to play Super Mario Bros level 1-1 using
-`gym-super-mario-bros` and PyTorch.
+Training RL agents (PPO and DQN) to play Super Mario Bros using
+`gym-super-mario-bros` and PyTorch. Most work is on level 1-1; any World 1
+level can be trained and evaluated with `--level`.
 
-**Current result:** PPO beats every baseline. The trained agent finishes the
-level in 82% of episodes when sampling actions and in 100% of episodes when
-playing greedily; random, always-right and zero never finish (see
-[Results](#results-level-1-1-100-episodes)).
+**Current result:** both agents beat every baseline on 1-1. PPO finishes the
+level in 82% of episodes when sampling actions and in 100% when playing
+greedily (2M training steps). DQN (Double DQN with 3-step returns, 3M
+training steps) finishes 100% of greedy episodes, including from all 31
+no-op start offsets, and 57% with epsilon = 0.05. Random, always-right
+and zero never finish (see [Results](#results-level-1-1-100-episodes)). The
+1-1 agent does not generalize to 1-2/1-3/1-4 zero-shot, but starting from it
+speeds up learning on 1-2, and continued training finishes 1-2 in 61% of
+sampled episodes (see [Other World 1 levels](#other-world-1-levels)).
 
 ## Setup
 
@@ -51,6 +57,13 @@ export PYTHONPATH="$PWD"
 | `python scripts/plot_results.py` | Generate comparison plots |
 | `bash run.sh analysis` | Baselines end to end: eval, analyze, plot |
 | `bash run.sh play` | Watch a baseline policy play with the game window open |
+| `python scripts/train.py --level 1-2` | Train PPO on another level (also `train_dqn.py`, the evaluation scripts and `play_mario.py` take `--level`) |
+| `python scripts/train.py --level 1-2 --init-from <checkpoint>` | Fine-tune a trained PPO agent on another level (transfer) |
+| `python scripts/make_plots.py` | Regenerate every plot in `data/plots/` (exact commands and file names for each) |
+| `python scripts/plot_levels.py` | Per-level statistics and plots from `data/results/levels.json` |
+| `python scripts/plot_training_curves.py --run <dir>=<label> ... [--out <png>]` | Overlay training curves of PPO/DQN runs against environment steps |
+| `python scripts/analyze_ppo_failures.py --run <run_dir>` | Sampled-vs-greedy failure analysis for a PPO run |
+| `python scripts/plot_dqn_diagnostics.py --run <run_dir>` | Loss, TD error, Q-values, gradient norm, epsilon and distance of a DQN run |
 
 `play` doesn't forward arguments. To choose a policy or episode count, call the
 script directly:
@@ -100,7 +113,11 @@ version trains reliably because of these changes:
 
 - **Normalized value targets.** The critic trains on returns normalized with
   running mean/std, while `act()` and `value_of()` still return raw reward
-  units so GAE is unaffected. This is the key fix.
+  units so GAE is unaffected. (The [ablation](#ppo-ablations) shows that,
+  with the other changes in place, turning this off alone does not slow
+  learning: the critic's loss is in raw units but its explained variance is
+  the same. The earlier failure was the combination of changes, not this one
+  alone.)
 - **Orthogonal initialization**, with a small output gain on the policy head
   so the policy starts near uniform.
 - **Entropy bonus** (`ent_coef`) and **gradient clipping** (`max_grad_norm`).
@@ -164,10 +181,12 @@ DQN is an off-policy alternative to PPO, implemented in
 `src/algorithms/dqn.py` with the training loop in
 `src/training/dqn_trainer.py`. The differences that matter:
 
-- **One gradient step per environment step** after a burn-in
-  (`train_start`), instead of `epochs` passes over a fresh rollout. It is
-  much slower per step: about 12-20 steps/s on CPU, so a 300k-step run
-  takes ~6 hours. Watch the `steps/s` field in the log line.
+- **One gradient step every `train_freq` environment steps** (default 4, as
+  in the Atari DQN papers) after a burn-in (`train_start`), instead of
+  `epochs` passes over a fresh rollout. On an M1 with MPS this runs at
+  ~80 steps/s alone (~50 with other training jobs sharing the GPU), so the
+  default 500k-step run takes ~1.7 hours. With `train_freq: 1` it is several
+  times slower. Watch the `steps/s` field in the log line.
 - **A replay buffer** (`src/training/replay_buffer.py`) stores the last
   `buffer_size` transitions and samples mini-batches uniformly at random.
   Consecutive Mario frames are highly correlated; shuffling decorrelates
@@ -182,13 +201,88 @@ DQN is an off-policy alternative to PPO, implemented in
   channels and a 512-unit dense layer, with no softmax (the output is a
   Q-value per action, so the greedy action is the argmax).
 
+### What makes DQN learn here
+
+The first DQN (plain DQN, one gradient step per env step, 70k steps) never
+got past x = 722 greedy and never reached the flag in training. The current
+config adds three standard extensions, each switchable in `configs/dqn.yaml`:
+
+- **n-step returns (`n_step: 3`).** The buffer stores
+  `(s_t, a_t, r_t + g r_{t+1} + g^2 r_{t+2}, s_{t+3})` and the bootstrap is
+  discounted by `gamma^3`. Reward travels back three steps per update instead
+  of one, which matters for delayed outcomes like a jump that only pays off
+  when Mario lands. Built by `NStepAccumulator` in `replay_buffer.py`;
+  at episode end the pending transitions are flushed as terminal with their
+  truncated returns.
+- **Double DQN (`double: true`).** The online network picks the next action
+  and the target network evaluates it, which removes the upward bias of
+  `max`.
+- **`train_freq: 4`.** Four times as many environment steps in the same
+  wall-clock time, plus a larger buffer (50k), longer epsilon decay (100k)
+  and a lower learning rate (1e-4).
+
+With these, the training mean distance rose steadily from ~750 to ~2100 over
+500k steps and the agent started reaching the flag in training from ~200k
+steps on (see `data/plots/comparison/ppo_vs_dqn.png`).
+
+### Training DQN to finish the level
+
+500k steps was not enough: greedy play stood still in front of the flagpole
+and epsilon = 0.05 finished only 10% of episodes. The final run,
+`data/runs/dqn_20261215_130701`, is that same agent trained further with the
+same config, resumed twice with a larger `--total-steps` (0-500k, then to
+1.95M, then to 3M; see its `continued_from.json`). Because the learning rate
+anneals linearly to 0 at `total_steps`, each extension is a mild learning-rate
+warm restart. Greedy evaluations started reaching the flag around 1M steps
+and do so in most periodic evaluations from 1.1M on; training
+completion (with epsilon = 0.05) rose from 5% at 500k to about 65% at 3M
+(`data/plots/dqn_20261215_130701/training_diagnostics.png`).
+
+To continue a run the same way: a finished run has no `latest.pt`, so copy
+the checkpoint to continue from into its place, then resume with the new
+total:
+
+```bash
+RUN="data/runs/dqn_<timestamp>"
+cp "$RUN/checkpoints/checkpoint_<step>.pt" "$RUN/checkpoints/latest.pt"
+bash run.sh train_dqn --config "$RUN/config.yaml" --run-dir "$RUN" \
+  --checkpoint-dir "$RUN/checkpoints" --total-steps 3000000 --resume
+```
+
+Only `best.pt` and the top 3 periodic checkpoints by score are kept, so copy
+any checkpoint you want to keep out of `checkpoints/` while training runs.
+
+Things that were tried and did not help, each as a branch from the main run
+(both options are off by default and can be set in the config or on the
+command line):
+
+- **Dueling head (`dueling: true`, `--dueling true`).** Q = V + A - mean(A)
+  (Wang et al. 2016). A fresh dueling run was no better than the plain
+  network at the same step count (at 475k steps greedy play was stuck at the
+  flagpole and epsilon = 0.05 finished 30%).
+- **Stall limit (`stall_limit: 60`, `--stall-limit 60`).** Ends a training
+  episode as a failure after 60 agent steps without a new maximum x, to make
+  standing still costly. The evaluation environment never uses it. Added at
+  1.5M steps it gave greedy play a new stall (on the staircase, 0/30) and
+  lowered epsilon = 0.05 completion to 40%.
+- **Less exploration late (`--epsilon-end 0.01`).** Raised training
+  completion to 85%, but only because fewer random actions are taken; greedy
+  play from no-op starts got worse (66-72% vs 86% for the main run).
+
+**Checkpoints differ a lot.** Late in training, checkpoints 25k steps apart
+finish anywhere from about 60% to 100% of no-op starts, so the
+last checkpoint is not automatically the best. The evaluated model is the
+run's `best.pt` (step 2.925M, the trainer's best 10-episode training window),
+which was also one of only two of the 20 checkpoints screened between 2.5M
+and 3M that finished from every no-op start offset.
+
 Runs are written to `data/runs/dqn_<timestamp>/` with the same layout as PPO.
 `metrics.jsonl` records `loss`, `td_error`, `q_mean`, `epsilon` and the
 episode statistics.
 
 **Memory.** The buffer stores two stacked `(4, 84, 84)` uint8 observations
-per transition, about 56 KB each. The default `buffer_size: 30000` therefore
-needs ~1.7 GB of RAM. Lower it if you are short on memory.
+per transition, about 56 KB each. The default `buffer_size: 50000` therefore
+needs ~2.8 GB of RAM. Lower it if you are short on memory.
 
 **Reward shaping.** The dense part of the reward (progress minus time
 penalty) is clipped to `[-dense_clip, dense_clip]` and the flag bonus and
@@ -210,19 +304,29 @@ flatten the terminal bonus into the same range as a single step and make
 Evaluation rows also carry `eval_completion_rate`. Both fields are absent from
 rows where no evaluation ran.
 
+`python scripts/plot_dqn_diagnostics.py --run <run_dir>` plots all of these
+in one figure (`data/plots/<run name>/training_diagnostics.png`).
+
 ### Evaluating DQN
 
 ```bash
 bash run.sh eval_dqn --run data/runs/dqn_<timestamp> --episodes 100
 ```
 
-This evaluates the checkpoint twice and merges both into
+This evaluates the checkpoint three ways and merges them into
 `data/results/baselines.json` so the analysis scripts and the dashboard
 compare them against the baselines and PPO:
 
 - `dqn_greedy`: always the argmax action (epsilon = 0).
 - `dqn_eps005`: epsilon = 0.05, the standard DQN evaluation protocol and the
   honest estimate, because the agent is trained with exploration.
+  `--epsilon 0.01` evaluates another epsilon instead (labeled `dqn_eps001`).
+- `dqn_greedy_noop`: greedy after 0, 1, ..., 30 no-op actions at the start
+  (the no-op starts of Mnih et al. 2015), one episode per offset
+  (`--noop-starts N` changes the count, 0 skips it). Greedy play and the
+  emulator are both deterministic, so the 100 `dqn_greedy` episodes are one
+  trajectory repeated; the offsets check that the agent finishes from
+  different starts instead of replaying one memorized path.
 
 ### Resuming a DQN run
 
@@ -240,7 +344,7 @@ over.
 
 **The replay buffer is not checkpointed.** A resumed run starts with an empty
 buffer and pauses gradient updates for a few dozen steps while it refills.
-That is deliberate: the buffer is large (~1.7 GB at the default size) and the
+That is deliberate: the buffer is large (~2.8 GB at the default size) and the
 old transitions are only mildly useful. The network, target network, optimizer
 and epsilon all resume exactly where they left off.
 
@@ -326,6 +430,24 @@ python scripts/plot_results.py        # -> data/plots/baseline_<timestamp>/
 The dashboard's **Results** page shows the same statistics and plots, and
 lets you overlay episode curves of any policies/runs.
 
+To rebuild every plot in `data/plots/` (the 1-1 comparison, per-run plots and
+cross-run comparisons) from the saved runs and results, run
+`python scripts/make_plots.py`. It lists the run each plot comes from and the
+file name it is written to:
+
+| Plot | Made from |
+|---|---|
+| `baseline_<timestamp>/*.png` | `plot_results.py` on `data/results/` (newest folder refreshed in place) |
+| `ppo_20261012_144448/ablations.png` | full run vs. the two ablation runs, first 250 updates |
+| `ppo_20261012_144448/confidence_vs_deaths.png` | `analyze_ppo_failures.py` |
+| `dqn_20261215_130701/training_diagnostics.png` | `plot_dqn_diagnostics.py` |
+| `comparison/ppo_vs_dqn.png` | main PPO and DQN runs |
+| `comparison/ppo_1-2_transfer_vs_scratch.png` | the three 1-2 runs |
+| `comparison/levels_*.png` | `plot_levels.py` |
+
+Training runs are named `ppo_<timestamp>` / `dqn_<timestamp>` by default. The
+1-2 and ablation runs were given descriptive names with `--run-dir`.
+
 Notes on comparing fairly:
 
 - Compare **mean distance** and **completion rate**. Mean reward is only
@@ -344,18 +466,142 @@ Notes on comparing fairly:
 | random | 663 | 0% | 314 |
 | **PPO (sampled)** | **2889** | **82%** | 288 |
 | **PPO (greedy)** | **3161** | **100%** | 283 |
+| DQN (epsilon = 0.05) | 2593 | 57% | 256 |
+| **DQN (greedy)** | **3161** | **100%** | 284 |
+| **DQN (greedy, 31 no-op starts)** | **3161** | **100% (31/31)** | 274 |
 
-The flag is at x = 3161. "Always right" dies at the first goomba (x = 296)
-every time. The 82% sampled completion rate has a 95% confidence interval of
-roughly 73-88%; its failures are scattered across the level rather than at a
-single obstacle. The training curve (mean distance rising from ~800 to
-~3000 over the run) is in each run's `metrics.jsonl` and on the dashboard run
-page.
+PPO was trained for 2M environment steps and DQN for 3M. The flag is at
+x = 3161. "Always right" dies at the first goomba (x = 296) every time.
+Completion rates have Wilson 95% confidence intervals: PPO sampled 82%
+(73.4-88.3%), DQN epsilon = 0.05 57% (47.2-66.3%), DQN no-op starts 31/31
+(89.0-100%). All numbers are in `data/results/statistics.json`, with plots in
+`data/plots/baseline_20261212_213716/`.
 
-DQN is implemented and verified end to end but has not been trained to
-completion (a 300k-step run is ~6 hours on CPU), so it has no row in this
-table yet. Evaluate it with `bash run.sh eval_dqn --run <run_dir>` once it has
-trained; the results merge into the same `baselines.json`.
+**DQN.** The greedy policy finishes the level in 284 steps, about as fast as
+greedy PPO (283), and it finishes from every one of the 31 no-op start
+offsets. In a wider check (not in the results files) it finished from 88 of
+90 offsets (0-89) and 89/100 episodes with epsilon = 0.01. With epsilon =
+0.05 it finishes 57% of the time; a second 100-episode run of the same
+checkpoint gave 71%, so this number is noisy. The failures are deaths spread
+over the whole level after a random action knocks Mario off his usual path:
+DQN learns the states its own policy visits well and recovers from
+perturbations less well than sampled PPO does.
+
+The 500k-step DQN of the earlier milestone finished 10% of episodes with
+epsilon = 0.05 and 0% greedy: greedy play stood in front of the flagpole
+block, pushing right without jumping, until the 2000-step timeout. Its
+Q-values there were nearly tied and all overestimated, the usual weakness of
+an argmax policy early in training. Training longer fixed it with no change
+to the algorithm (see [Training DQN to finish the
+level](#training-dqn-to-finish-the-level)).
+
+**PPO vs DQN sample efficiency.** `data/plots/comparison/ppo_vs_dqn.png` puts both
+training curves on an environment-step axis. Over the first 500k steps DQN's
+training distance rises faster than PPO's (about 2000 vs 1600 at 500k). PPO
+keeps improving and its sampled policy clears the level by 2M steps. DQN's
+greedy evaluations reach the flag from about 1M steps, but its training
+distance (measured with epsilon = 0.05) levels off around 2500, because
+random actions keep killing it. The DQN run took roughly 15 hours on MPS,
+much of it sharing the machine with other runs.
+
+### Why sampled PPO finishes less often than greedy PPO
+
+`python scripts/analyze_ppo_failures.py --run data/runs/ppo_20261012_144448`
+writes `data/results/ppo_failures.json` and
+`data/plots/ppo_20261012_144448/confidence_vs_deaths.png`.
+
+- The 18 sampled failures are spread over about 10 different 100-px stretches
+  of the level. The biggest clusters are 1700-1800 (5 deaths) and 2400-2500
+  (3). No single obstacle explains the gap.
+- On the greedy run, the policy gives its chosen action only 0.645
+  probability on average (below 0.5 at 84 steps). Even counting only
+  "jump vs. no jump", it puts 0.87 on the greedy choice.
+- So a sampled run is very unlikely to follow the greedy run: the chance is
+  about 10^-61 for the exact actions and 10^-20 for the jump pattern. Sampled
+  runs constantly leave the greedy path and usually recover (82%). Confidence
+  is not lower where deaths happen (mean p_greedy 0.66 in death bins vs 0.64
+  elsewhere).
+- Conclusion: the gap comes from the policy still being fairly random (high
+  entropy) everywhere, not from one hard spot. Greedy play removes that
+  randomness. The same reasoning is why the
+  no-entropy ablation below finishes more often when sampled.
+
+### PPO ablations
+
+Reproduce with `python scripts/train.py --updates 1000 --normalize-returns false`
+or `--ent-coef 0`, stopped after 250 updates.
+
+Each run turns off one ingredient, trains on 1-1 with the same 1000-update LR
+schedule as the full run, and is stopped after 250 updates (512k steps, single
+seed). Plot: `data/plots/ppo_20261012_144448/ablations.png`. Metrics are averaged over
+updates 221-250. Evaluation is 30 episodes of the update-250 checkpoint
+(`data/results/ablations.json`).
+
+| Run | Train mean distance | Entropy | Explained variance | Value loss | Eval sampled (distance / completion) |
+|---|---|---|---|---|---|
+| Full (first 250 updates of the main run) | 1640 | 1.22 | 0.80 | 0.19 | n/a (no checkpoint kept at 250) |
+| No return normalization | 1734 | 1.21 | 0.80 | 5425 | 1810 / 10% |
+| No entropy bonus | 2815 | 0.51 | 0.94 | 0.04 | 2805 / 70% |
+
+- **Return normalization** did not matter in this window. The critic's loss
+  is in raw reward units (around 5000 instead of 0.2), but explained variance
+  and learning speed are the same as the full run.
+- **Without the entropy bonus**, PPO learns much faster in the first 250
+  updates: entropy falls to 0.5 and sampled play already finishes 70% of the
+  time. Its greedy policy got stuck (0/30), as DQN's did. The entropy bonus
+  keeps the policy exploratory, which slows early progress. That is also why
+  the full run's sampled policy is random enough to die 18% of the time. One
+  short run with one seed cannot show whether removing the bonus hurts in the
+  long run (premature convergence). That would need full-length runs.
+
+## Other World 1 levels
+
+Every script takes `--level` (default `1-1`). Results for other levels go to
+`data/results/levels.json` with labels such as `ppo_sampled@1-2`.
+`python scripts/plot_levels.py` summarizes them into
+`data/results/level_statistics.json` and `data/plots/comparison/levels_*.png`.
+
+**Zero-shot (1-1 PPO agent, 30 episodes per level, mean distance).** The agent
+does not generalize. It does only slightly better than random and finishes
+nothing:
+
+| Level | PPO sampled | PPO greedy | random | always_right |
+|---|---|---|---|---|
+| 1-2 | 616 | 677 | 507 | 180 |
+| 1-3 | 387 | 420 | 325 | 292 |
+| 1-4 | 511 | 549 | 401 | 230 |
+
+**Training on 1-2: transfer vs. scratch.** Two runs of 100 updates (205k
+steps): one from random weights, one initialized from the 1-1 agent
+(`--init-from`, which loads the weights with fresh optimizers). The transfer
+run is ahead the whole time (training mean distance about 1700 vs 1170 at
+the end). Plot: `data/plots/comparison/ppo_1-2_transfer_vs_scratch.png`.
+
+| Run (30 episodes on 1-2, best.pt) | Sampled distance | Greedy distance | Completion |
+|---|---|---|---|
+| Scratch, 100 updates | 1238 | 1192 | 0% |
+| Transfer, 100 updates | 1459 | 969 | 0% |
+
+**Continued transfer run.** Starting from the transfer run's update-100
+checkpoint, PPO trained for another 200 updates (410k steps), so it has seen
+615k steps on 1-2 plus the 1-1 pre-training. The curve first dips, because
+`--init-from` resets the optimizer and restarts the LR schedule at its peak.
+It then climbs to a training mean distance of about 2550. Training
+completion rose from 0% to 32% and then 67% over the last ~470 episodes.
+Evaluation, 100 episodes on 1-2:
+
+| Checkpoint | Sampled distance | Sampled completion | Greedy |
+|---|---|---|---|
+| best.pt | 2577 | **36%** (27.3-45.8%) | 2946, 0% (stuck) |
+| final (update 200) | 2703 | **61%** (51.2-70.0%) | 2930, 0% (stuck) |
+
+`best.pt` was picked on a lucky 10-episode window earlier in the run. The
+final checkpoint is clearly better, matching the late-training completion rate.
+
+So the agent learns to finish 1-2, but only when it starts from the 1-1
+weights and trains about three times longer than the first runs. Greedy play
+gets stuck here as well, so on 1-2 sampled play is the better choice. On 1-1
+it was the other way around.
 
 ## Tests
 
@@ -408,10 +654,11 @@ src/
   algorithms/
     cnn.py                 CNN policy/value network
     ppo.py                 PPO agent (act, GAE, normalized-value critic, clipped minibatch updates)
-    dqn.py                 DQN agent (epsilon-greedy, target network, Huber TD loss)
+    dqn.py                 DQN agent (epsilon-greedy, target network, Huber TD loss,
+                           optional Double DQN and n-step targets)
   training/
     rollout_buffer.py      Trajectory storage for on-policy training
-    replay_buffer.py       Circular transition buffer for off-policy (DQN) training
+    replay_buffer.py       Circular transition buffer + n-step accumulator for DQN
     runner.py              Runs episodes and collects rollouts
     trainer.py             PPO training loop (rollout -> GAE -> update -> checkpoint)
     dqn_trainer.py         DQN training loop (act -> store -> sample -> gradient step)
@@ -430,11 +677,16 @@ scripts/
   play_mario.py          Watch a policy play (random/right/ppo/dqn --checkpoint ...)
   evaluate_baseline.py   Evaluate baselines with the shared harness
   evaluate_ppo.py        Evaluate a trained PPO run and merge into the comparison
-  evaluate_dqn.py        Evaluate a trained DQN run (greedy + eps=0.05) and merge
+  evaluate_dqn.py        Evaluate a trained DQN run (greedy, eps=0.05, no-op starts) and merge
   verify_dqn.py          Smoke test: env + agent + buffer + a gradient step
   verify_dashboard.py    Check the dashboard dispatch and template rendering
   analyze_results.py     Calculate statistics with pandas
+  analyze_ppo_failures.py  Where sampled PPO dies vs. policy confidence on the greedy run
+  plot_levels.py         Per-level (World 1) statistics and plots
+  plot_training_curves.py  Overlay training curves of several runs vs. env steps
   plot_results.py        Generate plots from saved results
+  plot_dqn_diagnostics.py  All training diagnostics of one DQN run in one figure
+  make_plots.py          Regenerate every plot in data/plots/ (one entry per plot)
   full_analysis.py       End-to-end baseline analysis (eval + analyze + plot)
   grid_search.py         Hyper-parameter sweep runner (N processes at a time)
   push_weights.py        Upload checkpoints to Hugging Face Hub
@@ -453,8 +705,15 @@ dashboard/
 data/
   runs/<run_id>/        One training run: config, metrics.jsonl, episodes.json,
                         checkpoints/, plots/            (gitignored)
-  results/              baselines.json + statistics.json (gitignored)
-  plots/                baseline_<ts>/ and compare/ PNGs (tracked in git)
+  results/              baselines.json + statistics.json (1-1), levels.json +
+                        level_statistics.json (other levels), ablations.json,
+                        ppo_failures.json (gitignored)
+  plots/                PNGs (tracked in git; rebuild all with make_plots.py):
+    baseline_<timestamp>/   plot_results.py: all policies on 1-1
+    <run_id>/               plots for one run (ppo_*: ablations,
+                            failure analysis; dqn_*: training diagnostics)
+    comparison/             across runs: PPO vs DQN, 1-2 transfer,
+                            per-level results
 ```
 
 ## Using the environment
@@ -477,13 +736,17 @@ env.close()
 - Milestone 2 (PPO): done. PPO trains and clears the level (82% sampled /
   100% greedy completion), via `src/algorithms/ppo.py` + `src/training/trainer.py`,
   run with `./run.sh train`
-- Milestone 3 (DQN): implemented and verified end to end, via
-  `src/algorithms/dqn.py` + `src/training/dqn_trainer.py`, run with
-  `./run.sh train_dqn`. The implementation is complete (replay buffer, target
-  network, epsilon annealing, checkpoint/resume, evaluation harness, dashboard
-  integration) and the full test suite passes. It has **not** been trained to
-  completion yet, so there are no DQN results to report: a full 300k-step run
-  takes roughly 6 hours on CPU at ~12-20 steps/s.
+- Milestone 3 (DQN): done. Double DQN with 3-step returns
+  (`src/algorithms/dqn.py` + `src/training/dqn_trainer.py`, `./run.sh
+  train_dqn`), trained for 3M steps on MPS. Greedy play finishes 100% of
+  episodes, including from all 31 no-op start offsets, and epsilon = 0.05
+  finishes 57%.
+- Milestone 4 (analysis and other levels): done except the write-up. Covers
+  PPO ablations (return normalization, entropy bonus), the sampled-vs-greedy
+  failure analysis, PPO vs DQN sample efficiency, zero-shot 1-2/1-3/1-4, and
+  1-2 transfer vs scratch (the transfer agent finishes 1-2 in 61% of
+  sampled episodes).
+- Remaining: final report and video.
 
 ## Sharing model weights
 

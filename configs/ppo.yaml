@@ -21,6 +21,7 @@ conv_channels: [64, 128, 128]   # CNN conv layer channels
 hidden_dim: 1024                # CNN hidden layer size
 
 # Environment
+level: "1-1"             # world-stage; override with --level 1-2
 frame_skip: 4
 num_stack: 4
 frame_size: 84           # 64 is ~1.7x faster on CPU, but slower on MPS/GPU

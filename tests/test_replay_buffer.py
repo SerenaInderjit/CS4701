@@ -131,3 +131,34 @@ def test_sample_raises_when_the_buffer_is_too_small():
 def test_capacity_must_be_positive():
     with pytest.raises(ValueError):
         ReplayBuffer(capacity=0, observation_shape=(4, 8, 8))
+
+
+from src.training.replay_buffer import NStepAccumulator
+
+
+def test_n_step_one_passes_transitions_through():
+    acc = NStepAccumulator(n=1, gamma=0.9)
+    out = acc.push("s0", 1, 2.0, False, "s1")
+    assert out == [("s0", 1, 2.0, False, "s1")]
+
+
+def test_n_step_emits_discounted_return_after_n_steps():
+    acc = NStepAccumulator(n=3, gamma=0.5)
+    assert acc.push("s0", 0, 1.0, False, "s1") == []
+    assert acc.push("s1", 1, 2.0, False, "s2") == []
+    out = acc.push("s2", 2, 4.0, False, "s3")
+    # 1 + 0.5*2 + 0.25*4 = 3, bootstrapping from s3
+    assert out == [("s0", 0, 3.0, False, "s3")]
+    out = acc.push("s3", 3, 8.0, False, "s4")
+    assert out == [("s1", 1, 2.0 + 0.5 * 4.0 + 0.25 * 8.0, False, "s4")]
+
+
+def test_n_step_flushes_truncated_returns_as_terminal_at_episode_end():
+    acc = NStepAccumulator(n=3, gamma=0.5)
+    acc.push("s0", 0, 1.0, False, "s1")
+    out = acc.push("s1", 1, 2.0, True, "s2")
+    assert out == [
+        ("s0", 0, 1.0 + 0.5 * 2.0, True, "s2"),
+        ("s1", 1, 2.0, True, "s2"),
+    ]
+    assert len(acc) == 0

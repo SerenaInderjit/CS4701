@@ -8,6 +8,7 @@ from src.evaluation.evaluation import evaluate
 from src.policies.dqn_policy import DQNPolicy
 from src.training.checkpoint import CheckpointManager
 from src.training.logger import Logger
+from src.training.replay_buffer import NStepAccumulator
 
 
 class DQNTrainer:
@@ -46,6 +47,7 @@ class DQNTrainer:
         eval_episodes: int = 5,
         eval_env=None,
         eval_timeout: int = 2000,
+        train_freq: int = 1,
     ):
         self.env = env
         self.agent = agent
@@ -60,6 +62,15 @@ class DQNTrainer:
         self.eval_episodes = eval_episodes
         self.eval_env = eval_env
         self.eval_timeout = eval_timeout
+        # One gradient step every `train_freq` environment steps (1 = every
+        # step; the Atari DQN papers use 4).
+        self.train_freq = max(1, int(train_freq))
+        # n-step returns: the agent knows n and gamma; transitions are built
+        # here, before they go into the buffer.
+        self.n_step = NStepAccumulator(
+            n=int(getattr(agent, "n_step", 1)),
+            gamma=float(getattr(agent, "gamma", 0.99)),
+        )
 
         if checkpoint_dir is None:
             checkpoint_dir = (
@@ -91,7 +102,11 @@ class DQNTrainer:
             self._interact()
             self.agent.anneal_epsilon()
 
-            if step >= self.train_start and self.buffer.is_ready(self.agent.batch_size):
+            if (
+                step >= self.train_start
+                and step % self.train_freq == 0
+                and self.buffer.is_ready(self.agent.batch_size)
+            ):
                 batch = self.buffer.sample(self.agent.batch_size)
                 self._last_metrics = self.agent.train_step(batch)
 
@@ -147,13 +162,14 @@ class DQNTrainer:
         action = self.agent.act(observation)
         result = self.env.step(action)
 
-        self.buffer.add(
+        for transition in self.n_step.push(
             observation,
             action,
             result["reward"],
             result["episode_ended"],
             result["observation"],
-        )
+        ):
+            self.buffer.add(*transition)
 
         self.logger.log_step(
             action=action,

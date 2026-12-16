@@ -3,7 +3,7 @@
 Usage:
     python scripts/evaluate_dqn.py --run data/runs/dqn_20261013_120000 --episodes 100
 
-Evaluates the checkpoint twice and merges both into data/results/baselines.json
+Evaluates the checkpoint three ways and merges them into data/results/baselines.json
 next to the baseline policies, so analyze_results.py, plot_results.py and the
 dashboard compare them directly:
 
@@ -11,6 +11,11 @@ dashboard compare them directly:
   * 'dqn_eps005'  : epsilon-greedy with epsilon = 0.05, the standard DQN
                      evaluation protocol. This is the honest performance
                      estimate, because the agent is trained with exploration.
+  * 'dqn_greedy_noop' : greedy after 0, 1, ..., 30 no-op actions at the start
+                     (Mnih et al. 2015 no-op starts), one episode per offset.
+                     Greedy play and the emulator are deterministic, so plain
+                     greedy repeats one trajectory; the offsets show whether
+                     it finishes from every start, not from one memorized path.
 
 The network architecture and environment settings are read from the run's
 config.yaml, so they always match the checkpoint.
@@ -42,6 +47,23 @@ def wilson_interval(successes, n, z=1.96):
     return max(0.0, centre - half), min(1.0, centre + half)
 
 
+class NoopStartEnvironment:
+    """Begin episode i with offsets[i] no-op actions; everything else passes through."""
+
+    def __init__(self, environment, offsets):
+        self.environment = environment
+        self.offsets = iter(offsets)
+
+    def reset(self):
+        result = self.environment.reset()
+        for _ in range(next(self.offsets)):
+            result = self.environment.step(0)  # SIMPLE_MOVEMENT[0] is NOOP
+        return result
+
+    def __getattr__(self, name):
+        return getattr(self.environment, name)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", required=True, help="run directory, e.g. data/runs/dqn_...")
@@ -49,37 +71,55 @@ def main():
     parser.add_argument("--episodes", type=int, default=100)
     parser.add_argument("--timeout", type=int, default=2000, help="max agent steps per episode")
     parser.add_argument("--device", default="cpu")
-    parser.add_argument("--output", default="data/results/baselines.json")
+    parser.add_argument("--output", default=None,
+                        help="default: data/results/baselines.json for 1-1, "
+                             "data/results/levels.json for any other level")
+    parser.add_argument("--level", default=None,
+                        help="world-stage to evaluate on (default: the level the run trained on). "
+                             "Labels get an '@<level>' suffix when it is not 1-1.")
     parser.add_argument("--name", default="dqn", help="prefix for the policy labels")
+    parser.add_argument("--epsilon", type=float, default=EVAL_EPSILON,
+                        help="epsilon of the epsilon-greedy variant (default: 0.05)")
+    parser.add_argument("--noop-starts", type=int, default=31,
+                        help="greedy episodes with 0..N-1 no-op starts, one per offset (0 to skip)")
     args = parser.parse_args()
 
     checkpoint = args.checkpoint or os.path.join(args.run, "checkpoints", "best.pt")
     config = load_config(os.path.join(args.run, "config.yaml"))
     device = resolve_device(args.device)
+    level = args.level or config.get("level", "1-1")
+    suffix = "" if level == "1-1" else f"@{level}"
+    if args.output is None:
+        args.output = "data/results/baselines.json" if level == "1-1" else "data/results/levels.json"
 
     env = make_training_environment(
         frame_skip=config["frame_skip"],
         num_stack=config["num_stack"],
         frame_size=(config["frame_size"], config["frame_size"]),
         reward_config=reward_config_from_dict(config),
+        level=level,
     )
 
-    variants = (
-        (f"{args.name}_greedy", 0.0),
-        (f"{args.name}_eps{int(EVAL_EPSILON * 100):03d}", EVAL_EPSILON),
-    )
+    variants = [
+        (f"{args.name}_greedy{suffix}", 0.0, env, args.episodes),
+        (f"{args.name}_eps{round(args.epsilon * 100):03d}{suffix}", args.epsilon, env, args.episodes),
+    ]
+    if args.noop_starts > 0:
+        noop_env = NoopStartEnvironment(env, range(args.noop_starts))
+        variants.append((f"{args.name}_greedy_noop{suffix}", 0.0, noop_env, args.noop_starts))
 
     all_results = {}
     try:
-        for label, epsilon in variants:
+        for label, epsilon, environment, episodes in variants:
             model = ConvolutionalNeuralNetwork(
                 output_dim=env.num_actions,
                 conv_channels=tuple(config.get("conv_channels", [32, 64, 64])),
                 hidden_dim=config.get("hidden_dim", 512),
                 frame_size=config["frame_size"],
+                dueling=bool(config.get("dueling", False)),
             )
             policy = DQNPolicy(model, checkpoint_path=checkpoint, device=device, epsilon=epsilon)
-            results = evaluate(env, policy, num_episodes=args.episodes, timeout=args.timeout)
+            results = evaluate(environment, policy, num_episodes=episodes, timeout=args.timeout)
             all_results[label] = results
             print(format_evaluation(label, results))
             wins = sum(e["flag_get"] for e in results["episodes"])

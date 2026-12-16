@@ -1,0 +1,9 @@
+{
+  "note": "One agent trained in three resumed segments with the same config; only the total_steps schedule changed. metrics.jsonl holds the full 0-3M history, episodes.json only the last segment. The replay buffer is not checkpointed, so each resume refilled it.",
+  "segments": [
+    {"steps": "0-500k", "total_steps": 500000},
+    {"steps": "500k-1.95M", "total_steps": 2000000, "change": "resumed from the 500k checkpoint (learning-rate warm restart)"},
+    {"steps": "1.95M-3M", "total_steps": 3000000, "change": "resumed from the 1.95M checkpoint (learning-rate warm restart)"}
+  ],
+  "best_checkpoint_step": 2925000
+}

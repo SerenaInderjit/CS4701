@@ -42,24 +42,34 @@ def main():
     parser.add_argument("--episodes", type=int, default=100)
     parser.add_argument("--timeout", type=int, default=2000, help="max agent steps per episode")
     parser.add_argument("--device", default="cpu")
-    parser.add_argument("--output", default="data/results/baselines.json")
+    parser.add_argument("--output", default=None,
+                        help="default: data/results/baselines.json for 1-1, "
+                             "data/results/levels.json for any other level")
+    parser.add_argument("--level", default=None,
+                        help="world-stage to evaluate on (default: the level the run trained on). "
+                             "Labels get an '@<level>' suffix when it is not 1-1.")
     parser.add_argument("--name", default="ppo", help="prefix for the policy labels")
     args = parser.parse_args()
 
     checkpoint = args.checkpoint or os.path.join(args.run, "checkpoints", "best.pt")
     config = load_config(os.path.join(args.run, "config.yaml"))
     device = resolve_device(args.device)
+    level = args.level or config.get("level", "1-1")
+    suffix = "" if level == "1-1" else f"@{level}"
+    if args.output is None:
+        args.output = "data/results/baselines.json" if level == "1-1" else "data/results/levels.json"
 
     env = make_training_environment(
         frame_skip=config["frame_skip"],
         num_stack=config["num_stack"],
         frame_size=(config["frame_size"], config["frame_size"]),
         reward_config=reward_config_from_dict(config),
+        level=level,
     )
 
     all_results = {}
     try:
-        for label, deterministic in ((f"{args.name}_sampled", False), (f"{args.name}_greedy", True)):
+        for label, deterministic in ((f"{args.name}_sampled{suffix}", False), (f"{args.name}_greedy{suffix}", True)):
             model = ConvolutionalNeuralNetwork(
                 output_dim=env.num_actions,
                 conv_channels=tuple(config.get("conv_channels", [64, 128, 128])),

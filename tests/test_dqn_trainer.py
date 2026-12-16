@@ -181,3 +181,25 @@ def test_only_the_evaluated_row_carries_the_evaluation_numbers(tmp_path):
     # carry the evaluation numbers.
     assert [r["step"] for r in with_eval] == [10, 20]
     assert [r["step"] for r in records] == [5, 10, 15, 20]
+
+
+def test_train_freq_takes_one_gradient_step_every_n_env_steps(tmp_path):
+    trainer = make_trainer(tmp_path, train_start=4)
+    trainer.train_freq = 4
+
+    trainer.train(20)
+
+    # steps 4, 8, 12, 16, 20
+    assert trainer.agent.updates == 5
+
+
+def test_n_step_trainer_stores_every_transition_once(tmp_path):
+    from src.training.replay_buffer import NStepAccumulator
+
+    trainer = make_trainer(tmp_path)
+    trainer.n_step = NStepAccumulator(n=3, gamma=0.99)
+
+    trainer.train(20)  # 4 episodes of 5 steps, every episode flushed
+
+    assert len(trainer.buffer) == 20
+    assert trainer.buffer.chronological()["dones"].sum() == 4 * 3

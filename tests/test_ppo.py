@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 import torch
 
@@ -147,3 +148,18 @@ def test_state_dicts_round_trip_includes_return_stats():
     other.load_state_dicts(agent.state_dicts())
     assert other.return_stats.mean == agent.return_stats.mean
     assert other.return_stats.var == agent.return_stats.var
+
+
+
+def test_normalize_returns_false_trains_the_critic_on_raw_returns():
+    agent = make_agent(normalize_returns=False, hidden_dim=64)
+    n = 16
+    observations = np.random.randint(0, 256, size=(n, 4, 84, 84), dtype=np.uint8)
+    returns = (100.0 + 10.0 * np.random.randn(n)).astype(np.float32)
+
+    agent.update(observations, np.random.randint(0, 7, size=n), np.full(n, -1.0, dtype=np.float32),
+                 np.random.randn(n).astype(np.float32), returns)
+
+    # The running statistics were never updated, so (de)normalization is the identity.
+    assert agent.return_stats.mean == 0.0
+    assert agent.return_stats.std == pytest.approx(1.0)

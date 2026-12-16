@@ -4998,5 +4998,2315 @@
     "flag_get": true,
     "duration_seconds": 2.093250036239624,
     "policy": "ppo_greedy"
+  },
+  {
+    "episode": 0,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.90344500541687,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 1,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.053421974182129,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 2,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.9535250663757324,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 3,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.646533966064453,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 4,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.0633459091186523,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 5,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.9011340141296387,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 6,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.6167538166046143,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 7,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.9726710319519043,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 8,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.76226806640625,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 9,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.0909230709075928,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 10,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.865306854248047,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 11,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.5530121326446533,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 12,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.4587419033050537,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 13,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.7525081634521484,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 14,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.970974922180176,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 15,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.2542171478271484,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 16,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9788777828216553,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 17,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.272268056869507,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 18,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.626896858215332,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 19,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.326200246810913,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 20,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 4.409674882888794,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 21,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.394598960876465,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 22,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.241558074951172,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 23,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8372819423675537,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 24,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.6693689823150635,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 25,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.45534610748291,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 26,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.6420867443084717,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 27,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.446418285369873,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 28,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.021738052368164,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 29,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.5351788997650146,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 30,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.406972885131836,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 31,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.2817821502685547,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 32,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.970329999923706,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 33,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.0336101055145264,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 34,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9944148063659668,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 35,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.1852989196777344,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 36,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9777190685272217,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 37,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9529030323028564,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 38,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9489281177520752,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 39,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.013861894607544,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 40,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9194610118865967,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 41,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9394068717956543,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 42,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.2134621143341064,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 43,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9818410873413086,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 44,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.1648008823394775,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 45,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9899959564208984,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 46,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.4529011249542236,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 47,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.555864095687866,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 48,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.0414788722991943,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 49,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9452180862426758,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 50,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.906754970550537,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 51,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.3969061374664307,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 52,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.362527847290039,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 53,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.196173906326294,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 54,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.5479040145874023,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 55,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.5824618339538574,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 56,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.5222110748291016,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 57,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.5779521465301514,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 58,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.744378089904785,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 59,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.6075048446655273,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 60,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.751910924911499,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 61,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8965461254119873,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 62,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.799474000930786,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 63,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.6659228801727295,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 64,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.0475540161132812,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 65,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.0449280738830566,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 66,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9926588535308838,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 67,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.109295129776001,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 68,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9810287952423096,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 69,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9383392333984375,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 70,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.306975841522217,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 71,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.6685791015625,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 72,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.5746288299560547,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 73,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.0335092544555664,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 74,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.771800994873047,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 75,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8197808265686035,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 76,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8645431995391846,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 77,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.02466082572937,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 78,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.7531819343566895,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 79,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.4962821006774902,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 80,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.0811002254486084,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 81,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.0148699283599854,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 82,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.010706901550293,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 83,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.0542070865631104,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 84,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9396851062774658,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 85,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.001614809036255,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 86,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9024131298065186,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 87,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.960756778717041,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 88,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.920337200164795,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 89,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.8825509548187256,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 90,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.942216157913208,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 91,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.8948588371276855,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 92,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.892345905303955,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 93,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.919900894165039,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 94,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9947502613067627,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 95,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9028260707855225,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 96,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9321668148040771,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 97,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9429759979248047,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 98,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9320240020751953,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 99,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9868428707122803,
+    "policy": "dqn_greedy"
+  },
+  {
+    "episode": 0,
+    "length": 115,
+    "total_reward": 30.680000000000003,
+    "max_x_pos": 678,
+    "final_x_pos": 678,
+    "flag_get": false,
+    "duration_seconds": 0.7590351104736328,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 1,
+    "length": 173,
+    "total_reward": 85.31000000000002,
+    "max_x_pos": 1780,
+    "final_x_pos": 1773,
+    "flag_get": false,
+    "duration_seconds": 1.1771929264068604,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 2,
+    "length": 308,
+    "total_reward": 156.44000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.0627918243408203,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 3,
+    "length": 270,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.845149278640747,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 4,
+    "length": 268,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.8958940505981445,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 5,
+    "length": 176,
+    "total_reward": 97.55000000000001,
+    "max_x_pos": 2018,
+    "final_x_pos": 2018,
+    "flag_get": false,
+    "duration_seconds": 1.2333147525787354,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 6,
+    "length": 267,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.8155109882354736,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 7,
+    "length": 260,
+    "total_reward": 120.14000000000001,
+    "max_x_pos": 2473,
+    "final_x_pos": 2473,
+    "flag_get": false,
+    "duration_seconds": 1.771428108215332,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 8,
+    "length": 233,
+    "total_reward": 134.54000000000002,
+    "max_x_pos": 2760,
+    "final_x_pos": 2760,
+    "flag_get": false,
+    "duration_seconds": 1.8939237594604492,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 9,
+    "length": 59,
+    "total_reward": 30.790000000000003,
+    "max_x_pos": 678,
+    "final_x_pos": 678,
+    "flag_get": false,
+    "duration_seconds": 0.5177290439605713,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 10,
+    "length": 196,
+    "total_reward": 97.46000000000001,
+    "max_x_pos": 2017,
+    "final_x_pos": 2017,
+    "flag_get": false,
+    "duration_seconds": 1.7946751117706299,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 11,
+    "length": 27,
+    "total_reward": 12.500000000000002,
+    "max_x_pos": 311,
+    "final_x_pos": 311,
+    "flag_get": false,
+    "duration_seconds": 0.22004389762878418,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 12,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.1381771564483643,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 13,
+    "length": 271,
+    "total_reward": 156.51000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.167541980743408,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 14,
+    "length": 99,
+    "total_reward": 53.010000000000005,
+    "max_x_pos": 1124,
+    "final_x_pos": 1124,
+    "flag_get": false,
+    "duration_seconds": 0.8812599182128906,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 15,
+    "length": 240,
+    "total_reward": 134.57000000000002,
+    "max_x_pos": 2761,
+    "final_x_pos": 2761,
+    "flag_get": false,
+    "duration_seconds": 2.009559154510498,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 16,
+    "length": 269,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.181274890899658,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 17,
+    "length": 278,
+    "total_reward": 156.50000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9435539245605469,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 18,
+    "length": 283,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.924787998199463,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 19,
+    "length": 138,
+    "total_reward": 52.830000000000005,
+    "max_x_pos": 1125,
+    "final_x_pos": 1122,
+    "flag_get": false,
+    "duration_seconds": 0.9226040840148926,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 20,
+    "length": 274,
+    "total_reward": 156.51000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.8410930633544922,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 21,
+    "length": 172,
+    "total_reward": 98.91000000000001,
+    "max_x_pos": 2045,
+    "final_x_pos": 2045,
+    "flag_get": false,
+    "duration_seconds": 1.1553161144256592,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 22,
+    "length": 2000,
+    "total_reward": 105.30000000000001,
+    "max_x_pos": 2226,
+    "final_x_pos": 2226,
+    "flag_get": false,
+    "duration_seconds": 15.16614294052124,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 23,
+    "length": 144,
+    "total_reward": 68.37,
+    "max_x_pos": 1433,
+    "final_x_pos": 1433,
+    "flag_get": false,
+    "duration_seconds": 1.7053139209747314,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 24,
+    "length": 356,
+    "total_reward": 156.34000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 4.719835042953491,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 25,
+    "length": 140,
+    "total_reward": 68.83000000000001,
+    "max_x_pos": 1442,
+    "final_x_pos": 1442,
+    "flag_get": false,
+    "duration_seconds": 1.6167757511138916,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 26,
+    "length": 282,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.5070934295654297,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 27,
+    "length": 78,
+    "total_reward": 30.900000000000002,
+    "max_x_pos": 681,
+    "final_x_pos": 681,
+    "flag_get": false,
+    "duration_seconds": 0.6994528770446777,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 28,
+    "length": 298,
+    "total_reward": 156.46,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.4812867641448975,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 29,
+    "length": 216,
+    "total_reward": 119.87000000000002,
+    "max_x_pos": 2466,
+    "final_x_pos": 2466,
+    "flag_get": false,
+    "duration_seconds": 2.946380138397217,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 30,
+    "length": 277,
+    "total_reward": 156.50000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.5720059871673584,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 31,
+    "length": 295,
+    "total_reward": 156.47000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.587879180908203,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 32,
+    "length": 301,
+    "total_reward": 156.45000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.763401985168457,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 33,
+    "length": 280,
+    "total_reward": 156.50000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.7043368816375732,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 34,
+    "length": 300,
+    "total_reward": 156.46,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.604573965072632,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 35,
+    "length": 279,
+    "total_reward": 156.50000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.0967938899993896,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 36,
+    "length": 27,
+    "total_reward": 12.600000000000001,
+    "max_x_pos": 313,
+    "final_x_pos": 313,
+    "flag_get": false,
+    "duration_seconds": 0.2557063102722168,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 37,
+    "length": 305,
+    "total_reward": 156.44000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.7093346118927,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 38,
+    "length": 268,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.1846110820770264,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 39,
+    "length": 281,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9870352745056152,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 40,
+    "length": 308,
+    "total_reward": 156.44000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.1232128143310547,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 41,
+    "length": 270,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.8437860012054443,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 42,
+    "length": 175,
+    "total_reward": 98.66000000000001,
+    "max_x_pos": 2040,
+    "final_x_pos": 2040,
+    "flag_get": false,
+    "duration_seconds": 1.2714920043945312,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 43,
+    "length": 121,
+    "total_reward": 68.36000000000001,
+    "max_x_pos": 1432,
+    "final_x_pos": 1432,
+    "flag_get": false,
+    "duration_seconds": 0.828524112701416,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 44,
+    "length": 124,
+    "total_reward": 67.26,
+    "max_x_pos": 1410,
+    "final_x_pos": 1410,
+    "flag_get": false,
+    "duration_seconds": 0.9411818981170654,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 45,
+    "length": 267,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.844775915145874,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 46,
+    "length": 280,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.8890039920806885,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 47,
+    "length": 215,
+    "total_reward": 120.23000000000002,
+    "max_x_pos": 2473,
+    "final_x_pos": 2473,
+    "flag_get": false,
+    "duration_seconds": 1.5469441413879395,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 48,
+    "length": 268,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.88285493850708,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 49,
+    "length": 309,
+    "total_reward": 156.44000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.2752280235290527,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 50,
+    "length": 268,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9128849506378174,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 51,
+    "length": 99,
+    "total_reward": 52.910000000000004,
+    "max_x_pos": 1123,
+    "final_x_pos": 1122,
+    "flag_get": false,
+    "duration_seconds": 0.7066020965576172,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 52,
+    "length": 164,
+    "total_reward": 86.38000000000001,
+    "max_x_pos": 1794,
+    "final_x_pos": 1794,
+    "flag_get": false,
+    "duration_seconds": 1.1162538528442383,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 53,
+    "length": 244,
+    "total_reward": 134.27,
+    "max_x_pos": 2755,
+    "final_x_pos": 2755,
+    "flag_get": false,
+    "duration_seconds": 1.6669349670410156,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 54,
+    "length": 317,
+    "total_reward": 156.42000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.2245399951934814,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 55,
+    "length": 267,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.8533270359039307,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 56,
+    "length": 177,
+    "total_reward": 97.80000000000001,
+    "max_x_pos": 2023,
+    "final_x_pos": 2023,
+    "flag_get": false,
+    "duration_seconds": 1.1873011589050293,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 57,
+    "length": 279,
+    "total_reward": 156.50000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9694910049438477,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 58,
+    "length": 311,
+    "total_reward": 156.43,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.099289894104004,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 59,
+    "length": 226,
+    "total_reward": 119.85000000000002,
+    "max_x_pos": 2466,
+    "final_x_pos": 2466,
+    "flag_get": false,
+    "duration_seconds": 1.5087120532989502,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 60,
+    "length": 291,
+    "total_reward": 156.47000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.0385968685150146,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 61,
+    "length": 316,
+    "total_reward": 156.42000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.123357057571411,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 62,
+    "length": 283,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9139010906219482,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 63,
+    "length": 293,
+    "total_reward": 156.47000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9529330730438232,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 64,
+    "length": 183,
+    "total_reward": 94.54,
+    "max_x_pos": 1958,
+    "final_x_pos": 1958,
+    "flag_get": false,
+    "duration_seconds": 1.3238410949707031,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 65,
+    "length": 165,
+    "total_reward": 94.43,
+    "max_x_pos": 1955,
+    "final_x_pos": 1955,
+    "flag_get": false,
+    "duration_seconds": 1.1179628372192383,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 66,
+    "length": 124,
+    "total_reward": 67.26,
+    "max_x_pos": 1410,
+    "final_x_pos": 1410,
+    "flag_get": false,
+    "duration_seconds": 0.8249399662017822,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 67,
+    "length": 118,
+    "total_reward": 54.32000000000001,
+    "max_x_pos": 1151,
+    "final_x_pos": 1151,
+    "flag_get": false,
+    "duration_seconds": 0.8057730197906494,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 68,
+    "length": 292,
+    "total_reward": 156.47000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9827640056610107,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 69,
+    "length": 311,
+    "total_reward": 156.43,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.09881591796875,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 70,
+    "length": 217,
+    "total_reward": 119.87000000000002,
+    "max_x_pos": 2466,
+    "final_x_pos": 2466,
+    "flag_get": false,
+    "duration_seconds": 1.5263721942901611,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 71,
+    "length": 246,
+    "total_reward": 133.86,
+    "max_x_pos": 2747,
+    "final_x_pos": 2747,
+    "flag_get": false,
+    "duration_seconds": 2.3045167922973633,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 72,
+    "length": 268,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.262789011001587,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 73,
+    "length": 286,
+    "total_reward": 156.48000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.654860019683838,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 74,
+    "length": 294,
+    "total_reward": 156.47000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.441314220428467,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 75,
+    "length": 270,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.4820868968963623,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 76,
+    "length": 267,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.104557991027832,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 77,
+    "length": 322,
+    "total_reward": 156.41000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.9204061031341553,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 78,
+    "length": 218,
+    "total_reward": 119.87000000000002,
+    "max_x_pos": 2467,
+    "final_x_pos": 2466,
+    "flag_get": false,
+    "duration_seconds": 2.1669256687164307,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 79,
+    "length": 294,
+    "total_reward": 156.47000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.1072640419006348,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 80,
+    "length": 270,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.5381040573120117,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 81,
+    "length": 242,
+    "total_reward": 134.37,
+    "max_x_pos": 2757,
+    "final_x_pos": 2757,
+    "flag_get": false,
+    "duration_seconds": 2.352375030517578,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 82,
+    "length": 220,
+    "total_reward": 119.87000000000002,
+    "max_x_pos": 2467,
+    "final_x_pos": 2466,
+    "flag_get": false,
+    "duration_seconds": 2.265933036804199,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 83,
+    "length": 262,
+    "total_reward": 119.78000000000002,
+    "max_x_pos": 2466,
+    "final_x_pos": 2466,
+    "flag_get": false,
+    "duration_seconds": 2.667088031768799,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 84,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8376030921936035,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 85,
+    "length": 298,
+    "total_reward": 156.46,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.2869157791137695,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 86,
+    "length": 188,
+    "total_reward": 98.08000000000001,
+    "max_x_pos": 2029,
+    "final_x_pos": 2029,
+    "flag_get": false,
+    "duration_seconds": 2.0232889652252197,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 87,
+    "length": 282,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.9136462211608887,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 88,
+    "length": 272,
+    "total_reward": 156.51000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8150877952575684,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 89,
+    "length": 310,
+    "total_reward": 156.44000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.01253604888916,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 90,
+    "length": 271,
+    "total_reward": 133.91000000000003,
+    "max_x_pos": 2749,
+    "final_x_pos": 2749,
+    "flag_get": false,
+    "duration_seconds": 2.7461659908294678,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 91,
+    "length": 98,
+    "total_reward": 52.96000000000001,
+    "max_x_pos": 1123,
+    "final_x_pos": 1123,
+    "flag_get": false,
+    "duration_seconds": 0.6655681133270264,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 92,
+    "length": 278,
+    "total_reward": 156.50000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.888922929763794,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 93,
+    "length": 322,
+    "total_reward": 156.41000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.7324230670928955,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 94,
+    "length": 326,
+    "total_reward": 156.4,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.3249170780181885,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 95,
+    "length": 27,
+    "total_reward": 12.500000000000002,
+    "max_x_pos": 311,
+    "final_x_pos": 311,
+    "flag_get": false,
+    "duration_seconds": 0.20061063766479492,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 96,
+    "length": 292,
+    "total_reward": 156.47000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9885063171386719,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 97,
+    "length": 248,
+    "total_reward": 134.26000000000002,
+    "max_x_pos": 2755,
+    "final_x_pos": 2755,
+    "flag_get": false,
+    "duration_seconds": 1.7491259574890137,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 98,
+    "length": 282,
+    "total_reward": 119.74000000000001,
+    "max_x_pos": 2466,
+    "final_x_pos": 2466,
+    "flag_get": false,
+    "duration_seconds": 1.9561901092529297,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 99,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9282827377319336,
+    "policy": "dqn_eps005"
+  },
+  {
+    "episode": 0,
+    "length": 284,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 1.9343340396881104,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 1,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.2470998764038086,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 2,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.6346559524536133,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 3,
+    "length": 268,
+    "total_reward": 156.51000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.2745399475097656,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 4,
+    "length": 265,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.8984220027923584,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 5,
+    "length": 268,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.2920219898223877,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 6,
+    "length": 267,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.935971260070801,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 7,
+    "length": 298,
+    "total_reward": 156.45000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.2460129261016846,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 8,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.273967742919922,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 9,
+    "length": 294,
+    "total_reward": 156.46,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8591082096099854,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 10,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.409456729888916,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 11,
+    "length": 282,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.6226751804351807,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 12,
+    "length": 271,
+    "total_reward": 156.51000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.6933929920196533,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 13,
+    "length": 287,
+    "total_reward": 156.48000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8480019569396973,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 14,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.917222023010254,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 15,
+    "length": 270,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8286080360412598,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 16,
+    "length": 268,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.1956610679626465,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 17,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.61541485786438,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 18,
+    "length": 267,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.1813430786132812,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 19,
+    "length": 267,
+    "total_reward": 156.51000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8905978202819824,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 20,
+    "length": 296,
+    "total_reward": 156.46,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.177171230316162,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 21,
+    "length": 277,
+    "total_reward": 156.50000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.8342909812927246,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 22,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.748292922973633,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 23,
+    "length": 288,
+    "total_reward": 156.47000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.043083906173706,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 24,
+    "length": 267,
+    "total_reward": 156.51000000000002,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.65394926071167,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 25,
+    "length": 281,
+    "total_reward": 156.49,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.1491549015045166,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 26,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.021883010864258,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 27,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.755945920944214,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 28,
+    "length": 289,
+    "total_reward": 156.47000000000003,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.3678269386291504,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 29,
+    "length": 266,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 2.7233989238739014,
+    "policy": "dqn_greedy_noop"
+  },
+  {
+    "episode": 30,
+    "length": 267,
+    "total_reward": 156.52,
+    "max_x_pos": 3161,
+    "final_x_pos": 3161,
+    "flag_get": true,
+    "duration_seconds": 3.0287632942199707,
+    "policy": "dqn_greedy_noop"
   }
 ]

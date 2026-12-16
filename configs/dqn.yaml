@@ -1,37 +1,44 @@
-# Default configuration for scripts/train_dqn.py (DQN on Super Mario Bros 1-1).
+# Default configuration for scripts/train_dqn.py (DQN on Super Mario Bros; level 1-1 unless --level is given).
 # Any value here can be overridden from the command line, e.g.:
 #   ./run.sh train_dqn --total-steps 100000 --device cpu
 
 algorithm: dqn           # tells the dashboard which training script to launch
 
 # Training loop
-total_steps: 300000      # environment steps (not gradient steps)
+total_steps: 500000      # environment steps (not gradient steps); ~1.6 h on an M1 (MPS)
 seed: 0                  # torch / numpy / random seed
-checkpoint_every: 20000  # save a checkpoint every N steps (and at the end)
+checkpoint_every: 25000  # save a checkpoint every N steps (and at the end)
 checkpoint_dir: checkpoints
 
 # Agent
-learning_rate: 0.00025
+learning_rate: 0.0001
 lr_anneal: true          # linearly decay learning rate to 0 over the run
 gamma: 0.99
 batch_size: 64
-target_update_freq: 1000 # gradient steps between target-network syncs
+target_update_freq: 2000 # gradient steps between target-network syncs (= 8000 env steps at train_freq 4)
 max_grad_norm: 10.0
 
 # Exploration (epsilon-greedy)
 epsilon_start: 1.0      # pure random at the start of the run
 epsilon_end: 0.05       # 5% random actions once the schedule is done
-epsilon_decay_steps: 50000
+epsilon_decay_steps: 100000
 
 # Network (the standard Nature-DQN architecture: 32/64/64 conv, 512 dense)
 conv_channels: [32, 64, 64]
 hidden_dim: 512
 
 # Replay buffer
-buffer_size: 30000       # ~1.7 GB of RAM: 2 * 4 * 84 * 84 bytes per transition
-train_start: 2000        # environment steps of pure exploration before training
+buffer_size: 50000       # ~2.8 GB of RAM: 2 * 4 * 84 * 84 bytes per transition
+train_start: 5000        # environment steps of pure exploration before training
+
+# Rainbow-lite extensions. These are what make DQN learn 1-1 in a few hours
+# instead of not at all: see "Training with DQN" in the README.
+double: true             # Double DQN targets (online net picks, target net evaluates)
+n_step: 3                # n-step returns: reward reaches back 3 steps per update
+train_freq: 4            # environment steps per gradient step (Atari DQN setting)
 
 # Environment
+level: "1-1"              # world-stage
 frame_skip: 4
 num_stack: 4
 frame_size: 84
@@ -51,7 +58,7 @@ dense_clip: 1.0
 
 # Logging and evaluation
 log_every: 1000
-eval_every: 10000       # 0 disables the periodic greedy evaluation
+eval_every: 25000       # 0 disables the periodic greedy evaluation
 eval_episodes: 3
 eval_timeout: 2000
 

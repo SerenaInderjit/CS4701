@@ -249,3 +249,74 @@ def test_set_learning_rate_updates_the_optimizer():
     agent.set_learning_rate(1e-3)
 
     assert agent.optimizer.param_groups[0]["lr"] == pytest.approx(1e-3)
+
+
+def _constant_target(agent, values):
+    with torch.no_grad():
+        agent.target_model.output.weight.zero_()
+        agent.target_model.output.bias.copy_(torch.tensor(values))
+
+
+def test_n_step_target_bootstraps_with_gamma_to_the_n():
+    agent = make_agent(gamma=0.9, n_step=3)
+    _constant_target(agent, [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+    batch = make_batch(n=4)
+    batch["rewards"] = np.array([1.0, -1.0, 0.5, 2.0], dtype=np.float32)
+
+    chosen = chosen_q_values(agent, batch)
+    expected_targets = torch.tensor(batch["rewards"]) + (0.9 ** 3) * 6.0
+    expected_loss = F.smooth_l1_loss(chosen, expected_targets, beta=1.0)
+
+    metrics = agent.train_step(batch)
+
+    assert metrics["loss"] == pytest.approx(expected_loss.item(), rel=1e-5)
+
+
+def test_double_dqn_evaluates_the_online_argmax_with_the_target_net():
+    # Online net prefers action 0 everywhere, target net values action 0 at 2.0
+    # and action 6 at 9.0. Plain DQN would bootstrap from 9.0, Double DQN from 2.0.
+    agent = make_agent(gamma=0.5, double=True)
+    with torch.no_grad():
+        agent.model.output.weight.zero_()
+        agent.model.output.bias.copy_(torch.tensor([5.0, 0, 0, 0, 0, 0, 0]))
+    _constant_target(agent, [2.0, 0, 0, 0, 0, 0, 9.0])
+    batch = make_batch(n=4)
+    batch["rewards"] = np.zeros(4, dtype=np.float32)
+
+    chosen = chosen_q_values(agent, batch)
+    expected_loss = F.smooth_l1_loss(chosen, torch.full((4,), 0.5 * 2.0), beta=1.0)
+
+    metrics = agent.train_step(batch)
+
+    assert metrics["loss"] == pytest.approx(expected_loss.item(), rel=1e-5)
+
+
+def test_dueling_q_values_are_value_plus_centered_advantage():
+    agent = make_agent(dueling=True)
+    with torch.no_grad():
+        agent.model.output.weight.zero_()
+        agent.model.output.bias.copy_(torch.tensor([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]))
+        agent.model.value.weight.zero_()
+        agent.model.value.bias.fill_(10.0)
+    observation = np.zeros((4, 40, 40), dtype=np.uint8)
+
+    q = agent.q_values(observation)
+
+    # V = 10, A - mean(A) = [-3, -2, -1, 0, 1, 2, 3]
+    np.testing.assert_allclose(q, 10.0 + np.arange(-3.0, 4.0), rtol=1e-6)
+
+
+def test_dueling_off_keeps_the_original_network_parameters():
+    # Checkpoints of non-dueling runs must still load into a default network.
+    plain = make_agent()
+    assert not any(name.startswith("value.") for name in plain.model.state_dict())
+    assert any(name.startswith("value.") for name in make_agent(dueling=True).model.state_dict())
+
+
+def test_dueling_agent_trains_and_syncs_its_target_network():
+    agent = make_agent(dueling=True, target_update_freq=1)
+    metrics = agent.train_step(make_batch())
+
+    assert np.isfinite(metrics["loss"])
+    for key, value in agent.model.state_dict().items():
+        assert torch.equal(value, agent.target_model.state_dict()[key])

@@ -25,7 +25,11 @@ import os
 import time
 
 from src.algorithms.cnn import ConvolutionalNeuralNetwork
-from src.environment.mario_environment import MarioEnvironment, make_training_environment
+from src.environment.mario_environment import (
+    MarioEnvironment,
+    env_name_for_level,
+    make_training_environment,
+)
 from src.policies.baselines import ConstantPolicy, RandomPolicy
 from src.policies.dqn_policy import DQNPolicy
 from src.policies.ppo_policy import PPOPolicy
@@ -57,6 +61,7 @@ def make_policy(name, num_actions, checkpoint=None, device="cpu", config=None, d
             conv_channels=tuple(config.get("conv_channels", [32, 64, 64])),
             hidden_dim=config.get("hidden_dim", 512),
             frame_size=config.get("frame_size", 84),
+            dueling=bool(config.get("dueling", False)),
         )
         # --greedy plays the argmax action; otherwise the standard DQN
         # evaluation epsilon (5% random actions) is used.
@@ -75,6 +80,8 @@ def main():
     parser.add_argument("--episodes", type=int, default=3)
     parser.add_argument("--timeout", type=int, default=2000, help="max steps per episode")
     parser.add_argument("--device", type=str, default="cpu")
+    parser.add_argument("--level", type=str, default=None,
+                        help="world-stage to play, e.g. 1-2 (default: the checkpoint's training level, else 1-1)")
     parser.add_argument("--greedy", action="store_true", help="play argmax actions instead of sampling")
     parser.add_argument("--fps", type=int, default=15,
                         help="agent steps per second (15 ≈ real-time for frame_skip=4)")
@@ -94,9 +101,10 @@ def main():
             frame_skip=config.get("frame_skip", 4),
             num_stack=config.get("num_stack", 4),
             frame_size=(config.get("frame_size", 84), config.get("frame_size", 84)),
+            level=args.level or config.get("level", "1-1"),
         )
     else:
-        environment = MarioEnvironment()
+        environment = MarioEnvironment(env_name=env_name_for_level(args.level))
 
     policy = make_policy(args.policy, environment.num_actions, args.checkpoint, args.device,
                          config=config, deterministic=args.greedy)

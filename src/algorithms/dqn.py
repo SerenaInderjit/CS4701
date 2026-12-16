@@ -39,8 +39,18 @@ class DQN:
 
     Plain DQN: the action that maximises the target is also the action the
     target network evaluates, so the max operator biases Q-values upwards.
-    (Double DQN would pick the action with the online net and evaluate it with
-    the target net; that is not implemented here.)
+    With `double=True` (Double DQN, van Hasselt et al., 2016) the online
+    network picks the next action and the target network evaluates it:
+
+        y = r + gamma^n * (1 - done) * Q_target(s', argmax_a' Q_online(s', a'))
+
+    With `n_step > 1` the replay buffer holds n-step transitions: `r` is the
+    discounted sum of the next n rewards and `s'` is the state n steps later,
+    so the bootstrap is discounted by gamma^n instead of gamma. This pushes
+    reward information back n steps per update instead of one.
+
+    With `dueling=True` the network splits into a state-value and an advantage
+    stream (see ConvolutionalNeuralNetwork); the targets are unchanged.
 
     Exploration is epsilon-greedy. `anneal_epsilon` decays epsilon linearly
     from `epsilon_start` to `epsilon_end` over `epsilon_decay_steps`
@@ -62,9 +72,16 @@ class DQN:
         hidden_dim: int = 512,
         device: str = "cpu",
         max_grad_norm: float = 10.0,
+        double: bool = False,
+        n_step: int = 1,
+        dueling: bool = False,
     ):
         self.num_actions = num_actions
         self.gamma = gamma
+        self.double = double
+        self.n_step = max(1, int(n_step))
+        # Discount applied to the bootstrap term of an n-step target.
+        self.gamma_n = gamma ** self.n_step
         self.batch_size = batch_size
         self.target_update_freq = max(1, target_update_freq)
         self.epsilon_start = epsilon_start
@@ -84,12 +101,14 @@ class DQN:
             conv_channels=conv_channels,
             hidden_dim=hidden_dim,
             frame_size=frame_size,
+            dueling=dueling,
         )
         self.target_model = ConvolutionalNeuralNetwork(
             output_dim=num_actions,
             conv_channels=conv_channels,
             hidden_dim=hidden_dim,
             frame_size=frame_size,
+            dueling=dueling,
         )
         _init_weights(self.model)
         _init_weights(self.target_model)
@@ -149,8 +168,13 @@ class DQN:
 
         with torch.no_grad():
             next_q = self.target_model(next_observations)
-            next_q_max = next_q.max(dim=1).values
-            targets = rewards + self.gamma * (1.0 - dones) * next_q_max
+            if self.double:
+                # Online net selects, target net evaluates.
+                next_actions = self.model(next_observations).argmax(dim=1, keepdim=True)
+                next_q_max = next_q.gather(1, next_actions).squeeze(1)
+            else:
+                next_q_max = next_q.max(dim=1).values
+            targets = rewards + self.gamma_n * (1.0 - dones) * next_q_max
 
         q_values = self.model(observations)
         chosen = q_values.gather(1, actions.unsqueeze(1)).squeeze(1)

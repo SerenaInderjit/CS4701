@@ -13,6 +13,8 @@ import logging
 import os
 from datetime import datetime
 
+import torch
+
 from src.algorithms.ppo import PPO
 from src.environment.mario_environment import make_training_environment
 from src.paths import RUNS_DIR
@@ -43,6 +45,12 @@ def main():
     parser.add_argument("--checkpoint-every", type=int, default=None)
     parser.add_argument("--device", type=str, default=None)
     parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--level", type=str, default=None, help="world-stage, e.g. 1-2")
+    parser.add_argument("--normalize-returns", type=lambda v: v.lower() in ("1", "true", "yes"),
+                        default=None, help="ablation: false trains the critic on raw returns")
+    parser.add_argument("--init-from", type=str, default=None,
+                        help="start from this checkpoint's weights (fine-tuning / transfer); "
+                             "optimizer and update counter start fresh")
     parser.add_argument("--resume", action="store_true",
                         help="continue from the latest checkpoint in --checkpoint-dir")
     parser.add_argument("--run-dir", type=str, default=None,
@@ -90,6 +98,7 @@ def main():
         num_stack=config["num_stack"],
         frame_size=(config["frame_size"], config["frame_size"]),
         reward_config=reward_config,
+        level=config.get("level", "1-1"),
     )
 
     agent = PPO(
@@ -106,6 +115,7 @@ def main():
         hidden_dim=config.get("hidden_dim", 1024),
         ent_coef=config.get("ent_coef", 0.01),
         max_grad_norm=config.get("max_grad_norm", 0.5),
+        normalize_returns=bool(config.get("normalize_returns", True)),
     )
 
     buffer = RolloutBuffer(
@@ -122,6 +132,18 @@ def main():
         run_dir=run_dir,
         lr_anneal=bool(config.get("lr_anneal", False)),
     )
+
+    if config.get("init_from") and not args.resume:
+        # Transfer: copy the networks (and the critic's return statistics)
+        # from another run's checkpoint; optimizers and LR schedule start fresh.
+        payload = torch.load(config["init_from"], map_location="cpu", weights_only=False)
+        state = dict(payload.get("additional_state") or {})
+        state.pop("policy_optimizer", None)
+        state.pop("value_optimizer", None)
+        if "policy_model" not in state and "model_state_dict" in payload:
+            state["policy_model"] = payload["model_state_dict"]
+        agent.load_state_dicts(state)
+        logging.info(f"Initialized networks from {config['init_from']}")
 
     try:
         start = 1

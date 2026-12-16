@@ -34,11 +34,17 @@ def main():
     parser.add_argument("--episodes", type=int, default=10)
     parser.add_argument("--timeout", type=int, default=2000, help="max agent steps per episode")
     parser.add_argument("--render", action="store_true")
-    parser.add_argument("--output", default="data/results/baselines.json")
+    parser.add_argument("--output", default=None,
+                        help="default: data/results/baselines.json for 1-1, "
+                             "data/results/levels.json for any other level")
     parser.add_argument("--config", default="configs/baselines.yaml")
+    parser.add_argument("--level", default="1-1", help="world-stage, e.g. 1-2")
     args = parser.parse_args()
+    suffix = "" if args.level == "1-1" else f"@{args.level}"
+    if args.output is None:
+        args.output = "data/results/baselines.json" if args.level == "1-1" else "data/results/levels.json"
 
-    environment = make_training_environment()
+    environment = make_training_environment(level=args.level)
     policies = build_policies(args.config, environment.num_actions)
 
     all_results = {}
@@ -51,8 +57,8 @@ def main():
                 timeout=args.timeout,
                 render=args.render,
             )
-            all_results[name] = results
-            print(format_evaluation(name, results))
+            all_results[name + suffix] = results
+            print(format_evaluation(name + suffix, results))
     finally:
         environment.close()
 

@@ -119,3 +119,60 @@ class ReplayBuffer:
             "rewards": self.rewards[idx].copy(),
             "dones": self.dones[idx].copy(),
         }
+
+
+class NStepAccumulator:
+    """Turns a stream of 1-step transitions into n-step transitions.
+
+    Each emitted transition is
+
+        (s_t, a_t, r_t + gamma r_{t+1} + ... + gamma^{n-1} r_{t+n-1}, done, s_{t+n})
+
+    While the episode is running a transition is emitted once n steps have
+    accumulated after it. When the episode ends, every pending transition is
+    flushed with done=True: its return is truncated at the terminal step,
+    which is exact because nothing follows a terminal state.
+
+    With n=1 this passes transitions through unchanged.
+    """
+
+    def __init__(self, n: int, gamma: float):
+        if n < 1:
+            raise ValueError("n must be >= 1")
+        self.n = n
+        self.gamma = gamma
+        self._pending = []  # list of (observation, action, reward)
+
+    def __len__(self) -> int:
+        return len(self._pending)
+
+    def _discounted(self, rewards) -> float:
+        total = 0.0
+        for i, r in enumerate(rewards):
+            total += (self.gamma ** i) * r
+        return total
+
+    def push(self, observation, action, reward, done, next_observation):
+        """Add one 1-step transition; return the n-step transitions now complete.
+
+        Each returned item is a tuple (observation, action, reward, done,
+        next_observation), ready for ReplayBuffer.add.
+        """
+        self._pending.append((observation, action, float(reward)))
+        out = []
+        if done:
+            for i in range(len(self._pending)):
+                obs, act, _ = self._pending[i]
+                ret = self._discounted([p[2] for p in self._pending[i:]])
+                out.append((obs, act, ret, True, next_observation))
+            self._pending = []
+        elif len(self._pending) == self.n:
+            obs, act, _ = self._pending[0]
+            ret = self._discounted([p[2] for p in self._pending])
+            out.append((obs, act, ret, False, next_observation))
+            self._pending.pop(0)
+        return out
+
+    def reset(self) -> None:
+        """Drop pending transitions (e.g. after a resume)."""
+        self._pending = []

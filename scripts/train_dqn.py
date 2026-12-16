@@ -42,6 +42,16 @@ def main():
     parser.add_argument("--epsilon-decay-steps", type=int, default=None)
     parser.add_argument("--buffer-size", type=int, default=None)
     parser.add_argument("--train-start", type=int, default=None)
+    parser.add_argument("--train-freq", type=int, default=None,
+                        help="environment steps per gradient step")
+    parser.add_argument("--n-step", type=int, default=None, help="n-step return length")
+    parser.add_argument("--double", type=lambda v: v.lower() in ("1", "true", "yes"),
+                        default=None, help="Double DQN targets (true/false)")
+    parser.add_argument("--dueling", type=lambda v: v.lower() in ("1", "true", "yes"),
+                        default=None, help="dueling network head (true/false)")
+    parser.add_argument("--level", type=str, default=None, help="world-stage, e.g. 1-2")
+    parser.add_argument("--stall-limit", type=int, default=None,
+                        help="end a training episode after this many steps without forward progress (0 = off)")
     parser.add_argument("--checkpoint-dir", type=str, default=None)
     parser.add_argument("--checkpoint-every", type=int, default=None)
     parser.add_argument("--log-every", type=int, default=None)
@@ -88,6 +98,10 @@ def main():
         num_stack=config["num_stack"],
         frame_size=(config["frame_size"], config["frame_size"]),
         reward_config=reward_config,
+        level=config.get("level", "1-1"),
+        # Training env only: the periodic greedy evaluation below runs without
+        # it, like the final evaluation harness.
+        stall_limit=int(config.get("stall_limit", 0)),
     )
 
     # A second environment for the periodic greedy evaluation, so evaluating
@@ -99,6 +113,7 @@ def main():
             num_stack=config["num_stack"],
             frame_size=(config["frame_size"], config["frame_size"]),
             reward_config=reward_config,
+            level=config.get("level", "1-1"),
         )
 
     agent = DQN(
@@ -115,6 +130,9 @@ def main():
         hidden_dim=config.get("hidden_dim", 512),
         device=config["device"],
         max_grad_norm=config.get("max_grad_norm", 10.0),
+        double=bool(config.get("double", False)),
+        n_step=int(config.get("n_step", 1)),
+        dueling=bool(config.get("dueling", False)),
     )
 
     buffer = ReplayBuffer(
@@ -136,6 +154,7 @@ def main():
         eval_episodes=config.get("eval_episodes", 3),
         eval_env=eval_env,
         eval_timeout=config.get("eval_timeout", 2000),
+        train_freq=config.get("train_freq", 1),
     )
 
     try:
