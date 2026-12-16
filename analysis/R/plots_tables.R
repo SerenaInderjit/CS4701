@@ -48,7 +48,7 @@ save_plot <- function(plot, path) {
 plot_distance_by_level <- function(rates) {
   rates$policy_clean <- clean_policy_label(rates$policy)
   rates$level <- factor(rates$level, levels=c("1-1","1-2","1-3","1-4"))
-  keep <- c("PPO sampled","DQN eps=0.05","Random")
+  keep <- c("PPO sampled","PPO greedy","DQN eps=0.05","DQN greedy","Random")
   rates <- rates[rates$policy_clean %in% keep, , drop=FALSE]
   rates$policy_clean <- factor(rates$policy_clean, levels=keep)
   ggplot2::ggplot(rates, ggplot2::aes(x=level, y=mean_distance, fill=policy_clean)) +
@@ -59,7 +59,7 @@ plot_distance_by_level <- function(rates) {
 
 plot_distance_boxplot <- function(dat, facet_by_level = FALSE) {
   dat$policy_clean <- clean_policy_label(dat$policy)
-  keep <- c("PPO sampled","DQN eps=0.05","Random")
+  keep <- c("PPO sampled","PPO greedy","DQN eps=0.05","DQN greedy","Random")
   dat <- dat[dat$policy_clean %in% keep, , drop=FALSE]
   dat$policy_clean <- factor(dat$policy_clean, levels=keep)
   dat$level <- factor(dat$level, levels=c("1-1","1-2","1-3","1-4"))
