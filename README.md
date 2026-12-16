@@ -55,6 +55,7 @@ export PYTHONPATH="$PWD"
 | `python scripts/evaluate_ppo.py --run <run_dir>` | Evaluate a trained PPO run and add it to the comparison |
 | `python scripts/analyze_results.py` | Calculate statistics with pandas |
 | `python scripts/plot_results.py` | Generate comparison plots |
+| `python scripts/plot_run_levels.py --run <run_dir>` | Generate static per-level training and episode plots |
 | `bash run.sh analysis` | Baselines end to end: eval, analyze, plot |
 | `bash run.sh play` | Watch a baseline policy play with the game window open |
 | `python scripts/train.py --level 1-2` | Train PPO on another level (also `train_dqn.py`, the evaluation scripts and `play_mario.py` take `--level`) |
@@ -102,8 +103,9 @@ updates.
 
 Each run lives in `data/runs/<run_id>/`: `config.yaml` (resolved config),
 `run.json` (git commit, seed, start time), `metrics.jsonl` (one line per
-update), `episodes.json` (written when training finishes), `checkpoints/`
-and `plots/`.
+update), `episodes.json` (written with each checkpoint), `checkpoints/`
+and `plots/`. `--resume` reloads `episodes.json`, so per-level history
+continues across resumed sessions.
 
 ### What makes PPO train here
 
@@ -166,9 +168,9 @@ bash run.sh train \
 
 Notes: updates since the last checkpoint are repeated, so a few lines in
 `metrics.jsonl` will appear twice (dedupe by `update` when plotting).
-`episodes.json` is only written when training finishes, so episodes from
-before an interruption are not in it; `metrics.jsonl` still has the full
-training curve.
+`episodes.json` is written with each checkpoint and reloaded by `--resume`,
+so only the episodes since the last checkpoint are lost; `metrics.jsonl` still
+has the full training curve.
 
 ## Training with DQN
 
@@ -437,7 +439,7 @@ file name it is written to:
 
 | Plot | Made from |
 |---|---|
-| `baseline_<timestamp>/*.png` | `plot_results.py` on `data/results/` (newest folder refreshed in place) |
+| `baseline_<timestamp>/*.png` | `plot_results.py` on `data/results/baselines.json`, every policy and level (newest folder refreshed in place) |
 | `ppo_20261012_144448/ablations.png` | full run vs. the two ablation runs, first 250 updates |
 | `ppo_20261012_144448/confidence_vs_deaths.png` | `analyze_ppo_failures.py` |
 | `dqn_20261215_130701/training_diagnostics.png` | `plot_dqn_diagnostics.py` |
@@ -476,6 +478,11 @@ Completion rates have Wilson 95% confidence intervals: PPO sampled 82%
 (73.4-88.3%), DQN epsilon = 0.05 57% (47.2-66.3%), DQN no-op starts 31/31
 (89.0-100%). All numbers are in `data/results/statistics.json`, with plots in
 `data/plots/baseline_20261212_213716/`.
+
+PPO here is `data/runs/ppo_20261012_144448`. A later 1-1 PPO run,
+`ppo_1-1_20261215_125915` (`models/ppo_1-1_20261215_125915.safetensors`),
+finishes 10% sampled (mean distance 1932) and 0% greedy (2021); its rows are
+`ppo_wave1_sampled` / `ppo_wave1_greedy` in `baselines.json`.
 
 **DQN.** The greedy policy finishes the level in 284 steps, about as fast as
 greedy PPO (283), and it finishes from every one of the 31 no-op start
@@ -556,20 +563,24 @@ updates 221-250. Evaluation is 30 episodes of the update-250 checkpoint
 
 ## Other World 1 levels
 
-Every script takes `--level` (default `1-1`). Results for other levels go to
-`data/results/levels.json` with labels such as `ppo_sampled@1-2`.
+Every script takes `--level` (default `1-1`; `--env` takes a full env id, and
+training also accepts `world1` or a comma-separated list to train on several
+levels at once). The evaluation scripts merge other levels into
+`data/results/baselines.json` with a level suffix, e.g. `ppo_sampled_1-2`.
+The transfer and scratch runs below were evaluated before that convention and
+are in `data/results/levels.json` with labels like `ppo12_transfer_sampled@1-2`;
 `python scripts/plot_levels.py` summarizes them into
 `data/results/level_statistics.json` and `data/plots/comparison/levels_*.png`.
 
-**Zero-shot (1-1 PPO agent, 30 episodes per level, mean distance).** The agent
-does not generalize. It does only slightly better than random and finishes
-nothing:
+**Zero-shot generalization (PPO trained on 1-1 only, 100 sampled / 20 greedy
+episodes per level).** The agent does not generalize. It does only slightly
+better than random and finishes nothing:
 
-| Level | PPO sampled | PPO greedy | random | always_right |
-|---|---|---|---|---|
-| 1-2 | 616 | 677 | 507 | 180 |
-| 1-3 | 387 | 420 | 325 | 292 |
-| 1-4 | 511 | 549 | 401 | 230 |
+| Level | PPO sampled | PPO greedy | Random | Always-right |
+|---|---:|---:|---:|---:|
+| 1-2 | 0% (mean 639) | 0% (677) | 0% (537) | 0% (180) |
+| 1-3 | 0% (mean 399) | 0% (420) | 0% (331) | 0% (292) |
+| 1-4 | 0% (mean 489) | 0% (549) | 0% (363) | 0% (230) |
 
 **Training on 1-2: transfer vs. scratch.** Two runs of 100 updates (205k
 steps): one from random weights, one initialized from the 1-1 agent
@@ -603,6 +614,11 @@ weights and trains about three times longer than the first runs. Greedy play
 gets stuck here as well, so on 1-2 sampled play is the better choice. On 1-1
 it was the other way around.
 
+**A separate 1-2 run.** `ppo_1-2_20261215_125915` (exported as
+`models/ppo_1-2_20261215_125915.safetensors`) finishes 1-2 in 53% of 100
+sampled episodes (mean distance 2631) and 0% greedy (2674). Its rows are
+`ppo12_wave1_sampled_1-2` / `ppo12_wave1_greedy_1-2` in `baselines.json`.
+
 ## Tests
 
 ```bash
@@ -620,7 +636,8 @@ export PYTHONPATH="$PWD"
 pytest tests/test_preprocessing.py tests/test_reward.py tests/test_rollout_buffer.py \
        tests/test_logger.py tests/test_evaluation.py tests/test_checkpoint.py \
        tests/test_ppo.py tests/test_trainer.py tests/test_policies.py tests/test_config.py \
-       tests/test_replay_buffer.py tests/test_dqn.py tests/test_dqn_trainer.py
+       tests/test_replay_buffer.py tests/test_dqn.py tests/test_dqn_trainer.py \
+       tests/test_dashboard_levels.py tests/test_plot_run_levels.py
 ```
 
 The DQN tests are emulator-free too, and can also be run on their own with
@@ -640,7 +657,23 @@ The **Train** page has an algorithm selector: choosing DQN shows the DQN
 hyperparameters (total steps, buffer size, batch size, epsilon schedule,
 target update frequency) and launches `scripts/train_dqn.py` instead of
 `scripts/train.py`. The run pages read `loss`/`td_error` for DQN runs and
-`policy_loss`/`value_loss` for PPO runs.
+`policy_loss`/`value_loss` for PPO runs. Runs trained on multiple levels also
+show a per-level metrics chart and per-level distance/completion plots.
+
+### Static per-level plots
+
+Generate report-ready PNGs for one run without the dashboard:
+
+```bash
+python scripts/plot_run_levels.py --run data/runs/<run_id>
+```
+
+Outputs go to `data/plots/<run_id>_levels/` by default. The script writes
+per-level training curves from `metrics.jsonl` (`mean_distance`,
+`completion_rate`, `mean_reward`, `mean_episode_length`) and, when
+`episodes.json` exists, a per-level distance boxplot and completion-rate bars.
+Use `--output-dir` to choose another destination. Single-update runs still
+produce visible markers.
 
 ## Project layout
 
@@ -663,6 +696,7 @@ src/
     trainer.py             PPO training loop (rollout -> GAE -> update -> checkpoint)
     dqn_trainer.py         DQN training loop (act -> store -> sample -> gradient step)
     logger.py              Per-step records and per-episode statistics
+    levels.py              Shared per-level metric key parsing
     checkpoint.py          Save/load models, keep top-k by score plus best
     config.py              YAML config load/save, seeding, device resolution
   policies/
@@ -686,11 +720,11 @@ scripts/
   plot_training_curves.py  Overlay training curves of several runs vs. env steps
   plot_results.py        Generate plots from saved results
   plot_dqn_diagnostics.py  All training diagnostics of one DQN run in one figure
+  plot_run_levels.py     Generate static per-level training and episode plots
   make_plots.py          Regenerate every plot in data/plots/ (one entry per plot)
   full_analysis.py       End-to-end baseline analysis (eval + analyze + plot)
   grid_search.py         Hyper-parameter sweep runner (N processes at a time)
-  push_weights.py        Upload checkpoints to Hugging Face Hub
-  pull_weights.py        Download checkpoints from Hugging Face Hub
+  weights.py             Export/push/pull model weight artifacts
   start_dashboard.sh     Start the dashboard in the background
   train_daemon.sh        Daemonized training that auto-resumes on crash
 configs/
@@ -705,13 +739,15 @@ dashboard/
 data/
   runs/<run_id>/        One training run: config, metrics.jsonl, episodes.json,
                         checkpoints/, plots/            (gitignored)
-  results/              baselines.json + statistics.json (1-1), levels.json +
-                        level_statistics.json (other levels), ablations.json,
-                        ppo_failures.json (gitignored)
-  plots/                PNGs (tracked in git; rebuild all with make_plots.py):
-    baseline_<timestamp>/   plot_results.py: all policies on 1-1
+  results/              baselines.json + statistics.json (all policies and
+                        levels), levels.json + level_statistics.json (earlier
+                        per-level runs), ablations.json, ppo_failures.json
+                        (gitignored)
+  plots/                PNGs (tracked in git; rebuild with make_plots.py):
+    baseline_<timestamp>/   plot_results.py: every policy and level in baselines.json
     <run_id>/               plots for one run (ppo_*: ablations,
                             failure analysis; dqn_*: training diagnostics)
+    <run_id>_levels/        plot_run_levels.py: per-level plots of one run
     comparison/             across runs: PPO vs DQN, 1-2 transfer,
                             per-level results
 ```
@@ -731,34 +767,32 @@ env.close()
 
 ## Status
 
-- Milestone 0 (environment setup, dummy policy, logging): done
-- Milestone 1 (preprocessing, reward, rollouts, checkpointing, evaluation): done
-- Milestone 2 (PPO): done. PPO trains and clears the level (82% sampled /
-  100% greedy completion), via `src/algorithms/ppo.py` + `src/training/trainer.py`,
-  run with `./run.sh train`
-- Milestone 3 (DQN): done. Double DQN with 3-step returns
-  (`src/algorithms/dqn.py` + `src/training/dqn_trainer.py`, `./run.sh
-  train_dqn`), trained for 3M steps on MPS. Greedy play finishes 100% of
-  episodes, including from all 31 no-op start offsets, and epsilon = 0.05
-  finishes 57%.
-- Milestone 4 (analysis and other levels): done except the write-up. Covers
-  PPO ablations (return normalization, entropy bonus), the sampled-vs-greedy
-  failure analysis, PPO vs DQN sample efficiency, zero-shot 1-2/1-3/1-4, and
-  1-2 transfer vs scratch (the transfer agent finishes 1-2 in 61% of
-  sampled episodes).
-- Remaining: final report and video.
+- **PPO (1-1):** trained and evaluated (100 eps): sampled 82% completion
+  (mean 2889), greedy 100% (3161). Via `src/algorithms/ppo.py` +
+  `src/training/trainer.py`, run with `./run.sh train`.
+- **DQN (1-1):** Double DQN with 3-step returns (`src/algorithms/dqn.py` +
+  `src/training/dqn_trainer.py`, `./run.sh train_dqn`), trained for 3M steps
+  on MPS. Greedy play finishes 100% of episodes, including from all 31 no-op
+  start offsets, and epsilon = 0.05 finishes 57%.
+- **Other levels:** the 1-1 PPO agent does not clear 1-2/1-3/1-4 zero-shot
+  (0% completion, partial distance transfer). Starting from it speeds up
+  learning on 1-2, and continued training finishes 1-2 in 61% of sampled
+  episodes.
+- **Analysis:** PPO ablations (return normalization, entropy bonus), the
+  sampled-vs-greedy failure analysis, PPO vs DQN sample efficiency, and
+  reproducible exports + R regression (`scripts/export_analysis_data.py`,
+  `analysis/regression.R`, Q1-Q5; Q3/Q4 activate when data is present).
+- **Model artifacts/service:** weights-only safetensors export + FastAPI
+  predict service (`scripts/weights.py export`, `scripts/serve_model.py`,
+  `models/ppo_1-1.*`).
+- **Remaining:** final report and video.
 
-## Sharing model weights
+## Model weights
 
-Checkpoints live in `data/runs/<run_id>/checkpoints/` (gitignored, `*.pt`). To share them,
-publish to Hugging Face Hub:
+Training checkpoints (`*.pt`, gitignored) are the resume artifact; exported `.safetensors` are the serving artifact (see `models/README.md`).
 
 ```bash
-python scripts/push_weights.py --repo-id <user>/mario-ppo --run-id <run_id>
-python scripts/pull_weights.py --repo-id <user>/mario-ppo --run-id <run_id>
+python scripts/weights.py export --run data/runs/ppo_20261012_144448 --output models/ppo_1-1.safetensors
+python scripts/weights.py push --repo-id <user>/mario-ppo --run-id <run_id>
+python scripts/weights.py pull --repo-id <user>/mario-ppo --run-id <run_id>
 ```
-
-Hub layout: `<run_id>/config.yaml`, `<run_id>/run.json`, `<run_id>/checkpoints/best.pt`.
-By default only the **top 10 runs by best distance** are pushed, and for each run
-only `best.pt` (+ `latest.pt` while training is unfinished). Pass `--include-top-k`
-to also push the top-3 periodic checkpoints, and `--max-runs` to change the cap.

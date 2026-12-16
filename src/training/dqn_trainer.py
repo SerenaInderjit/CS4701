@@ -127,8 +127,6 @@ class DQNTrainer:
             if step % self.checkpoint_every == 0 or step == total_steps:
                 self._save_checkpoint(step)
 
-        if self.run_dir is not None:
-            self.logger.save_episodes(os.path.join(self.run_dir, "episodes.json"))
         self.logger.info("Training finished")
         self.checkpoints.finalize()
 
@@ -143,6 +141,12 @@ class DQNTrainer:
                 "or drop --resume to start a new run."
             )
         self.agent.load_state_dicts(payload.get("additional_state") or {})
+        if self.run_dir is not None:
+            count = self.logger.load_episodes(
+                os.path.join(self.run_dir, "episodes.json")
+            )
+            if count:
+                self.logger.info(f"Loaded {count} episodes from history")
         self.logger.info(
             f"Resumed from {self.checkpoints.latest_path()} at step {payload['step']}"
         )
@@ -237,6 +241,7 @@ class DQNTrainer:
             "mean_distance": summary.get("mean_distance"),
             "best_distance": summary.get("best_distance"),
             "completion_rate": summary.get("completion_rate"),
+            **self.logger.per_level_metrics(last_n=10),
             "timestamp": datetime.now().isoformat(),
         }
         if self._eval_for_log is not None:
@@ -261,4 +266,6 @@ class DQNTrainer:
             score=summary.get("mean_distance"),
             additional_state=self.agent.state_dicts(),
         )
+        if self.run_dir is not None:
+            self.logger.save_episodes(os.path.join(self.run_dir, "episodes.json"))
         self.logger.info(f"Saved checkpoint to {path}")

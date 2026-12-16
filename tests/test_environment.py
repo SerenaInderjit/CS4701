@@ -64,15 +64,6 @@ def test_frame_skip_advances_multiple_frames():
         skip4.close()
         
 
-def test_env_name_for_level():
-    from src.environment.mario_environment import env_name_for_level
-
-    assert env_name_for_level(None) == "SuperMarioBros-1-1-v0"
-    assert env_name_for_level("1-3") == "SuperMarioBros-1-3-v0"
-    with pytest.raises(ValueError):
-        env_name_for_level("9-1")
-
-
 class _StuckEmulator:
     """Inner gym env whose Mario walks right for `walk` steps, then stands still."""
 

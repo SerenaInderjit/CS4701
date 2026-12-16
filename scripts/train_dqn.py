@@ -1,4 +1,4 @@
-"""Train DQN on Super Mario Bros 1-1.
+"""Train DQN on Super Mario Bros (default 1-1).
 
 Usage: ./run.sh train_dqn  (or: python scripts/train_dqn.py --config configs/dqn.yaml)
 
@@ -20,6 +20,7 @@ from datetime import datetime
 from src.algorithms.dqn import DQN
 from src.environment.mario_environment import make_training_environment
 from src.environment.reward import reward_config_from_dict
+from src.evaluation.evaluation import env_name_for_level
 from src.paths import RUNS_DIR
 from src.training.config import load_config, save_config
 from src.training.config import git_commit_hash, resolve_device, seed_everything
@@ -28,7 +29,7 @@ from src.training.replay_buffer import ReplayBuffer
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train a DQN agent on Super Mario Bros 1-1")
+    parser = argparse.ArgumentParser(description="Train a DQN agent on Super Mario Bros")
     parser.add_argument("--config", type=str, default="configs/dqn.yaml")
 
     # Defaults are None so an explicit CLI arg always wins over the config file.
@@ -49,7 +50,6 @@ def main():
                         default=None, help="Double DQN targets (true/false)")
     parser.add_argument("--dueling", type=lambda v: v.lower() in ("1", "true", "yes"),
                         default=None, help="dueling network head (true/false)")
-    parser.add_argument("--level", type=str, default=None, help="world-stage, e.g. 1-2")
     parser.add_argument("--stall-limit", type=int, default=None,
                         help="end a training episode after this many steps without forward progress (0 = off)")
     parser.add_argument("--checkpoint-dir", type=str, default=None)
@@ -59,6 +59,10 @@ def main():
     parser.add_argument("--eval-episodes", type=int, default=None)
     parser.add_argument("--device", type=str, default=None)
     parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--level", type=str, default=None,
+                        help="Mario level like 1-1..8-4 (sets env_name to SuperMarioBros-<level>-v0)")
+    parser.add_argument("--env", dest="env_name", type=str, default=None,
+                        help="explicit gym-super-mario-bros env id (overrides --level)")
     parser.add_argument("--resume", action="store_true",
                         help="continue from the latest checkpoint in --checkpoint-dir")
     parser.add_argument("--run-dir", type=str, default=None,
@@ -67,15 +71,27 @@ def main():
 
     config = load_config(args.config)
     overrides = {k: v for k, v in vars(args).items()
-                 if v is not None and k not in ("config", "resume", "run_dir")}
+                 if v is not None and k not in ("config", "resume", "run_dir", "level")}
     config.update(overrides)
+    if args.level and not args.env_name:
+        level = str(args.level).strip()
+        if level.lower() in ("world1", "all-world1", "world-1") or "," in level:
+            # multi-level training: pass through to make_training_environment parser
+            config["env_name"] = level
+        else:
+            config["env_name"] = env_name_for_level(level)
+    elif config.get("level") and not args.env_name:
+        # Configs saved before --env existed store the level instead of env_name.
+        config["env_name"] = env_name_for_level(str(config["level"]))
+    config.setdefault("env_name", "SuperMarioBros-1-1-v0")
     config["device"] = resolve_device(config.get("device", "auto"))
     config["algorithm"] = "dqn"
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     seed_everything(config["seed"])
 
-    run_dir = args.run_dir or os.path.join(RUNS_DIR, f"dqn_{datetime.now():%Y%m%d_%H%M%S}")
+    level_tag = str(config.get("env_name", "env")).replace("SuperMarioBros-", "").replace("-v0", "").replace(",", "+")
+    run_dir = args.run_dir or os.path.join(RUNS_DIR, f"dqn_{level_tag}_{datetime.now():%Y%m%d_%H%M%S}")
     checkpoint_dir = (
         args.checkpoint_dir
         or os.path.join(run_dir, config.get("checkpoint_dir", "checkpoints"))
@@ -87,18 +103,20 @@ def main():
         json.dump({
             "git_commit": git_commit_hash(),
             "seed": config["seed"],
+            "env_name": config["env_name"],
             "started_at": datetime.now().isoformat(),
         }, f, indent=2)
-    logging.info(f"Run directory: {run_dir}")
+    logging.info(f"Run directory: {run_dir} (env={config['env_name']})")
 
     reward_config = reward_config_from_dict(config)
 
     env = make_training_environment(
+        env_name=config["env_name"],
         frame_skip=config["frame_skip"],
         num_stack=config["num_stack"],
         frame_size=(config["frame_size"], config["frame_size"]),
         reward_config=reward_config,
-        level=config.get("level", "1-1"),
+        seed=config.get("seed"),
         # Training env only: the periodic greedy evaluation below runs without
         # it, like the final evaluation harness.
         stall_limit=int(config.get("stall_limit", 0)),
@@ -109,11 +127,12 @@ def main():
     eval_env = None
     if config.get("eval_every", 0):
         eval_env = make_training_environment(
+            env_name=config["env_name"],
             frame_skip=config["frame_skip"],
             num_stack=config["num_stack"],
             frame_size=(config["frame_size"], config["frame_size"]),
             reward_config=reward_config,
-            level=config.get("level", "1-1"),
+            seed=(config.get("seed", 0) + 10_000),
         )
 
     agent = DQN(

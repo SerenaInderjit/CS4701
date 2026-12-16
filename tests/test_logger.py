@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from src.training.logger import Logger
 
 
@@ -71,3 +73,63 @@ def test_save_episodes(tmp_path):
     path = tmp_path / "episodes.json"
     logger.save_episodes(str(path))
     assert json.loads(path.read_text())[0]["max_x_pos"] == 10
+
+
+def test_load_episodes_restores_history(tmp_path):
+    logger = Logger()
+    path = tmp_path / "episodes.json"
+    assert logger.load_episodes(str(path)) == 0
+
+    history = [
+        {"episode": 0, "level": "1-1", "max_x_pos": 100},
+        {"episode": 1, "level": "1-2", "max_x_pos": 200},
+    ]
+    path.write_text(json.dumps(history))
+
+    assert logger.load_episodes(str(path)) == 2
+    assert logger.episodes == history
+
+
+def test_load_episodes_rejects_non_list_json(tmp_path):
+    logger = Logger()
+    path = tmp_path / "episodes.json"
+    path.write_text(json.dumps({"episode": 0}))
+
+    with pytest.raises(ValueError):
+        logger.load_episodes(str(path))
+
+
+def test_logger_records_level_from_env_name():
+    logger = Logger()
+    logger.log_step(
+        1,
+        1.0,
+        {"x_pos": 50, "env_name": "SuperMarioBros-1-2-v0"},
+    )
+    stats = logger.end_episode()
+
+    assert stats["env_name"] == "SuperMarioBros-1-2-v0"
+    assert stats["level"] == "1-2"
+
+
+def test_summary_by_level_and_per_level_metrics():
+    logger = Logger()
+    for level, x_pos in [("1-1", 100), ("1-2", 300), ("1-1", 200)]:
+        logger.log_step(
+            1,
+            1.0,
+            {"x_pos": x_pos, "env_name": f"SuperMarioBros-{level}-v0"},
+        )
+        logger.end_episode()
+
+    by_level = logger.summary_by_level()
+    assert by_level["1-1"]["mean_distance"] == 150.0
+    assert by_level["1-1"]["num_episodes"] == 2
+    assert by_level["1-2"]["mean_distance"] == 300.0
+    assert by_level["1-2"]["num_episodes"] == 1
+
+    metrics = logger.per_level_metrics(last_n=1)
+    assert metrics["mean_distance_1_1"] == 200.0
+    assert metrics["mean_distance_1_2"] == 300.0
+    assert metrics["num_episodes_1_1"] == 1
+    assert metrics["num_episodes_1_2"] == 1

@@ -13,7 +13,7 @@ OBS_SHAPE = (4, 40, 40)
 
 
 def make_trainer(tmp_path, checkpoint_every=10, train_start=4, log_every=5, eval_env=None,
-                 run_dir=None, eval_every=0, eval_episodes=5):
+                 run_dir=None, eval_every=0, eval_episodes=5, checkpoint_dir=None):
     env = FakeEnvironment(episode_length=5, observation_shape=OBS_SHAPE)
     agent = DQN(
         observation_shape=OBS_SHAPE,
@@ -28,7 +28,7 @@ def make_trainer(tmp_path, checkpoint_every=10, train_start=4, log_every=5, eval
         env=env,
         agent=agent,
         buffer=buffer,
-        checkpoint_dir=str(tmp_path / "checkpoints"),
+        checkpoint_dir=str(checkpoint_dir or tmp_path / "checkpoints"),
         checkpoint_every=checkpoint_every,
         train_start=train_start,
         log_every=log_every,
@@ -90,6 +90,24 @@ def test_train_writes_run_tracking_files(tmp_path):
     assert (run_dir / "episodes.json").exists()
 
 
+def test_log_step_includes_per_level_metrics(tmp_path):
+    run_dir = tmp_path / "run"
+    trainer = make_trainer(tmp_path, run_dir=run_dir)
+    for level, x_pos in [("1-1", 100), ("1-2", 300)]:
+        trainer.logger.log_step(
+            1,
+            1.0,
+            {"x_pos": x_pos, "env_name": f"SuperMarioBros-{level}-v0"},
+        )
+        trainer.logger.end_episode()
+
+    trainer._log_step(1, 10)
+
+    record = json.loads((run_dir / "metrics.jsonl").read_text().strip())
+    assert record["mean_distance_1_1"] == 100.0
+    assert record["mean_distance_1_2"] == 300.0
+
+
 def test_train_saves_checkpoints(tmp_path):
     trainer = make_trainer(tmp_path, checkpoint_every=10)
 
@@ -130,6 +148,36 @@ def test_resume_restores_the_agent(tmp_path):
     assert step == 10
     assert resumed.agent.updates == updates_before
     assert resumed.agent.epsilon_steps == trainer.agent.epsilon_steps
+
+
+def test_resume_restores_episode_history(tmp_path):
+    checkpoint_dir = str(tmp_path / "ckpts")
+    run_dir = tmp_path / "run"
+    trainer = make_trainer(
+        tmp_path,
+        checkpoint_every=5,
+        run_dir=run_dir,
+        checkpoint_dir=checkpoint_dir,
+    )
+    trainer.logger.log_step(
+        1, 1.0, {"x_pos": 300, "env_name": "SuperMarioBros-1-2-v0"}
+    )
+    trainer.logger.end_episode()
+    trainer.train(5)
+    expected = list(trainer.logger.episodes)
+    assert any(episode.get("level") == "1-2" for episode in expected)
+
+    resumed = make_trainer(
+        tmp_path,
+        checkpoint_every=5,
+        run_dir=run_dir,
+        checkpoint_dir=checkpoint_dir,
+    )
+    step = resumed.resume()
+
+    assert step == 5
+    assert len(resumed.logger.episodes) == len(expected)
+    assert resumed.logger.per_level_metrics(last_n=10)["num_episodes_1_2"] == 1
 
 
 def test_resume_without_checkpoint_raises(tmp_path):

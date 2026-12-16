@@ -1,0 +1,17 @@
+# Canonical regression entrypoint.
+# Run from repo root: Rscript analysis/regression.R
+#
+# Sources modular analysis pieces (each <200 lines) and runs Q1-Q5.
+# Sourcing this file does NOT auto-run (guard at bottom); call run_all().
+
+args_all <- commandArgs(trailingOnly = FALSE)
+file_arg <- grep("^--file=", args_all, value = TRUE)
+script_dir <- if (length(file_arg) > 0) dirname(sub("^--file=", "", file_arg[1])) else file.path(getwd(), "analysis")
+
+for (f in c("R/utils.R","R/models.R","R/plots_tables.R","R/io.R","R/q1.R","R/q2.R","R/q3.R","R/q4.R","R/q5.R","R/run_all.R")) {
+  source(file.path(script_dir, f), local = FALSE)
+}
+
+if (sys.nframe() == 0L) {
+  run_all()
+}

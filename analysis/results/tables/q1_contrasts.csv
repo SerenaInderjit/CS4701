@@ -1,0 +1,10 @@
+"contrast","group_a","group_b","model","outcome","scale","estimate","std_error","statistic","p_value","conf_low","conf_high","p_adj_holm"
+"ppo_sampled_vs_random","ppo_sampled","random","completion_logistic","completion","log_odds",19.3688439455427,2923.24381880351,0.00662580514870308,0.994713411050339,-5710.08375893866,5748.82144682975,1
+"ppo_sampled_vs_random","ppo_sampled","random","completion_risk_diff","completion","risk_difference",0.1,0.03,3.33333333333333,0.000858120666393676,0.0412,0.1588,0.00600684466475573
+"ppo_sampled_vs_random","ppo_sampled","random","distance_ols_hc1","distance","distance",1268.6,77.3191729982371,16.4073146518125,1.63442999989685e-43,1116.43714134376,1420.76285865624,1.47098699990717e-42
+"dqn_eps005_vs_random","dqn_eps005","random","completion_logistic","completion","log_odds",1.76463173269852e-11,4134.09102779742,4.26848785097674e-15,0.999999999999997,-8102.6695232931,8102.66952329313,1
+"dqn_eps005_vs_random","dqn_eps005","random","completion_risk_diff","completion","risk_difference",0,0,NA,1,0,0,1
+"dqn_eps005_vs_random","dqn_eps005","random","distance_ols_hc1","distance","distance",165.869999999999,51.0341461744737,3.25017684106889,0.00128585879802063,65.4356410969932,266.304358903005,0.00642929399010317
+"ppo_sampled_vs_dqn_eps005","ppo_sampled","dqn_eps005","completion_logistic","completion","log_odds",19.3688439455251,2923.24381880204,0.00662580514870036,0.994713411050341,-5710.0837589358,5748.82144682685,1
+"ppo_sampled_vs_dqn_eps005","ppo_sampled","dqn_eps005","completion_risk_diff","completion","risk_difference",0.1,0.03,3.33333333333333,0.000858120666393676,0.0412,0.1588,0.00600684466475573
+"ppo_sampled_vs_dqn_eps005","ppo_sampled","dqn_eps005","distance_ols_hc1","distance","distance",1102.73,79.5444562505899,13.8630654099395,4.82485751010021e-34,946.18782056383,1259.27217943617,3.85988600808017e-33

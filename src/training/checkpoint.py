@@ -129,7 +129,10 @@ class CheckpointManager:
 
         if score is not None and (self.best_score is None or score > self.best_score):
             self.best_score = score
-            save_checkpoint(self.best_path, model, optimizer, step=step, metrics=metrics, extra=extra)
+            save_checkpoint(
+                self.best_path, model, optimizer, step=step, metrics=metrics, extra=extra,
+                additional_state=additional_state,
+            )
 
         # Bound periodic saves to the top `keep_top` by score (recency wins ties).
         scored = []

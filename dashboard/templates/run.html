@@ -52,6 +52,22 @@
             </div>
         </div>
 
+        {% if run.levels %}
+        <h3>Per-level Metrics</h3>
+        <div class="form-group" style="max-width: 260px;">
+            <label for="levelMetricSelect">Metric</label>
+            <select id="levelMetricSelect">
+                <option value="mean_distance">Mean distance</option>
+                <option value="completion_rate">Completion rate</option>
+                <option value="mean_reward">Mean reward</option>
+                <option value="mean_episode_length">Mean episode length</option>
+            </select>
+        </div>
+        <div class="chart-container">
+            <canvas id="levelChart"></canvas>
+        </div>
+        {% endif %}
+
         <h3>Matplotlib Plots</h3>
         <div class="plots">
             <img src="/api/run/{{ run.id }}/plot/{{ loss_metric }}" alt="{{ loss_metric }}">
@@ -60,12 +76,24 @@
             <img src="/api/run/{{ run.id }}/plot/mean_reward" alt="mean_reward">
         </div>
 
+        {% if run.levels %}
+        <h3>Per-level Plots</h3>
+        <div class="plots">
+            {% for level in run.levels %}
+            {% set suffix = level.replace('-', '_') %}
+            <img src="/api/run/{{ run.id }}/plot/mean_distance_{{ suffix }}" alt="Mean distance {{ level }}">
+            <img src="/api/run/{{ run.id }}/plot/completion_rate_{{ suffix }}" alt="Completion rate {{ level }}">
+            {% endfor %}
+        </div>
+        {% endif %}
+
         <h3>Config</h3>
         <pre>{{ run.config | tojson(indent=2) if run.config else "No config" }}</pre>
     </main>
 
     <script>
         const runId = "{{ run.id }}";
+        const levels = {{ run.levels | tojson }};
 
         async function fetchMetrics() {
             const res = await fetch(`/api/run/${runId}/metrics`);
@@ -88,6 +116,49 @@
             reward: createChart('rewardChart', 'Mean Reward', 'rgb(255, 206, 86)'),
         };
 
+        const levelColors = [
+            'rgb(54, 162, 235)', 'rgb(255, 99, 132)', 'rgb(75, 192, 192)',
+            'rgb(255, 159, 64)', 'rgb(153, 102, 255)', 'rgb(255, 205, 86)',
+            'rgb(46, 204, 113)', 'rgb(231, 76, 60)',
+        ];
+        const levelCanvas = document.getElementById('levelChart');
+        const levelMetricSelect = document.getElementById('levelMetricSelect');
+        let levelChart = null;
+
+        if (levelCanvas) {
+            levelChart = new Chart(levelCanvas, {
+                type: 'line',
+                data: { labels: [], datasets: [] },
+                options: {
+                    responsive: true,
+                    animation: false,
+                    scales: { x: { display: false } },
+                    plugins: { legend: { position: 'bottom' } },
+                },
+            });
+            levelMetricSelect.addEventListener('change', updateCharts);
+        }
+
+        function levelSuffix(level) {
+            return level.replace('-', '_');
+        }
+
+        function updateLevelChart(metrics) {
+            if (!levelChart) return;
+            const metric = levelMetricSelect.value;
+            levelChart.data.labels = metrics.map((_, i) => i + 1);
+            levelChart.data.datasets = levels.map((level, index) => {
+                const key = `${metric}_${levelSuffix(level)}`;
+                return {
+                    label: level,
+                    data: metrics.map(m => m[key] === undefined ? null : m[key]),
+                    borderColor: levelColors[index % levelColors.length],
+                    tension: 0.1,
+                };
+            });
+            levelChart.update('none');
+        }
+
         async function updateCharts() {
             const metrics = await fetchMetrics();
             const labels = metrics.map((_, i) => i + 1);
@@ -108,6 +179,7 @@
             update(charts.valueLoss, 'value_loss', 'td_error');
             update(charts.distance, 'mean_distance');
             update(charts.reward, 'mean_reward');
+            updateLevelChart(metrics);
         }
 
         updateCharts();

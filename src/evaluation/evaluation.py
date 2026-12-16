@@ -1,9 +1,31 @@
 import json
+import os
+import tempfile
 import time
 from typing import Any, Dict, Optional
 
 from src.training.logger import Logger, _json_default
 from src.training.runner import Runner
+
+VALID_LEVELS = {"1-1", "1-2", "1-3", "1-4"}
+
+
+def env_name_for_level(level: str) -> str:
+    """Map a level like '1-2' to a gym-super-mario-bros env id.
+
+    Accepts any 'world-level' string (e.g. 1-1..8-4); keeps a soft check
+    for the common format to catch typos.
+    """
+    parts = str(level).split("-")
+    if len(parts) != 2 or not all(p.isdigit() for p in parts):
+        raise ValueError(f"Invalid level {level!r}; expected format like '1-1' (got {level!r})")
+    return f"SuperMarioBros-{level}-v0"
+
+
+def policy_label(base: str, level: str) -> str:
+    if level == "1-1":
+        return base
+    return f"{base}_{level}"
 
 
 def evaluate(
@@ -12,6 +34,7 @@ def evaluate(
     num_episodes: int = 10,
     timeout: Optional[int] = None,
     render: bool = False,
+    metadata: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Play `num_episodes` episodes and return metrics that work for any policy.
 
@@ -40,6 +63,9 @@ def evaluate(
     total_steps = sum(e["length"] for e in logger.episodes)
 
     results["episodes"] = logger.episodes
+    if metadata:
+        for episode in results["episodes"]:
+            episode.update(metadata)
     results["wall_time_seconds"] = wall_time
     results["steps_per_second"] = (
         total_steps / wall_time if wall_time > 0 else 0.0
@@ -61,6 +87,21 @@ def format_evaluation(name: str, results: Dict[str, Any]) -> str:
     )
 
 
+def _write_json_atomic(path: str, payload: Any) -> None:
+    directory = os.path.dirname(os.path.abspath(path))
+    fd, tmp_path = tempfile.mkstemp(dir=directory, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump(payload, f, indent=2, default=_json_default)
+        os.replace(tmp_path, path)
+    except BaseException:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
+
+
 def save_evaluation(path: str, all_results: Dict[str, Dict[str, Any]], raw=False, keep=None) -> None:
     if raw:
         all_episodes = list(keep or [])
@@ -71,9 +112,7 @@ def save_evaluation(path: str, all_results: Dict[str, Dict[str, Any]], raw=False
                 episode_data["policy"] = policy_name
                 all_episodes.append(episode_data)
 
-        with open(path, "w") as f:
-            json.dump(all_episodes, f, indent=2, default=_json_default)
+        _write_json_atomic(path, all_episodes)
 
     else:
-        with open(path, "w") as f:
-            json.dump(all_results, f, indent=2, default=_json_default)
+        _write_json_atomic(path, all_results)

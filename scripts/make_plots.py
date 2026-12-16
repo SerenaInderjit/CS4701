@@ -9,7 +9,7 @@ train or evaluate anything (run the evaluation scripts first if the results
 files are missing).
 
 Output layout:
-    data/plots/baseline_<timestamp>/   all 1-1 policies (plot_results.py). The
+    data/plots/baseline_<timestamp>/   every policy in baselines.json (plot_results.py). The
                                        newest existing baseline_* folder is
                                        refreshed in place; a new timestamped
                                        folder is made only if none exists.

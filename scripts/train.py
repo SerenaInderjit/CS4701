@@ -1,4 +1,4 @@
-"""Train PPO on Super Mario Bros 1-1.
+"""Train PPO on Super Mario Bros (default 1-1).
 
 Usage: ./run.sh train  (or: python scripts/train.py --config configs/ppo.yaml)
 
@@ -17,6 +17,7 @@ import torch
 
 from src.algorithms.ppo import PPO
 from src.environment.mario_environment import make_training_environment
+from src.evaluation.evaluation import env_name_for_level
 from src.paths import RUNS_DIR
 from src.training.config import load_config, save_config
 from src.training.config import git_commit_hash, resolve_device, seed_everything
@@ -26,7 +27,7 @@ from src.environment.reward import RewardConfig
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train a PPO agent on Super Mario Bros 1-1")
+    parser = argparse.ArgumentParser(description="Train a PPO agent on Super Mario Bros")
     parser.add_argument("--config", type=str, default="configs/ppo.yaml")
 
     # Defaults are None so an explicit CLI arg always wins over the config file.
@@ -45,7 +46,10 @@ def main():
     parser.add_argument("--checkpoint-every", type=int, default=None)
     parser.add_argument("--device", type=str, default=None)
     parser.add_argument("--seed", type=int, default=None)
-    parser.add_argument("--level", type=str, default=None, help="world-stage, e.g. 1-2")
+    parser.add_argument("--level", type=str, default=None,
+                        help="Mario level like 1-1..8-4 (sets env_name to SuperMarioBros-<level>-v0)")
+    parser.add_argument("--env", dest="env_name", type=str, default=None,
+                        help="explicit gym-super-mario-bros env id (overrides --level)")
     parser.add_argument("--normalize-returns", type=lambda v: v.lower() in ("1", "true", "yes"),
                         default=None, help="ablation: false trains the critic on raw returns")
     parser.add_argument("--init-from", type=str, default=None,
@@ -59,14 +63,26 @@ def main():
 
     config = load_config(args.config)
     overrides = {k: v for k, v in vars(args).items()
-                 if v is not None and k not in ("config", "resume", "run_dir")}
+                 if v is not None and k not in ("config", "resume", "run_dir", "level")}
     config.update(overrides)
+    if args.level and not args.env_name:
+        level = str(args.level).strip()
+        if level.lower() in ("world1", "all-world1", "world-1") or "," in level:
+            # multi-level training: pass through to make_training_environment parser
+            config["env_name"] = level
+        else:
+            config["env_name"] = env_name_for_level(level)
+    elif config.get("level") and not args.env_name:
+        # Configs saved before --env existed store the level instead of env_name.
+        config["env_name"] = env_name_for_level(str(config["level"]))
+    config.setdefault("env_name", "SuperMarioBros-1-1-v0")
     config["device"] = resolve_device(config.get("device", "auto"))
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     seed_everything(config["seed"])
 
-    run_dir = args.run_dir or os.path.join(RUNS_DIR, f"ppo_{datetime.now():%Y%m%d_%H%M%S}")
+    level_tag = str(config.get("env_name", "env")).replace("SuperMarioBros-", "").replace("-v0", "").replace(",", "+")
+    run_dir = args.run_dir or os.path.join(RUNS_DIR, f"ppo_{level_tag}_{datetime.now():%Y%m%d_%H%M%S}")
     run_name = os.path.basename(run_dir)
     checkpoint_dir = (
         args.checkpoint_dir
@@ -79,9 +95,10 @@ def main():
         json.dump({
             "git_commit": git_commit_hash(),
             "seed": config["seed"],
+            "env_name": config["env_name"],
             "started_at": datetime.now().isoformat(),
         }, f, indent=2)
-    logging.info(f"Run directory: {run_dir}")
+    logging.info(f"Run directory: {run_dir} (env={config['env_name']})")
 
     base = RewardConfig()
     s = config.get("reward_scale", 1.0)
@@ -94,11 +111,12 @@ def main():
     )
 
     env = make_training_environment(
+        env_name=config["env_name"],
         frame_skip=config["frame_skip"],
         num_stack=config["num_stack"],
         frame_size=(config["frame_size"], config["frame_size"]),
         reward_config=reward_config,
-        level=config.get("level", "1-1"),
+        seed=config.get("seed"),
     )
 
     agent = PPO(

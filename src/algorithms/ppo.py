@@ -95,11 +95,12 @@ class PPO:
         self.device = torch.device(device)
 
         frame_size = observation_shape[-1] if len(observation_shape) >= 2 else 84
+        in_channels = observation_shape[0] if len(observation_shape) >= 1 else 4
         self.policy_model = ConvolutionalNeuralNetwork(
-            output_dim=num_actions, conv_channels=conv_channels, hidden_dim=hidden_dim, frame_size=frame_size
+            output_dim=num_actions, conv_channels=conv_channels, hidden_dim=hidden_dim, frame_size=frame_size, in_channels=in_channels
         )
         self.value_model = ConvolutionalNeuralNetwork(
-            output_dim=1, conv_channels=conv_channels, hidden_dim=hidden_dim, frame_size=frame_size
+            output_dim=1, conv_channels=conv_channels, hidden_dim=hidden_dim, frame_size=frame_size, in_channels=in_channels
         )
         _init_weights(self.policy_model, output_gain=0.01)
         _init_weights(self.value_model, output_gain=1.0)

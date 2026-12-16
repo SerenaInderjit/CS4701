@@ -25,11 +25,8 @@ import os
 import time
 
 from src.algorithms.cnn import ConvolutionalNeuralNetwork
-from src.environment.mario_environment import (
-    MarioEnvironment,
-    env_name_for_level,
-    make_training_environment,
-)
+from src.environment.mario_environment import MarioEnvironment, make_training_environment
+from src.evaluation.evaluation import env_name_for_level
 from src.policies.baselines import ConstantPolicy, RandomPolicy
 from src.policies.dqn_policy import DQNPolicy
 from src.policies.ppo_policy import PPOPolicy
@@ -94,17 +91,22 @@ def main():
 
     # PPO and DQN act on preprocessed stacks, so they need the training env,
     # built with the same frame settings the checkpoint was trained with.
-    config = {}
+    config = run_config_for(args.checkpoint) if args.policy in ("ppo", "dqn") else {}
+    if args.level:
+        env_name = env_name_for_level(args.level)
+    elif config.get("level"):
+        env_name = env_name_for_level(str(config["level"]))
+    else:
+        env_name = config.get("env_name", "SuperMarioBros-1-1-v0")
     if args.policy in ("ppo", "dqn"):
-        config = run_config_for(args.checkpoint)
         environment = make_training_environment(
+            env_name=env_name,
             frame_skip=config.get("frame_skip", 4),
             num_stack=config.get("num_stack", 4),
             frame_size=(config.get("frame_size", 84), config.get("frame_size", 84)),
-            level=args.level or config.get("level", "1-1"),
         )
     else:
-        environment = MarioEnvironment(env_name=env_name_for_level(args.level))
+        environment = MarioEnvironment(env_name=env_name)
 
     policy = make_policy(args.policy, environment.num_actions, args.checkpoint, args.device,
                          config=config, deterministic=args.greedy)

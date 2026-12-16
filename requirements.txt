@@ -11,3 +11,5 @@ jinja2
 matplotlib
 pandas<2.3
 huggingface_hub
+safetensors
+httpx

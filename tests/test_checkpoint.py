@@ -72,5 +72,23 @@ def test_manager_tracks_best_score(tmp_path):
     assert CheckpointManager(str(tmp_path)).best_score == 10.0
 
 
+def test_best_checkpoint_preserves_additional_state(tmp_path):
+    model = make_model()
+    manager = CheckpointManager(str(tmp_path), keep_top=3)
+    sentinel = {"value_model_tag": "best-sentinel", "return_mean": 12345}
+    manager.save(model, None, 100, score=10.0, additional_state=dict(sentinel))
+
+    payload = manager.load_best(make_model())
+    assert payload["additional_state"] == sentinel
+
+    # A worse-score save must not overwrite best's additional_state.
+    worse_sentinel = {"value_model_tag": "worse-sentinel", "return_mean": 999}
+    manager.save(model, None, 200, score=5.0, additional_state=dict(worse_sentinel))
+
+    payload = manager.load_best(make_model())
+    assert payload["step"] == 100
+    assert payload["additional_state"] == sentinel
+
+
 def test_load_latest_when_empty(tmp_path):
     assert CheckpointManager(str(tmp_path)).load_latest(make_model()) is None

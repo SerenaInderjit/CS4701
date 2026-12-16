@@ -52,12 +52,14 @@ def load_data(raw_file=RAW_FILE, stats_file=STATS_FILE):
 
 
 def _bar_with_labels(statistics, y, ylabel, title, out, fmt):
-    ax = statistics.plot(x="policy", y=y, kind="bar", legend=False)
+    # Widen the figure as policies are added so the bar labels do not overlap.
+    width = max(6.4, 0.45 * len(statistics))
+    ax = statistics.plot(x="policy", y=y, kind="bar", legend=False, figsize=(width, 4.8))
     plt.ylabel(ylabel)
     plt.title(title)
     for rect, val in zip(ax.patches, statistics[y]):
         ax.annotate(fmt.format(val), (rect.get_x() + rect.get_width() / 2, rect.get_height()),
-                    ha="center", va="bottom")
+                    ha="center", va="bottom", fontsize=8)
     plt.tight_layout()
     plt.savefig(out)
     plt.close()

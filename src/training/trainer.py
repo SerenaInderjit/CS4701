@@ -60,8 +60,6 @@ class Trainer:
             self._log_update(update, updates, metrics, summary)
             if update % self.checkpoint_every == 0 or update == updates:
                 self._save_checkpoint(update, metrics, summary)
-        if self.run_dir is not None:
-            self.logger.save_episodes(os.path.join(self.run_dir, "episodes.json"))
         self.logger.info("Training finished")
         self.checkpoints.finalize()
 
@@ -71,6 +69,12 @@ class Trainer:
         if payload is None:
             raise FileNotFoundError(f"No checkpoint found in {self.checkpoints.directory}")
         self.agent.load_state_dicts(payload.get("additional_state") or {})
+        if self.run_dir is not None:
+            count = self.logger.load_episodes(
+                os.path.join(self.run_dir, "episodes.json")
+            )
+            if count:
+                self.logger.info(f"Loaded {count} episodes from history")
         self.logger.info(f"Resumed from {self.checkpoints.latest_path()} at update {payload['step']}")
         return payload["step"]
 
@@ -115,6 +119,7 @@ class Trainer:
                 "mean_reward": summary.get("mean_reward"),
                 "mean_distance": summary.get("mean_distance"),
                 "best_distance": summary.get("best_distance"),
+                **self.logger.per_level_metrics(last_n=10),
                 "timestamp": datetime.now().isoformat(),
             }
             with open(os.path.join(self.run_dir, "metrics.jsonl"), "a") as f:
@@ -133,4 +138,6 @@ class Trainer:
             score=summary.get("mean_distance"),
             additional_state=self.agent.state_dicts(),
         )
+        if self.run_dir is not None:
+            self.logger.save_episodes(os.path.join(self.run_dir, "episodes.json"))
         self.logger.info(f"Saved checkpoint to {path}")
