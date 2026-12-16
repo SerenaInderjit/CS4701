@@ -43,39 +43,16 @@ get_project_root <- function(project_root = NULL) {
   "."
 }
 
-# Wilson score interval for a binomial proportion, written out manually.
-# Returns a one-row data.frame (per successes/n pair) with ci_low/ci_high.
-wilson_ci <- function(successes, n, z = 1.96) {
+# Proportion CI using base R (Wilson score interval; no continuity correction).
+proportion_ci <- function(successes, n, conf = 0.95) {
   successes <- as.numeric(successes)
   n <- as.numeric(n)
-  if (anyNA(successes) || anyNA(n) || any(n <= 0) ||
-      any(successes < 0) || any(successes > n)) {
-    stop("wilson_ci(): successes must be in [0, n] and n must be > 0", call. = FALSE)
+  if (length(successes) != 1 || length(n) != 1 || anyNA(successes) || anyNA(n) ||
+      any(n <= 0) || any(successes < 0) || any(successes > n)) {
+    return(data.frame(ci_low = NA_real_, ci_high = NA_real_))
   }
-  p_hat <- successes / n
-  denominator <- 1 + z^2 / n
-  centre <- (p_hat + z^2 / (2 * n)) / denominator
-  half_width <- z * sqrt(p_hat * (1 - p_hat) / n + z^2 / (4 * n^2)) / denominator
-  data.frame(
-    ci_low = pmax(0, centre - half_width),
-    ci_high = pmin(1, centre + half_width)
-  )
-}
-
-validate_wilson_ci <- function() {
-  ci_82 <- wilson_ci(82, 100)
-  ci_0 <- wilson_ci(0, 100)
-  stopifnot(
-    "wilson_ci(82, 100) lower should be approx 0.732 (tol 0.002)" =
-      abs(ci_82$ci_low - 0.732) <= 0.002,
-    "wilson_ci(82, 100) upper should be approx 0.883 (tol 0.002)" =
-      abs(ci_82$ci_high - 0.883) <= 0.002,
-    "wilson_ci(0, 100) upper should be approx 0.036 (tol 0.002)" =
-      abs(ci_0$ci_high - 0.036) <= 0.002,
-    "wilson_ci(0, 100) lower should be 0" =
-      abs(ci_0$ci_low - 0) <= 0.002
-  )
-  invisible(TRUE)
+  ci <- suppressWarnings(stats::prop.test(successes, n, conf.level = conf, correct = FALSE)$conf.int)
+  data.frame(ci_low = max(0, as.numeric(ci[1])), ci_high = min(1, as.numeric(ci[2])))
 }
 
 # Stochastic policies: deterministic == FALSE. Labels with a missing

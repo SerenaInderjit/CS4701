@@ -14,7 +14,7 @@ completion_rates_table <- function(dat) {
                  as.character(dat$level) == combos$level[i], , drop = FALSE]
     n <- nrow(sub)
     successes <- sum(sub$completion == TRUE, na.rm = TRUE)
-    ci <- wilson_ci(successes, n)
+    ci <- proportion_ci(successes, n)
     distance <- sub$distance
     rows[[i]] <- data.frame(
       policy = combos$policy[i],
@@ -25,7 +25,7 @@ completion_rates_table <- function(dat) {
       completion_rate = successes / n,
       ci_low = ci$ci_low[1],
       ci_high = ci$ci_high[1],
-      ci_method = "Wilson",
+      ci_method = "Wilson score (prop.test)",
       mean_distance = if (all(is.na(distance))) NA_real_ else mean(distance, na.rm = TRUE),
       sd_distance = if (sum(!is.na(distance)) < 2) NA_real_ else stats::sd(distance, na.rm = TRUE),
       median_distance = if (all(is.na(distance))) NA_real_ else stats::median(distance, na.rm = TRUE),
@@ -196,7 +196,7 @@ build_planned_contrasts <- function(logistic_fit, distance_fit, dat, reference) 
   }
 
   contrasts <- do.call(rbind, rows)
-  # Holm adjustment across the full planned Q1/Q3 family (all rows above).
+  # Holm adjustment across the planned contrast family (all rows above).
   contrasts$p_adj_holm <- stats::p.adjust(contrasts$p_value, method = "holm")
   contrasts
 }

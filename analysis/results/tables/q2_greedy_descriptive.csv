@@ -1,2 +1,0 @@
-"policy","n","successes","completion_rate","ci_low","ci_high","ci_label","mean_distance","sd_distance","warning"
-"ppo_greedy",100,100,1,0.963005192523998,1,"descriptive_only (deterministic)",3161,0,"Greedy episodes are identical deterministic trajectories, not independent draws. Treat greedy CIs and sampled-vs-greedy as descriptive, not inferential."

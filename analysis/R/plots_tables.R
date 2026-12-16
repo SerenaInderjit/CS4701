@@ -14,11 +14,11 @@ summarise_failures <- function(dat) {
   distances <- dat$distance
   if (length(distances) == 0) {
     return(data.frame(subset="ppo_sampled_noncompleting", n=0L, mean=NA_real_, median=NA_real_,
-      q1=NA_real_, q3=NA_real_, sd=NA_real_, min=NA_real_, max=NA_real_, stringsAsFactors=FALSE))
+      quartile1=NA_real_, quartile3=NA_real_, sd=NA_real_, min=NA_real_, max=NA_real_, stringsAsFactors=FALSE))
   }
   qs <- stats::quantile(distances, probs=c(0.25,0.75), na.rm=TRUE, names=FALSE)
   data.frame(subset="ppo_sampled_noncompleting", n=length(distances), mean=mean(distances,na.rm=TRUE),
-    median=stats::median(distances,na.rm=TRUE), q1=qs[1], q3=qs[2],
+    median=stats::median(distances,na.rm=TRUE), quartile1=qs[1], quartile3=qs[2],
     sd=if(length(distances)<2) NA_real_ else stats::sd(distances,na.rm=TRUE),
     min=min(distances,na.rm=TRUE), max=max(distances,na.rm=TRUE), stringsAsFactors=FALSE)
 }
@@ -40,9 +40,9 @@ write_csv_table <- function(df, path) {
   utils::write.csv(df, path, row.names=FALSE); invisible(path)
 }
 
-save_plot <- function(plot, path) {
+save_plot <- function(plot, path, width=7, height=4.5) {
   dir.create(dirname(path), recursive=TRUE, showWarnings=FALSE)
-  ggplot2::ggsave(path, plot=plot, width=7, height=4.5, dpi=300, bg="white"); invisible(path)
+  ggplot2::ggsave(path, plot=plot, width=width, height=height, dpi=300, bg="white"); invisible(path)
 }
 
 plot_distance_by_level <- function(rates) {
@@ -78,4 +78,35 @@ plot_training_distance <- function(binned) {
     ggplot2::geom_point(size=1.6, color="#2c7fb8") +
     ggplot2::labs(x="Training update", y="Mean distance (50-update average)", title=NULL, subtitle=NULL) +
     ggplot2::theme_bw()
+}
+
+plot_training_loss <- function(training) {
+  dat <- training
+  # PPO: policy/value loss by update; DQN: loss by step
+  ppo <- dat[dat$algorithm == 'ppo' & !is.na(dat$update), , drop=FALSE]
+  dqn <- dat[dat$algorithm == 'dqn' & !is.na(dat$step), , drop=FALSE]
+  rows <- list()
+  if (nrow(ppo) > 0) {
+    ppo <- ppo[order(ppo$run_id, ppo$update), , drop=FALSE]
+    if ('policy_loss' %in% names(ppo)) rows[[length(rows)+1]] <- data.frame(run_id=ppo$run_id, algorithm='PPO', x=ppo$update, metric='policy_loss', value=ppo$policy_loss, stringsAsFactors=FALSE)
+    if ('value_loss' %in% names(ppo)) rows[[length(rows)+1]] <- data.frame(run_id=ppo$run_id, algorithm='PPO', x=ppo$update, metric='value_loss', value=ppo$value_loss, stringsAsFactors=FALSE)
+  }
+  if (nrow(dqn) > 0) {
+    dqn <- dqn[order(dqn$run_id, dqn$step), , drop=FALSE]
+    if ('loss' %in% names(dqn)) rows[[length(rows)+1]] <- data.frame(run_id=dqn$run_id, algorithm='DQN', x=dqn$step, metric='loss', value=dqn$loss, stringsAsFactors=FALSE)
+  }
+  if (length(rows) == 0) return(ggplot2::ggplot() + ggplot2::theme_void())
+  plot_df <- do.call(rbind, rows)
+  plot_df <- plot_df[is.finite(plot_df$value), , drop=FALSE]
+  # smooth/bin for readability
+  plot_df$bin <- floor(plot_df$x / pmax(1, max(plot_df$x, na.rm=TRUE) / 100))
+  agg <- aggregate(value ~ algorithm + run_id + metric + bin, data=plot_df, FUN=mean, na.rm=TRUE)
+  xagg <- aggregate(x ~ algorithm + run_id + metric + bin, data=plot_df, FUN=mean, na.rm=TRUE)
+  agg$x <- xagg$x
+  ggplot2::ggplot(agg, ggplot2::aes(x=x, y=value, color=run_id)) +
+    ggplot2::geom_line(linewidth=0.6, alpha=0.8) +
+    ggplot2::facet_wrap(~ algorithm + metric, scales='free', ncol=2) +
+    ggplot2::labs(x='Training step/update', y='Loss', color='Run', title=NULL) +
+    ggplot2::theme_bw() +
+    ggplot2::theme(legend.position='bottom')
 }

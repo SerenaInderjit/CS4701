@@ -1,2 +1,2 @@
-"subset","n","mean","median","q1","q3","sd","min","max"
+"subset","n","mean","median","quartile1","quartile3","sd","min","max"
 "ppo_sampled_noncompleting",18,1650.94444444444,1797,984.5,2022,716.245231765032,313,2750

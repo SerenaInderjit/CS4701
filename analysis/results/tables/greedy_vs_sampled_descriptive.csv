@@ -1,0 +1,2 @@
+"policy","n","successes","completion_rate","ci_low","ci_high","ci_method","mean_distance","sd_distance","warning"
+"ppo_greedy",100,100,1,0.963006501793014,1,"Wilson score (prop.test)",3161,0,"PPO greedy is deterministic (argmax). Reported as descriptive; no hypothesis test against stochastic sampled episodes."

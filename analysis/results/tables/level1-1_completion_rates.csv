@@ -1,0 +1,5 @@
+"policy","level","n","successes","failures","completion_rate","ci_low","ci_high","ci_method","mean_distance","sd_distance","median_distance"
+"random","1-1",100,0,100,0,0,0.0369934982069857,"Wilson score (prop.test)",663.16,335.813792799437,696
+"ppo_sampled","1-1",100,82,18,0.82,0.733326416136993,0.882997745010536,"Wilson score (prop.test)",2889.19,654.262445333474,3161
+"dqn_eps005","1-1",100,57,43,0.57,0.472153895492123,0.662667014758899,"Wilson score (prop.test)",2593.01,822.691094070324,3161
+"ppo_wave1_sampled","1-1",100,10,90,0.1,0.0552291370606751,0.174365661504913,"Wilson score (prop.test)",1931.76,696.458575852712,1947.5

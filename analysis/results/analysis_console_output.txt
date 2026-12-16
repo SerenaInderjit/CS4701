@@ -1,0 +1,87 @@
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+`geom_line()`: Each group consists of only one observation.
+ℹ Do you need to adjust the group aesthetic?
+
+=== Level 1-1 completion rates (stochastic policies) ===
+             policy level   n successes completion_rate     ci_low   ci_high
+1            random   1-1 100         0            0.00 0.00000000 0.0369935
+2       ppo_sampled   1-1 100        82            0.82 0.73332642 0.8829977
+3        dqn_eps005   1-1 100        57            0.57 0.47215390 0.6626670
+4 ppo_wave1_sampled   1-1 100        10            0.10 0.05522914 0.1743657
+
+=== Level 1-1 policy contrasts (Holm-adjusted) ===
+                      contrast                model    estimate      conf_low
+1        ppo_sampled_vs_random  completion_logistic   21.082416 -2086.6654571
+2        ppo_sampled_vs_random completion_risk_diff    0.820000     0.7446993
+3        ppo_sampled_vs_random     distance_ols_hc1 2226.030000  2081.4500899
+4         dqn_eps005_vs_random  completion_logistic   19.847920 -2087.8999289
+5         dqn_eps005_vs_random completion_risk_diff    0.570000     0.4729652
+6         dqn_eps005_vs_random     distance_ols_hc1 1929.850000  1755.1557117
+7  ppo_wave1_sampled_vs_random  completion_logistic   17.368844 -2090.3790687
+8  ppo_wave1_sampled_vs_random completion_risk_diff    0.100000     0.0412000
+9  ppo_wave1_sampled_vs_random     distance_ols_hc1 1268.600000  1116.5926238
+10   ppo_sampled_vs_dqn_eps005  completion_logistic    1.234496     0.5887474
+11   ppo_sampled_vs_dqn_eps005 completion_risk_diff    0.250000     0.1271751
+12   ppo_sampled_vs_dqn_eps005     distance_ols_hc1  296.180000    89.5301875
+      conf_high       p_value    p_adj_holm
+1  2128.8302891  9.843591e-01  1.000000e+00
+2     0.8953007 4.457478e-101 4.903226e-100
+3  2370.6099101 4.555158e-105 5.466189e-104
+4  2127.5957682  9.852748e-01  1.000000e+00
+5     0.6670348  1.129499e-30  9.035994e-30
+6  2104.5442883  1.918748e-69  1.918748e-68
+7  2125.1167566  9.871139e-01  1.000000e+00
+8     0.1588000  8.581207e-04  4.290603e-03
+9  1420.6073762  1.573159e-46  1.415844e-45
+10    1.8802453  1.790206e-04  1.074123e-03
+11    0.3728249  6.623557e-05  4.636490e-04
+12  502.8298125  5.078946e-03  2.031578e-02
+
+=== PPO sampled vs greedy (descriptive) ===
+sampled: 0.820 [ 0.733, 0.883] n=100; greedy: 1.000 [ 0.963, 1.000] n=100 (descriptive)
+sampled failures: n=18 mean=1650.9 median=1797.0
+
+=== PPO training distance trend (binned OLS, descriptive) ===
+distance slope: 217.8082 /50-update-bin = 4356.16 per 1000 updates (95% CI [918.17, 7794.16]), p=0.0245, R2=0.756
+
+=== PPO vs DQN distance hypothesis test (level 1-1) ===
+Mean distance: PPO=2889.19 (n=100), DQN=2593.01 (n=100), diff=296.18
+Welch t-test: t=2.818, df=188.45, p=0.005352, 95% CI [88.83, 503.53]
+Wilcoxon rank-sum: W=6190.5, p=0.0003604
+
+=== Training loss summary (first/last 10% mean) ===
+                    series      metric x_start  x_end        first         last
+1  ppo_1-1_20261215_125915 policy_loss       1    300 -0.004040080 -0.012543060
+2  ppo_1-1_20261215_125915  value_loss       1    300  0.319668847  0.119857340
+3  ppo_1-1_20261215_125915     entropy       1    300  1.737190159  1.171001348
+4            dqn_1-1_final        loss    2000  70000  0.215196557  0.413192409
+5  ppo_1-2_20261215_125915 policy_loss       1    300 -0.040463734 -0.015920058
+6  ppo_1-2_20261215_125915  value_loss       1    300  0.218085598  0.051782330
+7  ppo_1-2_20261215_125915     entropy       1    300  1.720714176  0.841628619
+8  ppo_1-3_20261215_185435 policy_loss       1    300 -0.009836357 -0.005396800
+9  ppo_1-3_20261215_185435  value_loss       1    300  0.398100596  0.001819423
+10 ppo_1-3_20261215_185435     entropy       1    300  1.681882686  0.975131462
+11 ppo_1-4_20261215_185435 policy_loss       1    300 -0.032476161 -0.014359906
+12 ppo_1-4_20261215_185435  value_loss       1    300  0.328306468  0.009244138
+13 ppo_1-4_20261215_185435     entropy       1    300  1.613220362  1.027721308
+14 dqn_1-2_20261216_100738        loss    5000 200000  0.070782575  0.249588612
+15 dqn_1-3_20261216_105120        loss    5000 200000  0.290798403  0.177563887
+16 dqn_1-4_20261216_105120        loss    5000 200000  0.195973887  0.369545966
+          mean
+1  -0.02186485
+2   0.17866687
+3   1.29714708
+4   0.24826657
+5  -0.03174625
+6   0.06290420
+7   1.26605632
+8  -0.01292880
+9   0.07675469
+10  1.16724827
+11 -0.03423426
+12  0.06845742
+13  1.15196709
+14  0.28131767
+15  0.33600541
+16  0.41526257

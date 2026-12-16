@@ -1,0 +1,2 @@
+"comparison","level","n_ppo","n_dqn","mean_ppo","mean_dqn","mean_diff","welch_t","welch_df","welch_p","welch_ci_low","welch_ci_high","wilcox_w","wilcox_p"
+"ppo_sampled_vs_dqn_eps005","1-1",100,100,2889.19,2593.01,296.18,2.81772221428343,188.447317472733,0.00535247769349688,88.8301594147246,503.529840585275,6190.5,0.000360407631222692
