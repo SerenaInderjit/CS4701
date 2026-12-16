@@ -1,0 +1,36 @@
+
+=== Q1 completion rates (1-1, stochastic) ===
+             policy level   n successes completion_rate     ci_low    ci_high
+1            random   1-1 100         0            0.00 0.00000000 0.03699481
+2       ppo_sampled   1-1 100        82            0.82 0.73332464 0.88299868
+3        dqn_eps005   1-1 100        57            0.57 0.47215212 0.66266861
+4 ppo_wave1_sampled   1-1 100        10            0.10 0.05522854 0.17436730
+
+=== Q1 key contrasts (Holm-adjusted) ===
+                   contrast                model    estimate      conf_low
+1     ppo_sampled_vs_random  completion_logistic   21.082416 -2086.6654571
+2     ppo_sampled_vs_random completion_risk_diff    0.820000     0.7446993
+3     ppo_sampled_vs_random     distance_ols_hc1 2226.030000  2081.3022048
+4      dqn_eps005_vs_random  completion_logistic   19.847920 -2087.8999289
+5      dqn_eps005_vs_random completion_risk_diff    0.570000     0.4729652
+6      dqn_eps005_vs_random     distance_ols_hc1 1929.850000  1754.9770237
+7 ppo_sampled_vs_dqn_eps005  completion_logistic    1.234496     0.5887474
+8 ppo_sampled_vs_dqn_eps005 completion_risk_diff    0.250000     0.1271751
+9 ppo_sampled_vs_dqn_eps005     distance_ols_hc1  296.180000    89.3188135
+     conf_high       p_value    p_adj_holm
+1 2128.8302891  9.843591e-01  1.000000e+00
+2    0.8953007 4.457478e-101 4.011731e-100
+3 2370.7577952  9.222751e-93  7.378201e-92
+4 2127.5957682  9.852748e-01  1.000000e+00
+5    0.6670348  1.129499e-30  6.776995e-30
+6 2104.7229763  2.765086e-63  1.935560e-62
+7    1.8802453  1.790206e-04  7.160823e-04
+8    0.3728249  6.623557e-05  3.311779e-04
+9  503.0411865  5.161006e-03  1.548302e-02
+
+=== Q2 sampled vs greedy (descriptive) ===
+sampled: 0.820 [ 0.733, 0.883] n=100; greedy: 1.000 [ 0.963, 1.000] n=100 (descriptive)
+sampled failures: n=18 mean=1650.9 median=1797.0
+
+=== Q5 PPO learning trend (binned OLS) ===
+distance slope: 217.8082 /50-update-bin = 4356.16 per 1000 updates (95% CI [918.17, 7794.16]), p=0.0245, R2=0.756
