@@ -1,15 +1,17 @@
 # Input loading, validation, and provenance.
 
-load_inputs <- function(project_root = NULL) {
+load_inputs <- function(project_root = NULL, analysis_dir = "analysis") {
   root <- get_project_root(project_root)
+  adir <- file.path(root, analysis_dir)
   paths <- list(
     root=root,
-    episodes=file.path(root,'analysis','data','episodes.json'),
-    summary=file.path(root,'analysis','data','summary.json'),
-    training=file.path(root,'analysis','data','training.json'),
-    results_dir=file.path(root,'analysis','results'),
-    tables_dir=file.path(root,'analysis','results','tables'),
-    plots_dir=file.path(root,'analysis','plots')
+    analysis_dir=adir,
+    episodes=file.path(adir,'data','episodes.json'),
+    summary=file.path(adir,'data','summary.json'),
+    training=file.path(adir,'data','training.json'),
+    results_dir=file.path(adir,'results'),
+    tables_dir=file.path(adir,'results','tables'),
+    plots_dir=file.path(adir,'plots')
   )
   for (nm in c('episodes','summary','training')) assert_true(file.exists(paths[[nm]]), paste('Missing input:', paths[[nm]]))
   episodes <- jsonlite::fromJSON(paths$episodes, simplifyDataFrame=TRUE)

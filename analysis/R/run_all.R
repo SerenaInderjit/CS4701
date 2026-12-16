@@ -1,8 +1,8 @@
 # Orchestrate Q1-Q5 and write outputs.
 
-run_all <- function(project_root = NULL) {
+run_all <- function(project_root = NULL, analysis_dir = "analysis") {
   validate_wilson_ci()
-  inp <- load_inputs(project_root)
+  inp <- load_inputs(project_root, analysis_dir = analysis_dir)
   episodes <- inp$episodes; training <- inp$training; paths <- inp$paths
   q1 <- run_q1(episodes)
   q2 <- run_q2(episodes)
