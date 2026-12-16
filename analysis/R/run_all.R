@@ -112,6 +112,24 @@ run_all <- function(project_root = NULL, analysis_dir = "analysis") {
   cat('\n=== PPO training distance trend (binned OLS): bin_mean_distance ~ bin ===\n')
   print(summary(trend$distance_model$fit))
 
+  for (lv in sort(unique(as.character(episodes$level)))) {
+    dat <- episodes %>% filter(level == lv)
+    dat$policy_base <- base_policy(dat$policy)
+    dat <- dat %>% filter(is_stochastic(policy, deterministic))
+    if (nrow(dat) == 0) next
+    means <- aggregate(distance ~ policy + policy_base, data=dat, FUN=mean, na.rm=TRUE)
+    means$family <- ifelse(grepl('^ppo', means$policy_base), 'ppo', ifelse(grepl('^dqn', means$policy_base), 'dqn', 'other'))
+    keep <- c()
+    for (fam in c('ppo','dqn')) { m <- means[means$family==fam,,drop=FALSE]; if(nrow(m)>0) keep <- c(keep, m$policy[which.max(m$distance)]) }
+    dd <- dat[dat$policy %in% keep, , drop=FALSE]
+    if (length(unique(dd$policy)) < 2) next
+    dd$policy <- ordered_policy_factor(as.character(dd$policy), reference = keep[grepl('dqn', keep)][1])
+    cat(sprintf('\n=== Level %s PPO vs DQN distance OLS: distance ~ policy (ref=DQN best) ===\n', lv))
+    print(summary(stats::lm(distance ~ policy, data=dd)))
+    cat(sprintf('\n=== Level %s PPO vs DQN reward OLS: reward ~ policy (ref=DQN best) ===\n', lv))
+    print(summary(stats::lm(reward ~ policy, data=dd)))
+  }
+
   for (nm in names(reward_dist$fits)) {
     x <- reward_dist$fits[[nm]]
     cat(sprintf('\n=== Reward-distance relationship (episode level): distance ~ reward | level %s | %s ===\n', x$level, x$policy))

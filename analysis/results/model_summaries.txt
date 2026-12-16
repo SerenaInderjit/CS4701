@@ -172,6 +172,174 @@ Multiple R-squared:  0.7557,	Adjusted R-squared:  0.6947
 F-statistic: 12.38 on 1 and 4 DF,  p-value: 0.0245
 
 
+=== Level 1-1 PPO vs DQN distance OLS: distance ~ policy (ref=DQN best) ===
+
+Call:
+stats::lm(formula = distance ~ policy, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2576.2  -126.3   271.8   568.0   568.0 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)        2593.01      74.33  34.887  < 2e-16 ***
+policyppo_sampled   296.18     105.11   2.818  0.00533 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 743.3 on 198 degrees of freedom
+Multiple R-squared:  0.03855,	Adjusted R-squared:  0.0337 
+F-statistic:  7.94 on 1 and 198 DF,  p-value: 0.005327
+
+
+=== Level 1-1 PPO vs DQN reward OLS: reward ~ policy (ref=DQN best) ===
+
+Call:
+stats::lm(formula = reward ~ policy, data = dd)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-2589.97    -7.42    29.22   275.53   278.83 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)         127.29      46.82   2.719  0.00714 ** 
+policyppo_sampled  2720.19      66.22  41.080  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 468.2 on 198 degrees of freedom
+Multiple R-squared:  0.895,	Adjusted R-squared:  0.8945 
+F-statistic:  1688 on 1 and 198 DF,  p-value: < 2.2e-16
+
+
+=== Level 1-2 PPO vs DQN distance OLS: distance ~ policy (ref=DQN best) ===
+
+Call:
+stats::lm(formula = distance ~ policy, data = dd)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1443.25  -188.65   -72.25   529.75  1074.85 
+
+Coefficients:
+                              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                    1070.15      51.42   20.81   <2e-16 ***
+policyppo12_wave1_sampled_1-2  1561.10      72.72   21.47   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 514.2 on 198 degrees of freedom
+Multiple R-squared:  0.6994,	Adjusted R-squared:  0.6979 
+F-statistic: 460.8 on 1 and 198 DF,  p-value: < 2.2e-16
+
+
+=== Level 1-2 PPO vs DQN reward OLS: reward ~ policy (ref=DQN best) ===
+
+Call:
+stats::lm(formula = reward ~ policy, data = dd)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1335.81   -10.11     6.04   430.71   444.49 
+
+Coefficients:
+                              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                      50.06      38.93   1.286      0.2    
+policyppo12_wave1_sampled_1-2  2416.45      55.06  43.891   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 389.3 on 198 degrees of freedom
+Multiple R-squared:  0.9068,	Adjusted R-squared:  0.9063 
+F-statistic:  1926 on 1 and 198 DF,  p-value: < 2.2e-16
+
+
+=== Level 1-3 PPO vs DQN distance OLS: distance ~ policy (ref=DQN best) ===
+
+Call:
+stats::lm(formula = distance ~ policy, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-428.75    0.34    0.34   39.75   56.25 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(>|t|)    
+(Intercept)            706.750      7.633  92.597  < 2e-16 ***
+policyppo_sampled_1-3   75.910     10.794   7.033 3.22e-11 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 76.33 on 198 degrees of freedom
+Multiple R-squared:  0.1999,	Adjusted R-squared:  0.1958 
+F-statistic: 49.46 on 1 and 198 DF,  p-value: 3.219e-11
+
+
+=== Level 1-3 PPO vs DQN reward OLS: reward ~ policy (ref=DQN best) ===
+
+Call:
+stats::lm(formula = reward ~ policy, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-21.366   0.340   0.340   1.979   2.804 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(>|t|)    
+(Intercept)            32.2163     0.3895   82.72   <2e-16 ***
+policyppo_sampled_1-3 694.1437     0.5508 1260.28   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 3.895 on 198 degrees of freedom
+Multiple R-squared:  0.9999,	Adjusted R-squared:  0.9999 
+F-statistic: 1.588e+06 on 1 and 198 DF,  p-value: < 2.2e-16
+
+
+=== Level 1-4 PPO vs DQN distance OLS: distance ~ policy (ref=DQN best) ===
+
+Call:
+stats::lm(formula = distance ~ policy, data = dd)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1490.24     4.83    27.83   314.76   548.76 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(>|t|)    
+(Intercept)            1721.24      46.87  36.725  < 2e-16 ***
+policyppo_sampled_1-4   517.93      66.28   7.814 3.19e-13 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 468.7 on 198 degrees of freedom
+Multiple R-squared:  0.2357,	Adjusted R-squared:  0.2318 
+F-statistic: 61.06 on 1 and 198 DF,  p-value: 3.187e-13
+
+
+=== Level 1-4 PPO vs DQN reward OLS: reward ~ policy (ref=DQN best) ===
+
+Call:
+stats::lm(formula = reward ~ policy, data = dd)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-957.02   11.21   24.51   27.69   37.59 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(>|t|)    
+(Intercept)             83.285      8.191   10.17   <2e-16 ***
+policyppo_sampled_1-4 2116.430     11.584  182.70   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 81.91 on 198 degrees of freedom
+Multiple R-squared:  0.9941,	Adjusted R-squared:  0.9941 
+F-statistic: 3.338e+04 on 1 and 198 DF,  p-value: < 2.2e-16
+
+
 === Reward-distance relationship (episode level): distance ~ reward | level 1-1 | ppo_sampled ===
 
 Call:
