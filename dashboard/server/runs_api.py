@@ -11,6 +11,8 @@ import yaml
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 
+from src.training.levels import extract_levels
+
 from .common import RUNS_DIR
 
 router = APIRouter()
@@ -24,7 +26,7 @@ def get_runs() -> List[Dict[str, Any]]:
     for run_dir in sorted(RUNS_DIR.iterdir(), reverse=True):
         if not run_dir.is_dir():
             continue
-        run = {"id": run_dir.name, "path": str(run_dir)}
+        run = {"id": run_dir.name, "path": str(run_dir), "levels": []}
         run_json = run_dir / "run.json"
         if run_json.exists():
             with open(run_json) as f:
@@ -41,6 +43,7 @@ def get_runs() -> List[Dict[str, Any]]:
                     metrics.append(json.loads(line))
             run["metrics"] = metrics
             run["num_updates"] = len(metrics)
+            run["levels"] = extract_levels(metrics)
             if metrics:
                 run["latest"] = metrics[-1]
                 run["best_distance"] = max(

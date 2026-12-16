@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 import time
 from typing import Any, Dict, List, Optional
 
@@ -9,6 +10,18 @@ def _json_default(value: Any) -> Any:
     if hasattr(value, "item"):
         return value.item()
     return str(value)
+
+
+def _parse_level(env_name: Any) -> Optional[str]:
+    if not env_name:
+        return None
+    text = str(env_name)
+    prefix = "SuperMarioBros-"
+    if text.startswith(prefix):
+        text = text[len(prefix):]
+    if text.endswith("-v0"):
+        text = text[:-3]
+    return text or None
 
 
 class Logger:
@@ -44,6 +57,10 @@ class Logger:
             return None
 
         x_positions = [s["info"].get("x_pos", 0) for s in steps]
+        env_name = next(
+            (s["info"].get("env_name") for s in reversed(steps) if s["info"].get("env_name")),
+            None,
+        )
         stats = {
             "episode": len(self.episodes),
             "length": len(steps),
@@ -53,6 +70,11 @@ class Logger:
             "flag_get": any(bool(s["info"].get("flag_get", False)) for s in steps),
             "duration_seconds": now - self._episode_start_time,
         }
+        if env_name is not None:
+            stats["env_name"] = env_name
+            level = _parse_level(env_name)
+            if level is not None:
+                stats["level"] = level
         self.episodes.append(stats)
 
         if self.keep_step_records:
@@ -63,13 +85,8 @@ class Logger:
         self._episode_start_time = now
         return stats
 
-    def summary(self, last_n: Optional[int] = None) -> Dict[str, float]:
-        """Mean statistics over all (or the last `last_n`) finished episodes.
-
-        Values are coerced to native Python types so the result is JSON-serializable
-        (episode stats can contain numpy scalars from the emulator info dict).
-        """
-        episodes = self.episodes[-last_n:] if last_n else self.episodes
+    @staticmethod
+    def _summarize_episodes(episodes: List[Dict[str, Any]]) -> Dict[str, float]:
         n = len(episodes)
         if n == 0:
             return {"num_episodes": 0}
@@ -82,9 +99,53 @@ class Logger:
             "mean_episode_length": float(sum(e["length"] for e in episodes) / n),
         }
 
+    def summary(self, last_n: Optional[int] = None) -> Dict[str, float]:
+        """Mean statistics over all (or the last `last_n`) finished episodes.
+
+        Values are coerced to native Python types so the result is JSON-serializable
+        (episode stats can contain numpy scalars from the emulator info dict).
+        """
+        episodes = self.episodes[-last_n:] if last_n else self.episodes
+        return self._summarize_episodes(episodes)
+
+    def summary_by_level(self, last_n: Optional[int] = None) -> Dict[str, Dict[str, float]]:
+        grouped: Dict[str, List[Dict[str, Any]]] = {}
+        for episode in self.episodes:
+            level = episode.get("level")
+            if level is None:
+                continue
+            grouped.setdefault(str(level), []).append(episode)
+        return {
+            level: self._summarize_episodes(
+                episodes[-last_n:] if last_n else episodes
+            )
+            for level, episodes in grouped.items()
+        }
+
+    def per_level_metrics(self, last_n: Optional[int] = None) -> Dict[str, float]:
+        metrics: Dict[str, float] = {}
+        for level, summary in self.summary_by_level(last_n).items():
+            suffix = str(level).replace("-", "_")
+            for key, value in summary.items():
+                metrics[f"{key}_{suffix}"] = value
+        return metrics
+
     def save_episodes(self, path: str) -> None:
         with open(path, "w") as f:
             json.dump(self.episodes, f, indent=2, default=_json_default)
+
+    def load_episodes(self, path: str) -> int:
+        """Restore episode history from disk. Missing files are a no-op."""
+        if not os.path.exists(path):
+            return 0
+        with open(path) as f:
+            episodes = json.load(f)
+        if not isinstance(episodes, list) or not all(
+            isinstance(episode, dict) for episode in episodes
+        ):
+            raise ValueError(f"Expected a JSON array of episode objects in {path}")
+        self.episodes = episodes
+        return len(episodes)
 
     def info(self, message):
         self.logger.info(message)

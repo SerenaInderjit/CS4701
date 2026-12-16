@@ -49,6 +49,7 @@ export PYTHONPATH="$PWD"
 | `python scripts/evaluate_ppo.py --run <run_dir>` | Evaluate a trained PPO run and add it to the comparison |
 | `python scripts/analyze_results.py` | Calculate statistics with pandas |
 | `python scripts/plot_results.py` | Generate comparison plots |
+| `python scripts/plot_run_levels.py --run <run_dir>` | Generate static per-level training and episode plots |
 | `bash run.sh analysis` | Baselines end to end: eval, analyze, plot |
 | `bash run.sh play` | Watch a baseline policy play with the game window open |
 
@@ -89,8 +90,9 @@ updates.
 
 Each run lives in `data/runs/<run_id>/`: `config.yaml` (resolved config),
 `run.json` (git commit, seed, start time), `metrics.jsonl` (one line per
-update), `episodes.json` (written when training finishes), `checkpoints/`
-and `plots/`.
+update), `episodes.json` (written with each checkpoint), `checkpoints/`
+and `plots/`. `--resume` reloads `episodes.json`, so per-level history
+continues across resumed sessions.
 
 ### What makes PPO train here
 
@@ -381,7 +383,8 @@ export PYTHONPATH="$PWD"
 pytest tests/test_preprocessing.py tests/test_reward.py tests/test_rollout_buffer.py \
        tests/test_logger.py tests/test_evaluation.py tests/test_checkpoint.py \
        tests/test_ppo.py tests/test_trainer.py tests/test_policies.py tests/test_config.py \
-       tests/test_replay_buffer.py tests/test_dqn.py tests/test_dqn_trainer.py
+       tests/test_replay_buffer.py tests/test_dqn.py tests/test_dqn_trainer.py \
+       tests/test_dashboard_levels.py tests/test_plot_run_levels.py
 ```
 
 The DQN tests are emulator-free too, and can also be run on their own with
@@ -401,7 +404,23 @@ The **Train** page has an algorithm selector: choosing DQN shows the DQN
 hyperparameters (total steps, buffer size, batch size, epsilon schedule,
 target update frequency) and launches `scripts/train_dqn.py` instead of
 `scripts/train.py`. The run pages read `loss`/`td_error` for DQN runs and
-`policy_loss`/`value_loss` for PPO runs.
+`policy_loss`/`value_loss` for PPO runs. Runs trained on multiple levels also
+show a per-level metrics chart and per-level distance/completion plots.
+
+### Static per-level plots
+
+Generate report-ready PNGs for one run without the dashboard:
+
+```bash
+python scripts/plot_run_levels.py --run data/runs/<run_id>
+```
+
+Outputs go to `data/plots/<run_id>_levels/` by default. The script writes
+per-level training curves from `metrics.jsonl` (`mean_distance`,
+`completion_rate`, `mean_reward`, `mean_episode_length`) and, when
+`episodes.json` exists, a per-level distance boxplot and completion-rate bars.
+Use `--output-dir` to choose another destination. Single-update runs still
+produce visible markers.
 
 ## Project layout
 
@@ -423,6 +442,7 @@ src/
     trainer.py             PPO training loop (rollout -> GAE -> update -> checkpoint)
     dqn_trainer.py         DQN training loop (act -> store -> sample -> gradient step)
     logger.py              Per-step records and per-episode statistics
+    levels.py              Shared per-level metric key parsing
     checkpoint.py          Save/load models, keep top-k by score plus best
     config.py              YAML config load/save, seeding, device resolution
   policies/
@@ -442,6 +462,7 @@ scripts/
   verify_dashboard.py    Check the dashboard dispatch and template rendering
   analyze_results.py     Calculate statistics with pandas
   plot_results.py        Generate plots from saved results
+  plot_run_levels.py     Generate static per-level training and episode plots
   full_analysis.py       End-to-end baseline analysis (eval + analyze + plot)
   grid_search.py         Hyper-parameter sweep runner (N processes at a time)
   weights.py             Export/push/pull model weight artifacts
@@ -460,7 +481,7 @@ data/
   runs/<run_id>/        One training run: config, metrics.jsonl, episodes.json,
                         checkpoints/, plots/            (gitignored)
   results/              baselines.json + statistics.json (gitignored)
-  plots/                baseline_<ts>/ and compare/ PNGs (tracked in git)
+  plots/                baseline_<ts>/, compare/ and <run_id>_levels/ PNGs
 ```
 
 ## Using the environment

@@ -114,6 +114,31 @@ def test_train_writes_run_tracking_files(tmp_path):
     assert (run_dir / "episodes.json").exists()
 
 
+def test_log_update_includes_per_level_metrics(tmp_path):
+    trainer = make_trainer(tmp_path)
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    trainer.run_dir = str(run_dir)
+    for level, x_pos in [("1-1", 100), ("1-2", 300)]:
+        trainer.logger.log_step(
+            1,
+            1.0,
+            {"x_pos": x_pos, "env_name": f"SuperMarioBros-{level}-v0"},
+        )
+        trainer.logger.end_episode()
+
+    trainer._log_update(
+        1,
+        1,
+        {"policy_loss": 0.1, "value_loss": 0.2},
+        trainer.logger.summary(last_n=10),
+    )
+
+    record = json.loads((run_dir / "metrics.jsonl").read_text().strip())
+    assert record["mean_distance_1_1"] == 100.0
+    assert record["mean_distance_1_2"] == 300.0
+
+
 def test_resume_restores_latest_checkpoint(tmp_path):
     checkpoint_dir = str(tmp_path / "ckpts")
     trainer = make_trainer(tmp_path, checkpoint_every=1)
@@ -131,6 +156,43 @@ def test_resume_restores_latest_checkpoint(tmp_path):
     assert step == 2
     resumed.train(3, start=step + 1)
     assert agent.update_calls == 1  # only update 3 ran
+
+
+def test_resume_restores_episode_history(tmp_path):
+    checkpoint_dir = str(tmp_path / "ckpts")
+    run_dir = tmp_path / "run"
+    env = FakeEnvironment(episode_length=5, observation_shape=(4, 8, 8))
+    agent = FakeAgent()
+    buffer = RolloutBuffer(capacity=20, observation_shape=(4, 8, 8))
+    trainer = Trainer(
+        env,
+        agent,
+        buffer,
+        checkpoint_dir=checkpoint_dir,
+        checkpoint_every=1,
+        run_dir=str(run_dir),
+    )
+    trainer.logger.log_step(
+        1, 1.0, {"x_pos": 100, "env_name": "SuperMarioBros-1-1-v0"}
+    )
+    trainer.logger.end_episode()
+    trainer.train(1)
+    expected = list(trainer.logger.episodes)
+    assert any(episode.get("level") == "1-1" for episode in expected)
+
+    resumed = Trainer(
+        FakeEnvironment(episode_length=5, observation_shape=(4, 8, 8)),
+        FakeAgent(),
+        RolloutBuffer(capacity=20, observation_shape=(4, 8, 8)),
+        checkpoint_dir=checkpoint_dir,
+        checkpoint_every=1,
+        run_dir=str(run_dir),
+    )
+    step = resumed.resume()
+
+    assert step == 1
+    assert len(resumed.logger.episodes) == len(expected)
+    assert resumed.logger.per_level_metrics(last_n=10)["num_episodes_1_1"] == 1
 
 
 def test_resume_without_checkpoint_raises(tmp_path):
