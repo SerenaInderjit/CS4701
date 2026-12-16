@@ -1,0 +1,21 @@
+{
+  "algorithm": "dqn",
+  "architecture": {
+    "conv_channels": [
+      32,
+      64,
+      64
+    ],
+    "frame_size": 84,
+    "hidden_dim": 512,
+    "in_channels": 4,
+    "output_dim": 7
+  },
+  "config_path": "data/runs/dqn_1-3_20261216_105120/config.yaml",
+  "dtype": "float32",
+  "exported_weights_sha256": "5072847691f8272b0403e0d8fbb87a312ca2990f33e49e416be677b88fdd5c64",
+  "git_commit": "9b43f5ff28dd67f226c528d1a570298ffc76e01f",
+  "num_parameters": 1687719,
+  "source_checkpoint": "data/runs/dqn_1-3_20261216_105120/checkpoints/best.pt",
+  "source_checkpoint_sha256": "2d0467a10009a8f8f5fa0cac5f61dfa5ec025258244f03685201d09afed76453"
+}

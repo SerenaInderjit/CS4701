@@ -60,6 +60,42 @@
     "mean_duration_s": 2.0919942688941955
   },
   {
+    "policy": "dqn_eps005_1-2",
+    "level": "1-2",
+    "n": 100,
+    "mean_distance": 1070.15,
+    "sd_distance": 350.8266824389375,
+    "mean_length": 197.35,
+    "sd_length": 378.95007466803474,
+    "mean_reward": 50.064800000000005,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.9952351832389832
+  },
+  {
+    "policy": "dqn_eps005_1-3",
+    "level": "1-3",
+    "n": 100,
+    "mean_distance": 706.75,
+    "sd_distance": 107.9339842194985,
+    "mean_length": 62.46,
+    "sd_length": 8.84595439118409,
+    "mean_reward": 32.216300000000004,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.2987479305267334
+  },
+  {
+    "policy": "dqn_eps005_1-4",
+    "level": "1-4",
+    "n": 100,
+    "mean_distance": 1721.24,
+    "sd_distance": 654.1688707934302,
+    "mean_length": 171.03,
+    "sd_length": 148.2947144143456,
+    "mean_reward": 83.2853,
+    "completion_rate": 0.28,
+    "mean_duration_s": 0.8860350704193115
+  },
+  {
     "policy": "dqn_greedy",
     "level": "1-1",
     "n": 100,
@@ -72,6 +108,42 @@
     "mean_duration_s": 2.3974205374717714
   },
   {
+    "policy": "dqn_greedy_1-2",
+    "level": "1-2",
+    "n": 100,
+    "mean_distance": 1316.0,
+    "sd_distance": 0.0,
+    "mean_length": 134.0,
+    "sd_length": 0.0,
+    "mean_reward": 62.540000000000006,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.6509282302856445
+  },
+  {
+    "policy": "dqn_greedy_1-3",
+    "level": "1-3",
+    "n": 100,
+    "mean_distance": 751.0,
+    "sd_distance": 0.0,
+    "mean_length": 65.0,
+    "sd_length": 0.0,
+    "mean_reward": 34.43000000000001,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.30333699226379396
+  },
+  {
+    "policy": "dqn_greedy_1-4",
+    "level": "1-4",
+    "n": 100,
+    "mean_distance": 2242.0,
+    "sd_distance": 0.0,
+    "mean_length": 204.0,
+    "sd_length": 0.0,
+    "mean_reward": 108.70000000000002,
+    "completion_rate": 0.0,
+    "mean_duration_s": 1.046952497959137
+  },
+  {
     "policy": "dqn_greedy_noop",
     "level": "1-1",
     "n": 31,
@@ -82,6 +154,42 @@
     "mean_reward": 156.50451612903228,
     "completion_rate": 1.0,
     "mean_duration_s": 2.7516860961914062
+  },
+  {
+    "policy": "dqn_greedy_noop_1-2",
+    "level": "1-2",
+    "n": 31,
+    "mean_distance": 1092.741935483871,
+    "sd_distance": 272.8228934360086,
+    "mean_length": 173.06451612903226,
+    "sd_length": 337.49073424158587,
+    "mean_reward": 51.27580645161291,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.9309815437563004
+  },
+  {
+    "policy": "dqn_greedy_noop_1-3",
+    "level": "1-3",
+    "n": 31,
+    "mean_distance": 727.9354838709677,
+    "sd_distance": 19.941473506022515,
+    "mean_length": 64.96774193548387,
+    "sd_length": 1.3034280690482294,
+    "mean_reward": 33.26870967741936,
+    "completion_rate": 0.0,
+    "mean_duration_s": 0.37898848133702434
+  },
+  {
+    "policy": "dqn_greedy_noop_1-4",
+    "level": "1-4",
+    "n": 31,
+    "mean_distance": 2148.9032258064517,
+    "sd_distance": 210.0289432179463,
+    "mean_length": 196.48387096774192,
+    "sd_length": 24.26090265941196,
+    "mean_reward": 104.88967741935485,
+    "completion_rate": 0.41935483870967744,
+    "mean_duration_s": 1.0350561911059963
   },
   {
     "policy": "ppo12_wave1_greedy_1-2",

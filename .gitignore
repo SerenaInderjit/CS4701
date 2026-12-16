@@ -39,7 +39,8 @@ data/grid_search_status.json
 # Data (file-system "db"). Generated dirs are ignored; plots are tracked.
 data/runs/
 data/checkpoints/
-data/results/
+data/results/*
+!data/results/crosslevel_baselines.json
 *.npz
 *.npy
 *.pt
